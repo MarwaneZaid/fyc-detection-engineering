@@ -2,5 +2,14 @@
 **/*.mp4
 **/*.wav
 **/*.mp3
+
+# secrets / local env
 docker/.env
+.env
+.env.*
+
+# python / os
+__pycache__/
+.venv/
+*.pyc
 .DS_Store
