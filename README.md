@@ -36,12 +36,18 @@ git config user.email "email-du-compte-github"
 
 | Dossier | Contenu |
 |---|---|
-| `videos/` | Scripts, sous-titres, liens des vidéos |
-| `poly/` | Rapport écrit, 40 pages ± 2 |
-| `rules/` | Règles Sigma ou SIEM |
+| `videos/` | Scripts V0–V15, sous-titres, liens des vidéos |
+| `poly/` | Rapport écrit, 40 pages ± 2 (brouillons ch.0–7) |
+| `rules/` | Règles Sigma (3 cas Windows) |
 | `exercises/` | 3 exercices Docker / GitHub et leurs corrigés |
 | `exam/` | Sujet, corrigé, barème |
-| `docker/` | Lab reproductible |
+| `docker/` | Lab reproductible (cold start Wazuh proposé) |
+| `decisions/` | Décisions de séance (SIEM, nb vidéos, rôles) |
+| `etat/` | Points d’avancement hebdo |
+
+Socle initial posé le 2026-12-06 : voir `etat/2026-12-06.md`.
+
+**Index A→Z :** [`COURSE_INDEX.md`](COURSE_INDEX.md) · **Statut :** [`STATUS.md`](STATUS.md) · **Moodle :** [`MOODLE_CHECKLIST.md`](MOODLE_CHECKLIST.md)
 
 ## Tableau
 

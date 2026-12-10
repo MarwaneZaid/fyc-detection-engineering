@@ -1,0 +1,34 @@
+title: Suspicious Process Access to LSASS
+id: fyc-win-lsass-access
+status: experimental
+description: >
+  Accès mémoire à LSASS par un process hors allowlist — candidat credential dumping (T1003).
+references:
+  - https://attack.mitre.org/techniques/T1003/
+author: FYC Detection Engineering
+date: 2026/12/06
+tags:
+  - attack.credential_access
+  - attack.t1003
+  - fyc.cas_b
+logsource:
+  product: windows
+  service: sysmon
+detection:
+  selection:
+    EventID: 10
+    TargetImage|endswith: '\lsass.exe'
+    GrantedAccess|contains:
+      - '0x1010'
+      - '0x1410'
+      - '0x143a'
+      - '0x1fffff'
+  filter_main:
+    SourceImage|endswith:
+      - '\MsMpEng.exe'
+      - '\csrss.exe'
+  condition: selection and not filter_main
+falsepositives:
+  - EDR / AV légitimes non listés
+  - Outils d'admin (ProcDump) en maintenance — allowlist temporaire documentée
+level: high

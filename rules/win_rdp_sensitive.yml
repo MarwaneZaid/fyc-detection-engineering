@@ -1,0 +1,32 @@
+title: RDP Logon to Sensitive Account Outside Baseline
+id: fyc-win-rdp-sensitive
+status: experimental
+description: >
+  Succès de logon RDP (type 10) vers un compte sensible hors fenêtre / hors jump host.
+references:
+  - https://attack.mitre.org/techniques/T1021/001/
+author: FYC Detection Engineering
+date: 2026/12/06
+tags:
+  - attack.lateral_movement
+  - attack.t1021.001
+  - fyc.cas_c
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4624
+    LogonType: 10
+    TargetUserName|endswith:
+      - '-adm'
+      - '_admin'
+  filter_jump:
+    IpAddress:
+      - '10.0.0.10'
+      - '10.0.0.11'
+  condition: selection and not filter_jump
+falsepositives:
+  - Astreinte légitime non documentée
+  - Nouveau jump host pas encore en allowlist
+level: medium

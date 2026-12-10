@@ -1,6 +1,6 @@
+# video binaries (kept in ../out/course and videos/*/out locally)
+**/*.mp4
+**/*.wav
+**/*.mp3
+docker/.env
 .DS_Store
-__pycache__/
-.venv/
-*.pyc
-.env
-.env.*

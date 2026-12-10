@@ -1,0 +1,29 @@
+title: Windows Multiple Failed Logons Then Success
+id: fyc-win-bruteforce-4625
+status: experimental
+description: >
+  Détecte une rafale d'échecs de logon (4625) suivie d'un succès (4624)
+  depuis une même source — candidat brute force / password spray.
+references:
+  - https://attack.mitre.org/techniques/T1110/
+author: FYC Detection Engineering
+date: 2026/12/06
+tags:
+  - attack.credential_access
+  - attack.t1110
+  - fyc.cas_a
+logsource:
+  product: windows
+  service: security
+detection:
+  selection_fail:
+    EventID: 4625
+  selection_success:
+    EventID: 4624
+  timeframe: 10m
+  # Intention pédagogique : rafale d'échecs puis succès (à adapter backend SIEM)
+  condition: selection_fail | count() by IpAddress > 10
+falsepositives:
+  - Scripts d'inventaire / scans vulnérabilités mal cadrés
+  - Comptes de service avec mauvais secret (bruit récurrent)
+level: high
