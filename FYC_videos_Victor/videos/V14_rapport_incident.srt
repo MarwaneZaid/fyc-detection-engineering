@@ -1,0 +1,342 @@
+1
+00:00:00,000 --> 00:00:08,361
+Bonjour, c'est Victor. Tu as détecté une
+attaque, tu l'as investiguée.
+
+2
+00:00:08,361 --> 00:00:17,796
+Ce n'est pas fini. Si personne ne peut lire
+ce que tu as trouvé, ton travail ne
+
+3
+00:00:17,796 --> 00:00:23,410
+sert pas. Le rapport
+d'incident a trois usages.
+
+4
+00:00:23,410 --> 00:00:28,785
+Il informe le manager, qui
+doit décider vite.
+
+5
+00:00:28,785 --> 00:00:37,623
+Il garde une trace : dans six mois,
+quelqu'un doit comprendre ce qui s'est
+
+6
+00:00:37,623 --> 00:00:44,909
+passé. Et il permet d'apprendre,
+pour que cela n'arrive plus.
+
+7
+00:00:44,909 --> 00:00:50,045
+Un bon rapport tient sur
+une ou deux pages.
+
+8
+00:00:50,045 --> 00:00:59,600
+Il est écrit pour quelqu'un qui n'est pas
+technique et qui n'a que deux minutes.
+
+9
+00:01:00,000 --> 00:01:04,653
+Voici la structure en six parties. Un :
+
+10
+00:01:04,653 --> 00:01:11,095
+le résumé. Trois ou quatre
+phrases en haut de la page.
+
+11
+00:01:11,095 --> 00:01:19,923
+Que s'est-il passé, quand, quel est le
+niveau de gravité, et où en est-on.
+
+12
+00:01:19,923 --> 00:01:28,274
+Si le manager ne lit que cette partie, il
+doit comprendre l'essentiel.
+
+13
+00:01:28,274 --> 00:01:37,102
+Deux : la timeline, la chronologie. Une
+liste d'événements avec la date et
+
+14
+00:01:37,102 --> 00:01:42,470
+l'heure précises, dans
+l'ordre. Par exemple :
+
+15
+00:01:42,470 --> 00:01:49,032
+vingt-deux heures quatorze,
+premier échec de connexion.
+
+16
+00:01:49,032 --> 00:01:54,996
+Vingt-deux heures vingt-deux,
+alerte dans le SIEM.
+
+17
+00:01:54,996 --> 00:02:01,319
+Utilise toujours le même fuseau
+horaire, et écris-le.
+
+18
+00:02:01,319 --> 00:02:07,284
+Trois : les IoC, les
+indicateurs de compromission.
+
+19
+00:02:07,284 --> 00:02:16,470
+Ce sont les traces techniques : adresses IP,
+noms de compte, noms de machine,
+
+20
+00:02:16,470 --> 00:02:24,702
+hash de fichiers. Les autres équipes
+peuvent les chercher chez elles.
+
+21
+00:02:24,702 --> 00:02:30,309
+Quatre : l'impact. Qu'est-ce
+qui a été touché ?
+
+22
+00:02:30,309 --> 00:02:36,274
+Quels comptes, quelles
+machines, quelles données ?
+
+23
+00:02:36,274 --> 00:02:41,761
+Et surtout : est-ce que
+l'attaquant a réussi ?
+
+24
+00:02:41,761 --> 00:02:48,323
+Si tu ne sais pas encore, dis-le
+: impact non confirmé.
+
+25
+00:02:48,323 --> 00:02:54,407
+Cinq : les actions menées. Ce
+qui a déjà été fait :
+
+26
+00:02:54,407 --> 00:03:00,491
+compte bloqué, mot de passe
+changé, machine isolée.
+
+27
+00:03:00,491 --> 00:03:05,263
+Avec l'heure. Six : les recommandations.
+
+28
+00:03:05,263 --> 00:03:12,063
+Ce qu'il faut faire ensuite pour
+que cela n'arrive plus :
+
+29
+00:03:12,063 --> 00:03:21,130
+activer l'authentification multifacteur,
+limiter les tentatives, ajouter une
+
+30
+00:03:21,130 --> 00:03:29,600
+règle de détection. Chaque recommandation
+a un responsable et une date.
+
+31
+00:03:30,000 --> 00:03:36,604
+Voyons un exemple rempli, à
+partir du cas du cours :
+
+32
+00:03:36,604 --> 00:03:43,080
+le brute force sur le compte
+administrateur du lab.
+
+33
+00:03:43,080 --> 00:03:53,240
+C'est un exemple fictif. Résumé : entre vingt-
+deux heures quatorze et vingt-deux
+
+34
+00:03:53,240 --> 00:04:02,638
+heures dix-neuf, soixante-trois échecs de
+connexion sur le compte adm-lab,
+
+35
+00:04:02,638 --> 00:04:07,210
+depuis une seule adresse IP interne.
+
+36
+00:04:07,210 --> 00:04:13,305
+Une connexion réussie à vingt-
+deux heures vingt.
+
+37
+00:04:13,305 --> 00:04:19,020
+Gravité : haute. Statut :
+contenu. Timeline :
+
+38
+00:04:19,020 --> 00:04:25,497
+vingt-deux heures quatorze,
+premier événement 4625.
+
+39
+00:04:25,497 --> 00:04:32,228
+Vingt-deux heures dix-neuf,
+soixante-troisième échec.
+
+40
+00:04:32,228 --> 00:04:39,720
+Vingt-deux heures vingt, événement
+4624, connexion réussie.
+
+41
+00:04:39,720 --> 00:04:45,435
+Vingt-deux heures vingt-
+deux, alerte du SIEM.
+
+42
+00:04:45,435 --> 00:04:52,166
+Vingt-deux heures trente,
+l'analyste Tier 1 escalade.
+
+43
+00:04:52,166 --> 00:05:01,690
+IoC : adresse IP dix point zéro point zéro
+point cinquante, compte adm-lab,
+
+44
+00:05:01,690 --> 00:05:09,818
+machine SRV-LAB-01. Impact : un compte
+administrateur compromis.
+
+45
+00:05:09,818 --> 00:05:17,057
+Pas d'autre activité vue après la
+connexion, à confirmer.
+
+46
+00:05:17,057 --> 00:05:25,819
+Actions : compte désactivé à vingt-deux
+heures quarante, mot de passe
+
+47
+00:05:25,819 --> 00:05:30,391
+réinitialisé, machine source isolée.
+
+48
+00:05:30,391 --> 00:05:38,646
+Recommandations : verrouiller le
+compte après cinq échecs, mettre
+
+49
+00:05:38,646 --> 00:05:48,297
+l'authentification multifacteur sur les
+comptes admin, garder la règle brute
+
+50
+00:05:48,297 --> 00:05:58,457
+force en gravité haute. Tu vois : c'est court,
+clair, et chaque phrase peut être
+
+51
+00:05:58,457 --> 00:05:59,600
+vérifiée.
+
+52
+00:06:00,000 --> 00:06:05,413
+Voici les erreurs à éviter.
+Première erreur :
+
+53
+00:06:05,413 --> 00:06:12,270
+écrire trop technique. Un manager
+ne lit pas un log brut.
+
+54
+00:06:12,270 --> 00:06:17,683
+Mets les détails en annexe.
+Deuxième erreur :
+
+55
+00:06:17,683 --> 00:06:22,133
+mélanger les faits et les hypothèses.
+
+56
+00:06:22,133 --> 00:06:30,072
+« Le compte a été utilisé à vingt-deux
+heures vingt » est un fait.
+
+57
+00:06:30,072 --> 00:06:37,290
+« L'attaquant voulait voler des
+données » est une hypothèse.
+
+58
+00:06:37,290 --> 00:06:42,462
+Écris-les séparément et dis
+ce qui est sûr.
+
+59
+00:06:42,462 --> 00:06:49,559
+Troisième erreur : oublier les
+heures et le fuseau horaire.
+
+60
+00:06:49,559 --> 00:06:57,378
+Sans heure exacte, impossible de
+relier les événements entre eux.
+
+61
+00:06:57,378 --> 00:07:07,001
+Quatrième erreur : pas de recommandations, ou
+des recommandations vagues comme «
+
+62
+00:07:07,001 --> 00:07:15,542
+renforcer la sécurité ». Écris une action
+précise, avec un responsable.
+
+63
+00:07:15,542 --> 00:07:19,993
+Cinquième erreur : accuser quelqu'un.
+
+64
+00:07:19,993 --> 00:07:25,646
+Un rapport décrit des faits,
+pas des coupables.
+
+65
+00:07:25,646 --> 00:07:33,465
+Dernier conseil : relis ton rapport
+comme si tu étais le manager.
+
+66
+00:07:33,465 --> 00:07:39,600
+Après deux minutes de lecture,
+sais-tu quoi faire ?
+
+67
+00:07:40,000 --> 00:07:44,227
+En résumé : un rapport clair
+a six parties :
+
+68
+00:07:44,227 --> 00:07:49,608
+résumé, timeline, IoC, impact,
+actions, recommandations.
+
+69
+00:07:49,608 --> 00:07:54,508
+Court, factuel, utile. Le
+modèle est dans le dépôt.
+
+70
+00:07:54,508 --> 00:07:59,600
+Dans la dernière vidéo, on fait
+la synthèse du cours.

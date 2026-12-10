@@ -1,0 +1,331 @@
+1
+00:00:00,000 --> 00:00:09,274
+Bonjour, c'est Victor. Imagine une règle
+qui sonne toutes les cinq minutes.
+
+2
+00:00:09,274 --> 00:00:17,188
+Au début, l'analyste la regarde. Après
+une semaine, il l'ignore.
+
+3
+00:00:17,188 --> 00:00:21,886
+Après un mois, il la désactive. Pire :
+
+4
+00:00:21,886 --> 00:00:30,047
+il ignore aussi les vraies alertes. Une
+règle bruyante tue le SOC.
+
+5
+00:00:30,047 --> 00:00:39,692
+Dans un SOC, le temps de l'analyste est
+limité, et chaque fausse alerte lui en
+
+6
+00:00:39,692 --> 00:00:44,515
+prend. Écrire une règle ne suffit pas :
+
+7
+00:00:44,515 --> 00:00:49,708
+il faut la régler. Ça s'appelle le tuning.
+
+8
+00:00:49,708 --> 00:00:58,240
+Dans cette vidéo, on voit comment le
+faire proprement, sans perdre la
+
+9
+00:00:58,240 --> 00:00:59,600
+couverture.
+
+10
+00:01:00,000 --> 00:01:04,401
+Quatre mots à connaître. Vrai positif :
+
+11
+00:01:04,401 --> 00:01:09,141
+l'alerte sonne et c'est une vraie attaque.
+
+12
+00:01:09,141 --> 00:01:15,009
+Faux positif : l'alerte sonne,
+mais tout est normal.
+
+13
+00:01:15,009 --> 00:01:21,554
+Par exemple, un utilisateur qui se
+trompe de mot de passe.
+
+14
+00:01:21,554 --> 00:01:27,535
+Faux négatif : une vraie
+attaque, mais aucune alerte.
+
+15
+00:01:27,535 --> 00:01:33,064
+C'est le plus dangereux, car
+personne ne le voit.
+
+16
+00:01:33,064 --> 00:01:38,481
+Vrai négatif : rien ne sonne
+et tout est normal.
+
+17
+00:01:38,481 --> 00:01:47,057
+Avec ça, on calcule la précision : les vrais
+positifs divisés par toutes les
+
+18
+00:01:47,057 --> 00:01:53,376
+alertes, c'est-à-dire vrais
+positifs plus faux positifs.
+
+19
+00:01:53,376 --> 00:02:01,953
+Si sur cent alertes, vingt sont vraies, la
+précision est de vingt pour cent.
+
+20
+00:02:01,953 --> 00:02:10,303
+Il y a aussi le rappel : combien de vraies
+attaques on détecte, sur toutes
+
+21
+00:02:10,303 --> 00:02:16,284
+celles qui existent. Le tuning
+cherche un équilibre :
+
+22
+00:02:16,284 --> 00:02:22,152
+moins de faux positifs, sans
+créer de faux négatifs.
+
+23
+00:02:22,152 --> 00:02:29,600
+Si tu règles trop fort, tu n'as plus de
+bruit, mais tu es aveugle.
+
+24
+00:02:30,000 --> 00:02:35,248
+La méthode de tuning se fait
+avec trois leviers.
+
+25
+00:02:35,248 --> 00:02:43,775
+Premier levier : la baseline. Avant de
+changer quoi que ce soit, on observe ce
+
+26
+00:02:43,775 --> 00:02:52,521
+qui est normal. Combien d'échecs de connexion
+par heure, par compte, par machine
+
+27
+00:02:52,521 --> 00:02:56,456
+? Sans baseline, on règle au hasard.
+
+28
+00:02:56,456 --> 00:03:02,360
+Deuxième levier : la liste
+d'exceptions, ou allowlist.
+
+29
+00:03:02,360 --> 00:03:06,623
+On exclut un comportement normal connu.
+
+30
+00:03:06,623 --> 00:03:15,369
+Par exemple, le compte de service de
+sauvegarde qui échoue à se connecter chaque
+
+31
+00:03:15,369 --> 00:03:23,678
+nuit à deux heures, ou le scanner de
+vulnérabilités du service informatique.
+
+32
+00:03:23,678 --> 00:03:28,488
+Attention : une exception
+doit être précise.
+
+33
+00:03:28,488 --> 00:03:34,610
+On exclut un compte sur une
+machine, pas tout un réseau.
+
+34
+00:03:34,610 --> 00:03:41,826
+Et on la documente : qui l'a demandée,
+pourquoi, et jusqu'à quand.
+
+35
+00:03:41,826 --> 00:03:50,244
+Troisième levier : les seuils. Par exemple,
+la règle brute force sonne à cinq
+
+36
+00:03:50,244 --> 00:03:54,507
+échecs en cinq minutes. Trop de bruit ?
+
+37
+00:03:54,507 --> 00:03:58,661
+On passe à dix échecs en cinq minutes.
+
+38
+00:03:58,661 --> 00:04:07,079
+On peut aussi changer la fenêtre de temps ou
+regrouper par adresse IP source.
+
+39
+00:04:07,079 --> 00:04:11,015
+On change une seule chose à la fois.
+
+40
+00:04:11,015 --> 00:04:15,169
+Sinon, on ne sait pas ce qui a marché.
+
+41
+00:04:15,169 --> 00:04:23,150
+Et on note chaque changement dans le dépôt
+GitHub, avec une pull request.
+
+42
+00:04:23,150 --> 00:04:29,600
+Comme ça, tout est versionné et on
+peut revenir en arrière.
+
+43
+00:04:30,000 --> 00:04:37,929
+Après chaque changement, on mesure. Avant
+et après, sur la même durée.
+
+44
+00:04:37,929 --> 00:04:43,366
+Par exemple sept jours. On
+compte trois choses :
+
+45
+00:04:43,366 --> 00:04:50,842
+le nombre d'alertes, le nombre de
+vraies alertes, et la précision.
+
+46
+00:04:50,842 --> 00:04:59,678
+Dans le lab Wazuh, je compte les alertes
+d'une règle avec cette commande, dans
+
+47
+00:04:59,678 --> 00:05:04,662
+le conteneur du manager.
+Elle est à l'écran.
+
+48
+00:05:04,662 --> 00:05:13,724
+Prenons un exemple fictif. Avant : trois cent
+quarante alertes par semaine, dont
+
+49
+00:05:13,724 --> 00:05:21,087
+douze vraies. La précision est
+d'environ trois et demi pour cent.
+
+50
+00:05:21,087 --> 00:05:27,430
+Après le tuning : trente-cinq
+alertes, dont onze vraies.
+
+51
+00:05:27,430 --> 00:05:33,320
+La précision monte à environ
+trente et un pour cent.
+
+52
+00:05:33,320 --> 00:05:41,929
+On a divisé le bruit par dix, et on garde
+presque toutes les vraies alertes.
+
+53
+00:05:41,929 --> 00:05:46,800
+Mais il en manque une. On
+regarde pourquoi.
+
+54
+00:05:46,800 --> 00:05:52,350
+Et on vérifie qu'on n'a pas
+perdu de couverture :
+
+55
+00:05:52,350 --> 00:05:59,600
+on relance la simulation du lab, et
+l'alerte doit encore sonner.
+
+56
+00:06:00,000 --> 00:06:06,551
+Dernier point : quand faut-il
+retirer une règle ?
+
+57
+00:06:06,551 --> 00:06:17,246
+Si, après tuning, elle fait encore beaucoup de
+bruit et ne trouve presque jamais
+
+58
+00:06:17,246 --> 00:06:27,674
+de vraie attaque, ou si elle ne sert plus
+parce que le système a changé, on la
+
+59
+00:06:27,674 --> 00:06:34,225
+désactive. Mais on ne la
+supprime pas en silence.
+
+60
+00:06:34,225 --> 00:06:44,519
+On note la raison et la date. Et on regarde
+si une autre règle couvre la même
+
+61
+00:06:44,519 --> 00:06:55,214
+technique ATT&CK. Retirer une règle sans
+remplaçante, c'est créer un angle mort.
+
+62
+00:06:55,214 --> 00:07:05,910
+Autre option : la garder avec une faible
+gravité, pour les enquêtes, sans alerte
+
+63
+00:07:05,910 --> 00:07:12,060
+pour l'analyste. Une règle
+n'est jamais finie.
+
+64
+00:07:12,060 --> 00:07:22,755
+Chaque mois, on regarde les règles les plus
+bruyantes et celles qui n'ont jamais
+
+65
+00:07:22,755 --> 00:07:33,450
+sonné. Une règle qui n'a jamais sonné n'est
+pas forcément mauvaise, mais il faut
+
+66
+00:07:33,450 --> 00:07:39,600
+la tester pour vérifier
+qu'elle marche encore.
+
+67
+00:07:40,000 --> 00:07:48,239
+Pour résumer : mesure avant, change une
+seule chose, mesure après.
+
+68
+00:07:48,239 --> 00:07:55,231
+Une bonne règle est une règle que
+l'analyste lit encore.
+
+69
+00:07:55,231 --> 00:07:59,600
+Prochaine vidéo : le triage Tier 1.
