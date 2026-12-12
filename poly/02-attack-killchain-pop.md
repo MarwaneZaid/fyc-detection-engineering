@@ -1,172 +1,126 @@
-# Chapitre 2 — ATT&CK, Kill Chain et Pyramid of Pain
-
-| | |
-|---|---|
-| Vidéos | V3 — MITRE ATT&CK · V4 — Kill Chain et Pyramid of Pain |
-| Volume visé | 6 pages |
-| Statut | Brouillon, en attente de relecture d'un autre membre |
+# Chapitre 2 — ATT&CK, Kill Chain, Pyramid of Pain
 
 ## Objectif
 
-Donner un langage commun pour dire ce qu'une alerte est censée voir. À la fin du chapitre, vous lisez une technique ATT&CK, vous situez une campagne dans la Kill Chain, et vous choisissez un indicateur haut dans la Pyramid of Pain : un TTP plutôt qu'une adresse IP.
+Donner le vocabulaire qui relie une alerte à un comportement, pas à une adresse IP. À la fin du chapitre, on sait lire une entrée ATT&CK au grain qui sert à écrire une règle, situer un cas dans la Kill Chain sans en remplir toutes les cases, et dire pourquoi le cours vise un TTP.
 
-Le cours ne couvre pas toute la matrice. Il s'en sert pour nommer trois cas Windows / Active Directory, traités plus loin.
+Vidéos de référence : V3 et V4. La matrice n’est pas couverte en entier. Elle sert à nommer les trois cas Windows / Active Directory du cours.
 
-## 2.1 Trois modèles, trois questions
+## 2.1 Trois modèles, pas trois synonymes
 
-| Modèle | Question | Forme | Usage dans ce cours |
-|---|---|---|---|
-| MITRE ATT&CK | Quel comportement reconnaissable ? | Matrice : tactiques en colonnes, techniques en lignes | Mapper une alerte à une technique |
-| Cyber Kill Chain | Où en est la campagne ? | Sept phases en ligne | Situer un cas, sans tout détecter à chaque phase |
-| Pyramid of Pain | Quel indicateur coûte cher à changer ? | Six niveaux | Préférer une détection de comportement à un indicateur figé |
+On les mélange souvent dans une même phrase (« on a mappé l’IP sur la kill chain »). Ils ne répondent pas à la même question.
 
-Aucun des trois n'écrit la règle. Ils disent ce que la règle doit viser, et ce qu'elle ne doit pas se contenter de viser.
-
-## 2.2 MITRE ATT&CK
-
-**ATT&CK** est une base publique de comportements observés, tenue par MITRE. L'entrée utilisée ici est la matrice Enterprise, côté Windows. Une ligne de cette matrice n'est pas une recette. C'est un nom stable, partagé entre le rédacteur de la règle, l'analyste et le rapport. V3 le dit ainsi : une technique n'est pas un hash. C'est un comportement qu'on peut chercher dans les journaux, et retester.
-
-| Niveau | Question | Exemple |
+| Modèle | Question | À quoi il sert ici |
 |---|---|---|
-| Tactique | Pourquoi, à cette étape ? | Credential Access : accéder à des secrets |
-| Technique | Comment, dans les grandes lignes ? | T1110 — Brute Force |
-| Sous-technique | Quelle variante précise ? | T1110.001 — Password Guessing |
-| Procédure | Comment un acteur précis s'y prend | Hors du grain de ce chapitre |
+| MITRE ATT&CK | Quel comportement, et dans les logs de quoi ? | Nommer l’hypothèse d’une règle |
+| Cyber Kill Chain | Où en est-on dans une campagne, si on le sait ? | Ne pas raconter les phases qu’on n’a pas vues |
+| Pyramid of Pain | Qu’est-ce qui coûte cher à changer une fois détecté ? | Éviter une règle qui meurt au premier changement d’IP |
 
-La tactique est la colonne. Elle ne se détecte pas toute seule : « Credential Access » recouvre des gestes trop différents pour une seule règle. La technique est le bon grain pour une hypothèse. La sous-technique sert quand les journaux distinguent la variante. Sinon, on s'arrête à la technique et on écrit cette limite dans la règle.
+Aucun des trois n’écrit la règle. Le chapitre 4 s’en charge. Ici on fixe ce que la règle a le droit de prétendre couvrir.
 
-Lire une fiche, pour ce cours, c'est en extraire quatre choses : l'identifiant, la tactique, les sources de données, et une hypothèse. L'hypothèse a la forme : « si ce comportement a lieu sur Windows, alors tel journal le montre ». On ne recopie pas la page MITRE dans le poly. On met le lien.
+## 2.2 ATT&CK, au grain d’une règle
 
-## 2.3 Les trois cas du cours
+**ATT&CK** est le catalogue public tenu par MITRE, côté Enterprise pour ce cours, et Windows pour les cas. Une fiche n’est pas un mode opératoire à rejouer. C’est un nom stable, le même dans la règle, dans l’alerte et dans le rapport. V3 le formule ainsi : une technique n’est pas un hash. C’est un comportement qu’on peut chercher, puis retester.
 
-Ces cas sont ceux de V9 à V11. Ici, on ne fait que les nommer. L'hypothèse complète, la règle et le triage sont dans le chapitre des cas. Les codes d'événements sont au chapitre 3.
+| Grain | Question | Exemple du cours |
+|---|---|---|
+| Tactique | Dans quel but, à cette étape ? | Credential Access |
+| Technique | Quel geste, en général ? | T1110 Brute Force |
+| Sous-technique | Quelle variante, si les logs la séparent ? | T1110.001 Password Guessing |
 
-| Cas | Vidéo | Tactique | Technique | Observable principal |
+La tactique est trop large pour une règle. Credential Access couvre des gestes qui n’ont ni les mêmes journaux ni les mêmes faux positifs. La technique est le bon niveau pour une hypothèse. La sous-technique seulement quand le journal distingue vraiment la variante. Sinon on s’arrête à la technique, et on l’écrit dans les limites de la règle plutôt que de laisser croire qu’on couvre toute la fiche.
+
+Lire une page ATT&CK, pour ce poly, c’est en sortir quatre choses et passer à la suite : l’identifiant, la tactique, les sources de données citées, une phrase d’hypothèse. La phrase a une forme simple. Si le comportement a lieu sur Windows, tel journal le montre. On met le lien vers la fiche. On ne la recopie pas.
+
+## 2.3 Les trois cas, nommés et pas plus
+
+Le détail des règles est au chapitre 5, les Event ID au chapitre 3. Le mapping de départ :
+
+| Cas | Vidéo | Tactique | Technique | Ce qu’on regarde |
 |---|---|---|---|---|
-| Essais répétés de mots de passe | V9 | Credential Access | T1110 — Brute Force | Échecs d'authentification regroupés sur un compte |
-| Accès à la mémoire du processus LSASS | V10 | Credential Access | T1003.001 — LSASS Memory | Accès au processus, vu par la télémétrie endpoint |
-| Session bureau à distance sur un compte à risque | V11 | Lateral Movement | T1021.001 — Remote Desktop Protocol | Ouverture de session de type distant |
+| Essais de mots de passe groupés | V9 | Credential Access | T1110 | 4625 répétés sur un compte |
+| Accès au processus LSASS | V10 | Credential Access | T1003.001 | accès processus, télémétrie endpoint |
+| Session bureau à distance sur un compte qui ne devrait plus | V11 | Lateral Movement | T1021.001 | ouverture de session de type distant |
 
-Deux limites.
+Deux limites, parce qu’elles reviennent à l’examen.
 
-- Le même journal peut servir à deux techniques, et une technique peut exiger deux journaux. Le mapping n'est pas une bijection. Il dit quelle hypothèse la règle prétend couvrir.
-- Un vrai positif confirme l'hypothèse de la règle, pas toute la tactique. Dix échecs d'authentification confirment un motif de type T1110. Ils ne disent pas qu'un mot de passe a été trouvé.
+Le mapping n’est pas une bijection. Un même Event ID peut alimenter deux techniques, et une technique peut exiger deux journaux. La ligne du tableau dit ce que la règle prétend voir, pas tout ce que l’attaquant a pu faire autour.
 
-Le cas LSASS sera montré plus tard dans un cadre de laboratoire contrôlé. Ce chapitre ne décrit pas comment réaliser cet accès. Il dit seulement ce que la détection est censée nommer.
+Un vrai positif valide l’hypothèse, pas la tactique entière. Dix 4625 groupés collent à T1110. Ils ne disent pas qu’un mot de passe a été trouvé, ni qu’une session a suivi. Ça, c’est un 4624, et c’est une autre question de triage.
 
-## 2.4 La Cyber Kill Chain
+## 2.4 Kill Chain : situer, pas cocher
 
-La **Cyber Kill Chain**, publiée par Lockheed Martin, décrit une intrusion comme une suite de phases. V4 s'en sert pour raconter, pas pour cocher les sept cases sur chaque alerte. Elle est moins granulaire qu'ATT&CK pour écrire une règle.
+La **Cyber Kill Chain** (Lockheed Martin) aligne une intrusion en sept temps : reconnaissance, armement, livraison, exploitation, installation, commandement, actions sur les objectifs. V4 s’en sert comme récit. Pour écrire une règle, ATT&CK est plus fin. La chaîne reste utile le jour où une alerte donne envie de remplir les cases manquantes.
 
-| Phase | Sens | Place dans les cas du cours |
+Sur les cas du cours, la plupart des phases ne sont pas dans les journaux du lab.
+
+- Reconnaissance, armement, livraison : peu ou pas de trace Windows côté SOC. Hors des trois cas.
+- Exploitation : les échecs d’authentification s’en rapprochent, sans qu’on sache si quelque chose a « marché ».
+- Installation, commandement : hors périmètre.
+- Actions sur les objectifs : c’est plutôt là que se lisent l’accès à LSASS et le mouvement par bureau à distance. Secret d’un côté, déplacement de l’autre.
+
+```
+reconnaissance → armement → livraison → exploitation → installation → commandement → actions
+```
+
+Une alerte T1110 dit qu’un compte encaisse des échecs. Elle ne dit pas d’où venait un repérage, ni ce qui a été fait après un éventuel succès. Pour le Tier 1, la bonne habitude est de qualifier le comportement vu et de laisser vides les phases absentes du journal. Les remplir « pour que le rapport soit complet » est exactement le piège.
+
+Détecter tôt, par exemple sur des échecs, est souvent ce qu’on veut. C’est aussi là que le volume est le pire, parce que les échecs légitimes sont nombreux. La Kill Chain ne tranche pas ce compromis. Elle le situe.
+
+## 2.5 Pyramid of Pain
+
+David Bianco classe les indicateurs selon ce qu’il en coûte de les changer après avoir été vu. Plus on monte, plus on touche à la manière de faire, pas à un détail jetable. V4 résume le choix du cours en une opposition : une adresse IP se remplace, un **TTP** oblige à changer de façon d’opérer.
+
+Un TTP, ici, c’est la tactique plus la technique plus la manière concrète. Pas un hash, pas une IP.
+
+| Niveau | Exemple | Si on ne bloque que ça |
 |---|---|---|
-| Reconnaissance | Repérer la cible depuis l'extérieur | Peu de journaux Windows. Hors du lab. |
-| Armement | Préparer le moyen d'intrusion | Invisible dans les logs du SOC. |
-| Livraison | Faire arriver ce moyen | Hors des trois cas. |
-| Exploitation | Utiliser une faille ou un secret faible | Le cas des échecs répétés s'en approche, côté authentification. |
-| Installation | Prendre pied sur la machine | Hors périmètre détaillé. |
-| Commandement et contrôle | Garder le lien avec la machine | Hors périmètre. |
-| Actions sur les objectifs | Lire, se déplacer, emporter | Les cas LSASS et bureau à distance se situent de ce côté : secret, puis mouvement. |
+| Hash | empreinte d’un fichier | un octet modifié suffit |
+| Adresse IP | source d’une session | elle change, ou elle est partagée |
+| Nom de domaine | service joint | hors des trois cas Windows |
+| Artefact | ligne de commande stable, clé précise | tient tant que le détail ne bouge pas |
+| Outil | un binaire nommé | le nom se change |
+| TTP | échecs groupés, accès LSASS, session distante | il faut changer de geste |
 
-```mermaid
-flowchart LR
-    R[Reconnaissance] --> A[Armement]
-    A --> L[Livraison]
-    L --> E[Exploitation]
-    E --> I[Installation]
-    I --> C[Commandement]
-    C --> O[Actions sur les objectifs]
-```
+Le haut de la pyramide n’est pas « mieux » au sens magique. Un TTP est plus long à écrire : il faut le journal, l’hypothèse, le seuil, et il produit des faux positifs. Un administrateur ouvre des sessions distantes pour son travail. Le gain est ailleurs. Le jour où l’adresse change, la règle sur le comportement tourne encore. La règle sur l’adresse, non.
 
-La chaîne est linéaire. Une intrusion réelle saute une phase, en recommence une, ou n'a pas de charge préparée à l'avance. Le modèle reste utile parce qu'il empêche une erreur : croire qu'une alerte de premier niveau raconte toute la campagne. Une alerte T1110 dit qu'un compte subit des échecs. Elle ne dit pas d'où venait la reconnaissance, ni ce qui a été fait après un éventuel succès.
+Les indicateurs du bas ne sont pas interdits. Ils servent de contexte dans l’alerte. L’IP source aide le Tier 1 à voir d’où vient la session. Elle ne devrait pas être la seule condition qui fait partir l’alerte.
 
-Pour le Tier 1, la Kill Chain est un réflexe de limite. On qualifie le comportement vu. On n'invente pas les phases absentes du journal. Détecter plus tôt dans la chaîne est souvent souhaitable, et souvent plus bruyant : un échec d'authentification est précoce, et il est aussi très courant.
+Même cas, deux rédactions.
 
-## 2.5 La Pyramid of Pain
+Pour les essais de mots de passe, une liste d’adresses « connues mauvaises » rate le poste interne et continue d’alerter longtemps après que l’adresse a été abandonnée. La version retenue est le regroupement d’échecs sur un compte, dans une fenêtre courte. L’adresse reste un champ du résultat.
 
-David Bianco a classé les indicateurs selon la peine qu'ils infligent à quelqu'un qui doit en changer après avoir été détecté. Plus on monte, plus l'indicateur est lié à la façon d'opérer. V4 retient la phrase du cours : détecter une adresse IP fait peu mal. Détecter un **TTP** oblige à changer de méthode.
+Pour LSASS, bloquer le nom d’un outil connu tombe au niveau « outil ». Un autre nom passe. Ce qu’on cherche à nommer est l’accès au processus qui détient des secrets en mémoire, vu par la télémétrie de la machine, depuis un processus qui n’a pas de raison d’y toucher. Le lab montrera ce cas plus tard, dans un cadre limité. La règle et le test ne sont pas dans ce chapitre.
 
-Un **TTP** réunit la tactique, la technique et la procédure : la manière d'agir, pas un indicateur jetable.
+Pour le bureau à distance, une adresse d’administration écrite en dur ignore le poste qui change de réseau. Le comportement est l’ouverture de session distante, surtout vers un compte qui ne devrait plus en ouvrir. Le compte et le type de session portent la règle.
 
-| Niveau | Exemple | Coût pour changer d'indicateur | Place dans ce cours |
-|---|---|---|---|
-| Empreinte de hachage | Empreinte d'un fichier précis | Très faible | Pas un objectif de règle |
-| Adresse IP | Adresse source d'une session | Faible | Contexte de l'alerte, pas son cœur |
-| Nom de domaine | Nom utilisé pour joindre un service | Faible à modéré | Hors des trois cas Windows |
-| Artefact réseau ou hôte | Ligne de commande stable, clé particulière | Réel | Utile quand le journal la montre |
-| Outil | Un programme nommé | Fort, tant que le nom ne change pas | Fragile : le nom se renomme |
-| TTP | Essais répétés, accès à LSASS, session distante | Le plus fort | Cible des trois cas |
+La fiche du chapitre 4 devra donc contenir la technique, le journal, et une ligne sur ce que la règle ne fait pas (elle ne traque pas une IP, elle ne couvre pas toute la tactique).
 
-```mermaid
-flowchart BT
-    H[Empreinte]
-    IP[Adresse IP]
-    D[Nom de domaine]
-    AR[Artefact]
-    O[Outil]
-    T[TTP]
-    H --> IP --> D --> AR --> O --> T
-```
+## 2.6 Les trois lignes d’une alerte
 
-Monter dans la pyramide ne rend pas la règle magique. Un TTP est plus dur à écrire : il faut un journal, une hypothèse et un seuil. Il produit aussi des faux positifs. Un administrateur légitime peut ouvrir une session distante. Le gain est ailleurs. Le jour où l'adresse IP change, la règle sur le comportement tient. La règle sur l'adresse ne tient plus.
+Sur une alerte du cours, on doit pouvoir écrire trois lignes courtes, pas trois paragraphes.
 
-Les indicateurs du bas restent utiles en enrichissement. L'adresse est copiée dans l'alerte pour que l'analyste sache d'où vient la session. Elle ne doit pas être la seule condition de la règle.
+1. Kill Chain : phase plausible, ou « non vu dans les logs ».
+2. ATT&CK : technique visée par la règle, avec l’identifiant.
+3. Pyramide : la condition est un comportement ; l’IP, le hash ou le nom de fichier sont du contexte.
 
-## 2.6 Le même cas, en bas ou en haut de la pyramide
+Exemple, toujours sur les échecs, sans en faire la règle définitive. Phase : essais d’authentification, suite inconnue. Technique : T1110, Credential Access. Condition : échecs groupés sur un compte. L’adresse est copiée pour le triage.
 
-**Essais de mots de passe.** Une liste d'adresses « méchantes » rate le poste interne, et elle alerte encore longtemps après que l'adresse a été abandonnée. Le TTP est le regroupement d'échecs sur un compte, dans une fenêtre courte.
+S’il manque la technique, le Tier 1 ne sait pas ce qui était visé. S’il manque la limite de phase, le rapport invente la campagne. Si la condition est une IP, la règle est déjà périmée au prochain changement.
 
-**Accès à LSASS.** Bloquer le nom d'un outil connu est le niveau « outil ». Un autre nom passe à côté. Le TTP est l'accès au processus qui porte les secrets en mémoire, vu par la télémétrie de la machine, depuis un processus qui n'a pas cette raison d'y accéder.
+Avant d’écrire, quatre questions, les mêmes que pour l’exercice 2 : quelle alerte, quels logs, quelle technique, quel faux positif on voit venir.
 
-**Session à distance.** Une adresse d'administration figée dans la règle ignore le poste qui change de réseau. Le TTP est l'ouverture de session distante, en particulier vers un compte qui ne devrait plus ouvrir de session.
+## 2.7 Pièges
 
-Dans les trois cas, la fiche de règle devra contenir la technique ATT&CK, le journal, et la raison pour laquelle l'indicateur choisi n'est pas une simple adresse ou un simple nom de fichier. Cette fiche est au chapitre de la méthode.
-
-## 2.7 Faire tenir les trois modèles sur une alerte
-
-```mermaid
-flowchart TB
-    subgraph alerte [Une alerte du cours]
-        K[Kill Chain : phase probable, ou inconnue]
-        M[ATT&CK : tactique et technique visées par la règle]
-        P[Pyramide : la condition est un TTP, l'IP est un contexte]
-    end
-    K --> D[Décision Tier 1]
-    M --> D
-    P --> D
-```
-
-Lecture d'un exemple, sans en faire encore une règle.
-
-- Kill Chain : on est sur des essais d'authentification. On ne sait pas si une phase suivante a eu lieu.
-- ATT&CK : la règle vise T1110, tactique Credential Access.
-- Pyramide : la condition est le comportement « échecs répétés sur un compte ». L'adresse IP est un champ de contexte.
-
-Si l'une des trois lignes manque, l'alerte est plus faible. Sans technique, le Tier 1 ne sait pas ce qui était visé. Sans limite de phase, il imagine le reste de la campagne. Sans niveau de pyramide, la règle se réduit à un indicateur que le prochain changement rend faux.
-
-Avant d'écrire la règle, quatre questions suffisent : quelle alerte, quels journaux, quelle technique, quel faux positif prévisible.
-
-## 2.8 Pièges
-
-- Appeler « technique » une adresse IP ou un hash. V3 sépare le comportement de l'indicateur jetable.
-- Cocher les sept phases de la Kill Chain à partir d'une seule alerte.
-- Écrire une règle sur toute une tactique. La tactique est trop large. La technique est le bon grain.
-- Croire qu'un mapping ATT&CK prouve l'incident. Il nomme l'hypothèse de la règle.
-- Oublier le faux positif prévisible. Un TTP légitime, comme une session d'administrateur, fera aussi matcher la règle.
-
-## 2.9 À retenir
-
-- ATT&CK est le langage commun : tactique, technique, sous-technique.
-- La Kill Chain situe. Elle ne se coche pas phase par phase.
-- La Pyramid of Pain demande de détecter un TTP. L'adresse IP reste un contexte.
-- Les trois cas du cours se mappent sur T1110, T1003.001 et T1021.001.
-- On relie l'alerte à la technique avant d'écrire la règle.
-
-Le chapitre 3 donne les journaux Windows et Sysmon qui rendent ces hypothèses observables. Le chapitre 4 transforme l'hypothèse en règle.
+- Appeler « technique ATT&CK » une adresse ou un hash.
+- Compléter les sept phases à partir d’une seule alerte, pour que la frise soit pleine.
+- Écrire une règle au niveau de la tactique. Le grain est la technique.
+- Prendre un mapping pour une preuve d’incident.
+- Oublier le faux positif évident. Une session d’administrateur fera matcher une règle de bureau à distance.
 
 ## Liens
 
-- Vidéos : V3 (ATT&CK), V4 (Kill Chain et Pyramid of Pain).
-- Fiches : T1110, T1003.001, T1021.001 sur `https://attack.mitre.org`.
-- David J. Bianco, *The Pyramid of Pain*.
-- Lockheed Martin, *Intelligence-Driven Computer Network Defense Informed by Analysis of Adversary Campaigns and Intrusion Kill Chains*.
+- V3, ATT&CK. V4, Kill Chain et Pyramid of Pain.
+- Fiches utilisées : [T1110](https://attack.mitre.org/techniques/T1110/), [T1003.001](https://attack.mitre.org/techniques/T1003/001/), [T1021.001](https://attack.mitre.org/techniques/T1021/001/).
+- Bianco, *The Pyramid of Pain*. Lockheed Martin, papier sur la Kill Chain (2011).
+- Suite : chapitre 3 (journaux), chapitre 4 (hypothèse et règle).

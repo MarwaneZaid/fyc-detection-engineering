@@ -1,171 +1,116 @@
 # Chapitre 1 — SOC et SIEM
 
-| | |
-|---|---|
-| Vidéos | V1 — Qu'est-ce qu'un SOC ? · V2 — SIEM |
-| Volume visé | 6 pages |
-| Statut | Brouillon, en attente de relecture d'un autre membre |
-
 ## Objectif
 
-Définir le **SOC** comme une organisation, le **SIEM** comme l'usine qui transforme des journaux en alertes, et l'**alerte** comme le signal d'une règle. À la fin du chapitre, vous savez aussi mesurer si cette règle est utile : volume, faux positifs, TTD, TTR.
+Poser les trois objets dont le reste du cours se sert : le **SOC** comme organisation, le **SIEM** comme outil de collecte et de corrélation, l’**alerte** comme sortie d’une règle. Le chapitre fixe aussi les mesures qui disent si une règle tient : volume, faux positifs, délai de détection, délai de décision.
 
-Le cours ne demande aucune expérience préalable en SOC ou en SIEM. Il suppose des bases de réseaux, de Windows, d'Active Directory, de ligne de commande, de Git et de Docker.
+Vidéos de référence : V1 et V2. Public visé : bac+3 / bac+4, sans pratique préalable d’un SOC.
 
-## 1.1 Le problème
+## 1.1 D’où vient le problème
 
-Un SOC reçoit beaucoup d'alertes. Une grande partie sont des **faux positifs** : l'alerte part, l'activité n'est pas malveillante. L'analyste écarte le bruit. Les signaux utiles attendent.
+Un SOC qui tourne reçoit plus d’alertes qu’il n’en lit. Une partie correspond à quelque chose. Le reste est du bruit : règle trop large, compte de service mal exclu, champ mal parsé. L’analyste passe la journée à fermer des alertes qu’il connaît déjà, et le signal utile attend.
 
-Le point de départ du cours est celui-ci : trop d'alertes, trop peu de méthode pour les écrire et les trier. Ce chapitre décrit le lieu et l'outil. La méthode vient ensuite.
+Le cours part de là. Pas d’un outil à installer. La question, déjà posée en introduction, est de concevoir des détections qu’on peut tester et reprendre, plutôt que d’empiler des règles dont plus personne ne sait pourquoi elles existent.
 
-Le périmètre reste borné : Windows et Active Directory, un SIEM en laboratoire, trois cas, un triage de premier niveau, un mini-rapport. Hors périmètre : le multi-cloud, toute la matrice ATT&CK, le SOAR, le threat hunting, le forensic approfondi, une réponse à incident complète.
+Le périmètre reste celui du cadrage. Windows et Active Directory, un SIEM lancé en Docker, trois cas, un triage de premier niveau, un mini-rapport. On ne traite pas le multi-cloud, toute la matrice ATT&CK, le SOAR, le threat hunting, ni une réponse à incident complète.
 
-## 1.2 Le SOC n'est pas un logiciel
+## 1.2 Le SOC est une organisation
 
-Un **SOC** (*Security Operations Center*) est l'organisation qui surveille le système d'information, détecte les comportements suspects, les qualifie, et transmet ceux qui méritent une suite. On ne l'achète pas. On le construit. V1 retient trois piliers.
+Un **SOC** (*Security Operations Center*) surveille, détecte, qualifie, et renvoie vers la suite ce qui le mérite. V1 insiste sur un point qui évite la confusion la plus courante : ce n’est pas une console. Acheter ou installer un SIEM ne crée pas le SOC. Sans personnes et sans façon de travailler, l’outil ne fait qu’accélérer le bruit.
 
-| Pilier | Contenu | Dans ce cours |
+Trois piliers suffisent pour la suite du poly.
+
+| Pilier | Ce qu’on y met | Ce que le cours en fait |
 |---|---|---|
-| People | Analystes, detection engineers, incident responders | Le Tier 1 et celui qui écrit la règle |
-| Process | Triage, escalade, playbooks, retour d'expérience | Nothing, Consult, Escalate, puis le tuning |
-| Tech | Collecte, SIEM, EDR, tickets | Le SIEM du lab, au service du process |
+| People | Analystes, personnes qui écrivent les règles, réponse à incident | Le Tier 1, et le travail de règle |
+| Process | Triage, escalade, retour d’expérience | nothing / consult / escalate, puis le tuning |
+| Tech | Collecte, SIEM, tickets | Le lab Docker, au service du process |
 
-La tech sert le process. L'inverse produit du bruit plus vite. Un SIEM sans personne pour trancher n'est pas un SOC. Un SOC peut être décrit avant d'avoir choisi l'outil.
+La tech vient en dernier dans ce tableau volontairement. Une règle illisible, même sur un bon SIEM, coûte du temps de triage. Une règle simple, sur un lab modeste, s’enseigne.
 
-## 1.3 Les tiers
+## 1.3 Les trois niveaux
 
-V1 répartit le quotidien en trois niveaux. Ce cours s'arrête au triage et à l'écriture des règles. Les autres niveaux sont nommés pour situer le travail.
+Le découpage classique sert à savoir qui décide quoi. Le cours s’arrête au premier niveau et à l’écriture des règles. Les deux autres sont nommés pour ne pas les inventer au moment du triage.
 
-| Tier | Question | Décision ou livrable | Dans ce cours |
-|---|---|---|---|
-| Tier 1 | Cette alerte mérite-t-elle une suite, maintenant ? | Nothing, Consult ou Escalate | Oui. La procédure détaillée est au chapitre du triage. |
-| Tier 2 | Que s'est-il passé, sur quel périmètre ? | Investigation courte, plusieurs sources | Le mini-rapport est montré. L'investigation longue est hors périmètre. |
-| Tier 3 / IR | Faut-il contenir, et comment la règle doit-elle changer ? | Containment, retour vers les règles | Nommé comme dans V1. La réponse à incident complète et le forensic ne sont pas enseignés. |
+| Niveau | Question du jour | Sortie |
+|---|---|---|
+| Tier 1 | Est-ce que cette alerte mérite une suite, maintenant ? | nothing, consult ou escalate |
+| Tier 2 | Que s’est-il passé, et sur quelles machines ? | une lecture un peu plus large, plusieurs sources |
+| Tier 3 / IR | Faut-il contenir, et qu’est-ce que la règle doit apprendre ? | hors du détail de ce poly |
 
-Les trois mots du Tier 1 reviennent dans tout le cours.
+Les trois décisions du Tier 1 sont le vocabulaire des exercices et de l’examen.
 
-- **Nothing.** L'alerte est attendue. On la ferme. Exemple : un compte de supervision qui échoue à s'authentifier chaque nuit.
-- **Consult.** On demande un avis, sans ouvrir d'investigation. Exemple : un administrateur a ouvert beaucoup de sessions, et on veut confirmer que c'était prévu.
-- **Escalate.** Le comportement ressemble à l'hypothèse de la règle, et le contexte ne l'explique pas.
+- **nothing** : l’activité est attendue. On ferme. Le cas typique du lab est un compte de script qui échoue à s’authentifier toutes les nuits.
+- **consult** : on n’ouvre pas d’investigation, on demande si c’était prévu. Un administrateur qui enchaîne les sessions peut tomber dans ce cas.
+- **escalate** : le comportement ressemble à l’hypothèse de la règle, et rien dans le contexte ne l’explique.
 
-À l'oral, V1 dit la même chose en trois images : bruit, doute, signal fort.
+V1 le dit plus court à l’oral : bruit, doute, ou signal fort. C’est la même grille.
 
-## 1.4 Cycle de vie d'une alerte
+Une règle trop large ne produit que des nothing. Une règle qui ne voit pas le journal utile ne produit rien, y compris quand le comportement a eu lieu. Les deux échecs se mesurent, ils ne se devinent pas.
 
-Une **alerte** n'est pas un événement. L'événement est une ligne de journal. L'alerte est le signal produit quand une règle estime que ce journal mérite attention. Ce n'est ni une preuve ni une condamnation. C'est une hypothèse opérationnelle.
+## 1.4 Ce qu’est une alerte
 
-```mermaid
-flowchart LR
-    A[Journal] --> B[Règle]
-    B --> C[Alerte]
-    C --> D[Triage Tier 1]
-    D --> E[Nothing]
-    D --> F[Consult]
-    D --> G[Escalate]
-    G --> H[Mini-rapport]
-    E --> I[Retour sur la règle]
-    F --> I
-    H --> I
-    I --> B
+Un événement est une ligne de journal. Une **alerte** est ce que la règle décide de montrer. Elle n’est pas une preuve. C’est une hypothèse opérationnelle : « ceci ressemble à ce que la règle surveille ». Le Tier 1 la confirme, la nuance, ou la jette.
+
+Le cycle utilisé dans le poly :
+
+```
+journal → règle → alerte → triage → (mini-rapport si escalate) → retour sur la règle
 ```
 
-1. **Le journal existe.** Windows écrit, par exemple, un échec d'authentification. Sans collecte, le SOC ne le voit pas.
-2. **La règle regarde.** Elle cherche un motif sur une fenêtre de temps. Le motif vient d'une hypothèse, pas d'une liste d'adresses IP.
-3. **L'alerte est créée.** Elle porte l'heure, le compte, la machine, la règle, et le lien vers les événements.
-4. **Le Tier 1 tranche.** Nothing, Consult ou Escalate. La raison tient en quelques lignes.
-5. **La suite reste courte.** Escalate débouche sur un mini-rapport : résumé, chronologie, indicateurs, recommandations.
-6. **La règle revient à l'atelier.** Les Nothing répétés disent que le seuil ou l'exclusion est mauvais. C'est le tuning. V1 appelle cette boucle detect, puis learn.
+Le retour est la partie que les équipes sautent. Une alerte fermée en nothing, sans modifier le seuil ou l’exclusion, reviendra le lendemain sous le même titre. Le RETEX dont parle l’introduction est exactement ça : les faux positifs nourrissent la règle suivante, ils ne s’accumulent pas dans un dossier clos.
 
-Une alerte fermée sans retour sur la règle reviendra le lendemain, identique.
+Quand on escalate, la trace écrite du cours est un mini-rapport : ce qui s’est passé, dans quel ordre, quels indicateurs, quoi changer. Ce n’est pas un dossier de réponse à incident.
 
-## 1.5 Le SIEM
+## 1.5 Le SIEM, et seulement le SIEM
 
-Un **SIEM** (*Security Information and Event Management*) n'est pas la détection. C'est l'usine qui transforme des journaux en alertes. V2 retient le pipeline suivant.
+Un **SIEM** (*Security Information and Event Management*) collecte des journaux, les met sous une forme comparable, et exécute des règles. V2 le sépare de la détection elle-même. Le SIEM est l’usine. La détection, c’est le choix de ce qui mérite de devenir une alerte. Confondre les deux mène à juger un cours sur le fait que la console s’ouvre.
 
-| Étape | Rôle | Exemple dans le lab |
+Le pipeline qu’on retiendra :
+
+| Étape | Rôle | Dans le lab |
 |---|---|---|
-| Collecte | Recevoir les événements | Journal de sécurité Windows, plus tard Sysmon |
-| Normalisation | Donner les mêmes noms de champs à des sources différentes | Compte, machine, heure, code d'événement |
-| Enrichissement | Ajouter un contexte déjà connu | Compte de service, machine d'administration |
-| Règles | Décider ce qui mérite une alerte | Plusieurs échecs du même compte dans une fenêtre courte |
-| Routage | Mettre l'alerte devant le Tier 1 | Une alerte lisible, pas une simple ligne de log |
+| Collecte | Recevoir les événements | Journal Security Windows, Sysmon plus tard |
+| Normalisation | Mêmes noms de champs d’une source à l’autre | compte, machine, heure, Event ID |
+| Enrichissement | Ajouter un contexte déjà connu | compte de service, poste d’admin |
+| Règle | Décider ce qui sort du bruit | échecs groupés sur un même compte |
+| Routage | Poser l’alerte devant le Tier 1 | titre lisible, lien vers les événements |
 
-Le SIEM applique une règle écrite par un humain. Si la règle dit « dix échecs en dix minutes », il comptera. Il ne saura pas si le compte est un compte de test. Notre métier, dans ce cours, est de concevoir ce qui mérite de devenir une alerte.
+Sans collecte, la technique peut être réelle et invisible. Sans normalisation, une règle écrite pour `user` rate les événements dont le champ s’appelle `TargetUserName`. Sans fenêtre de temps, « plusieurs échecs » ne veut rien dire : trop court, on rate un essai lent ; trop long, on mélange des échecs sans rapport.
 
-La décision de groupe propose **Wazuh** pour le laboratoire : cold start Docker, coût nul, charge tenue par quatre étudiants. **Elastic** reste l'alternative de marché, citée ici, pas imposée comme lab. La validation mentor est suivie dans `decisions/2026-wazuh-vs-elastic.md`. Les commandes de démarrage vivent dans `docker/` et dans l'exercice 1.
+Le groupe propose **Wazuh** pour le lab (démarrage Docker, pas de licence, charge tenable à quatre). Elastic reste l’autre option, plus proche de ce qu’on croise en entreprise, plus lourd sur une machine d’étudiant. Le détail du choix est dans `decisions/2026-wazuh-vs-elastic.md`. Les chapitres ne dépendent pas des écrans de l’un ou de l’autre. Les commandes sont dans `docker/` et dans l’exercice 1.
 
-```mermaid
-flowchart TB
-    subgraph sources [Sources]
-        W[Journal de sécurité Windows]
-        S[Sysmon]
-    end
-    subgraph siem [SIEM]
-        C[Collecte]
-        N[Normalisation]
-        E[Enrichissement]
-        R[Règles]
-        A[Alerte routée]
-    end
-    W --> C
-    S --> C
-    C --> N --> E --> R --> A
-    A --> T[Triage Tier 1]
-```
+## 1.6 Mesurer, sinon on ne règle rien
 
-Quatre conséquences.
+Quatre nombres reviennent. Ils sont volontairement opérationnels : on les calcule à partir de ce que le Tier 1 a qualifié, pas à partir d’une « heure de compromission » que le journal ne donne presque jamais.
 
-- Ce qui n'est pas collecté n'existe pas pour la détection.
-- La règle s'écrit sur des champs stables. Sans normalisation, un champ `user` rate un événement dont le champ s'appelle `TargetUserName`.
-- La corrélation a une fenêtre. Trop courte, on rate un essai lent. Trop longue, on mélange des échecs sans rapport.
-- L'alerte doit être lisible : compte, machine, règle, nombre d'événements. Un titre opaque allonge le temps de triage.
-
-## 1.6 Les métriques
-
-Le volume ne dit pas si une règle est bonne. On mesure pour décider de la garder, de l'exclure ou de la resserrer. Les définitions ci-dessous sont opérationnelles. Elles ne prétendent pas dater « le moment exact de la compromission », que le journal ne donne en général pas.
-
-| Métrique | Définition dans ce cours | Limite |
+| Mesure | Lecture retenue ici | Où ça casse |
 |---|---|---|
-| Volume | Nombre d'alertes d'une règle sur une période | Un volume faible peut cacher une règle qui ne voit rien |
-| Faux positif (FP) | Alerte sur une activité bénigne ou attendue | Il faut que quelqu'un ait qualifié l'alerte |
-| Vrai positif (TP) | Alerte dont l'activité correspond à l'hypothèse de la règle | Un TP n'est pas forcément un incident grave |
-| Taux de FP | FP / (FP + TP) parmi les alertes qualifiées | Inutilisable si presque rien n'a été qualifié |
-| Faux négatif (FN) | Le comportement visé a eu lieu, aucune alerte | Invisible sans test ou constat externe |
-| TTD | Délai entre l'événement observable et l'alerte | Ne mesure pas ce qui s'est passé avant le premier journal |
-| TTR | Délai entre l'alerte et la décision du Tier 1 | Ici, ce n'est pas la fin d'une réponse à incident complète |
+| Volume | Alertes d’une règle sur une période | Un petit volume peut être une règle aveugle |
+| Faux positif | Alerte, activité bénigne ou déjà connue | Inutile si personne n’a lu l’alerte |
+| Vrai positif | L’activité correspond à l’hypothèse de la règle | Ce n’est pas forcément un incident |
+| Faux négatif | Le comportement visé a eu lieu, aucune alerte | On ne le voit qu’avec un test |
+| TTD | De l’événement visible jusqu’à l’alerte | Ne dit rien d’avant le premier log |
+| TTR | De l’alerte jusqu’à la décision Tier 1 | Pas la fin d’un incident complet |
 
-**TTD** signifie *Time to Detect*. **TTR** signifie *Time to Respond*. Dans ce cours, la réponse s'arrête à la décision de triage et, si besoin, au mini-rapport.
+**TTD** : *Time to Detect*. **TTR** : *Time to Respond*. Ici, « respond » s’arrête à nothing / consult / escalate, et au mini-rapport si on escalade.
 
-### Exemple chiffré
+Exemple, pour voir le calcul et pas seulement le tableau. Règle : 10 événements 4625 sur le même compte en 10 minutes. Semaine de lab, chiffres posés pour l’exercice : 420 échecs collectés, 36 alertes. Lecture du Tier 1 : 30 viennent du compte `svc-backup`, mot de passe du script faux depuis un changement non reporté ; 6 sont des séries d’essais sur des comptes nominatifs.
 
-Les chiffres sont fictifs. Ils servent à calculer.
+Taux de faux positifs : 30 / 36, soit à peu près 83 %. On retire `svc-backup` de la règle. Semaine suivante, même ordre de grandeur de trafic : 7 alertes, 6 qui tiennent, 1 qui ne tient pas. Le taux tombe vers 14 %. Le TTD ne bouge pas : l’alerte part environ deux minutes après le dixième échec. Le TTR baisse parce qu’il y a moins de titres à ouvrir pour rien.
 
-Une règle compte les échecs d'authentification Windows sur un même compte. Seuil de départ : 10 échecs en 10 minutes. Sur une semaine de lab : 420 événements d'échec, 36 alertes, dont 30 faux positifs et 6 vrais positifs après qualification.
-
-Le taux de faux positifs est 30 / 36, soit environ 83 %. Les 30 faux positifs viennent d'un compte de supervision dont le mot de passe enregistré est faux. On l'exclut. La semaine suivante, à trafic comparable : 7 alertes, dont 6 vrais positifs et 1 faux positif. Le taux passe d'environ 83 % à environ 14 %. Le TTD ne change pas : l'alerte part encore deux minutes après le dixième échec. Le TTR baisse, parce que l'analyste ouvre moins d'alertes inutiles.
-
-Cet avant / après est la mesure que le chapitre sur le tuning généralisera. Ici, il montre qu'un volume sans qualification ne veut rien dire.
+Le chapitre sur le tuning reprendra cet avant / après. Ici il sert à une seule chose : 36 alertes, sans la colonne nothing ou escalate, ne disent pas si la règle est bonne.
 
 ## 1.7 Pièges
 
-- Appeler « SOC » une console qu'on a installée. Sans gens et sans process, l'outil accélère le bruit.
-- Traiter l'alerte comme une preuve. C'est une hypothèse à qualifier.
-- Ajouter des sources sans règle lisible. Plus de journaux, sans triage, augmente le volume.
-- Annoncer un taux de faux positifs sur des alertes que personne n'a lues.
-- Confondre le TTR de ce cours avec la clôture d'un incident complet.
-
-## 1.8 À retenir
-
-- Le SOC est une organisation : people, process, tech.
-- Le Tier 1 décide Nothing, Consult ou Escalate.
-- Le SIEM est le pipeline journal, normalisation, enrichissement, règle, alerte.
-- Le lab proposé est Wazuh. Elastic est l'alternative de marché.
-- Volume, taux de FP, TTD et TTR se calculent sur des alertes qualifiées.
-
-Le chapitre 2 donne le vocabulaire du comportement que la règle est censée voir. Le chapitre 3 donne les codes d'événements. Le chapitre 4 donne la méthode qui produit la règle.
+- Appeler SOC la console qu’on vient d’installer.
+- Traiter l’alerte comme un fait établi. C’est l’entrée du triage.
+- Ajouter des sources « pour voir », sans règle ni personne pour les lire.
+- Annoncer un taux de faux positifs sur un tas d’alertes non ouvertes.
+- Prendre le TTR du cours pour la clôture d’un incident.
 
 ## Liens
 
-- Vidéos : V1 (SOC), V2 (SIEM).
-- Décision d'outil : `decisions/2026-wazuh-vs-elastic.md`.
-- Lab : `docker/`, exercice 1.
+- V1, qu’est-ce qu’un SOC. V2, SIEM.
+- Décision d’outil : `decisions/2026-wazuh-vs-elastic.md`.
+- Suite : chapitre 2 pour nommer le comportement, chapitre 3 pour les Event ID, chapitre 4 pour la méthode.
