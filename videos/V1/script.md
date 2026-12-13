@@ -96,25 +96,7 @@ Le choix dépend des données, du budget et de l'équipe. Dans ce cours, on util
 | **Faux positif / Vrai positif** | Alerte sans attaque / alerte pour une vraie attaque |
 | **RETEX** | Retour d'expérience après un incident |
 
-> Le SOAR est une **notion** dans ce cours (exclu de la pratique en séance 1, ajouté en définition à la demande du mentor).
-
-## Pour la voix (retour du mentor sur V0)
-
-Écrire les mots difficiles comme ils se prononcent, et **tester 20 secondes** avant de refaire toute la voix. À valider à l'oreille :
-
-| Mot | À écrire pour la voix |
-|---|---|
-| SIEM | sime |
-| EDR | E D R |
-| XDR | X D R |
-| SOAR | sor |
-| IR | I R |
-| RETEX | rétex |
-| Tier | tire |
-| Wazuh | ouazou |
-| Splunk | splonk |
-
-Parler plus lentement : le public découvre les mots.
+> Le SOAR est une **notion** dans ce cours 
 
 ## Checklist prod
 
