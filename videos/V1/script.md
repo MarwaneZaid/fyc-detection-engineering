@@ -1,17 +1,8 @@
 # V1 — Qu'est-ce qu'un SOC ?
 
-- **Durée cible** : 5 min (3 min avant, allongée pour les ajouts demandés par le mentor)
+- **Durée cible** : 5 min 
 - **Responsable** : Marwane (pilotage / V1)
 - **Issue** : #1
-- **Poly** : chapitre 1 (voir `poly_chap1_SOC_definitions.md`)
-
-## Ce qui change (demande du mentor)
-
-1. Ajout des notions **EDR, XDR, SOAR**.
-2. Ajout d'une partie **SIEM** avec une solution **on-premise** et une solution **cloud**, et pourquoi la mettre dans la partie SOC.
-3. Ajout des **définitions** du mentor : baseline utilisateur, playbook, faux positif, vrai positif.
-4. Ajout du point « un **SOC mature** automatise une partie du workflow » (retour du mentor sur V0).
-5. Chaque sigle est expliqué **avant** d'être utilisé (RETEX, IR, tiers).
 
 ## Objectif pédagogique
 
