@@ -5,7 +5,7 @@
 | Livrable | Lien local | Issue |
 |---|---|---|
 | V1 script | [videos/V1/script.md](videos/V1/script.md) | [#1](https://github.com/MarwaneZaid/fyc-detection-engineering/issues/1) |
-| V1 MP4 | `/Users/skat/Desktop/fyc/out/course/V1_FINAL.mp4` | #1 |
+| V1 MP4 | `out/course/V1_FINAL.mp4` (dossier local du projet) | #1 |
 | Intro poly | [poly/00-intro.md](poly/00-intro.md) | [#17](https://github.com/MarwaneZaid/fyc-detection-engineering/issues/17) |
 | État | [etat/2026-12-06.md](etat/2026-12-06.md) | [#31](https://github.com/MarwaneZaid/fyc-detection-engineering/issues/31) |
 | Décision Wazuh | [decisions/2026-wazuh-vs-elastic.md](decisions/2026-wazuh-vs-elastic.md) | [#28](https://github.com/MarwaneZaid/fyc-detection-engineering/issues/28) |

@@ -1,0 +1,27 @@
+# Pipeline pySigma : champs Sigma -> champs de l'indexer Wazuh (index wazuh-alerts-*).
+# STATUT : à valider dans le lab (#36). Les noms de champs sont ceux des événements
+# Windows (eventchannel) décodés par Wazuh ; vérifier dans le dashboard (Discover)
+# sur une vraie alerte avant de faire confiance à la requête générée.
+name: FYC Wazuh Windows field mapping
+priority: 20
+transformations:
+  - id: fyc_wazuh_fields
+    type: field_name_mapping
+    mapping:
+      EventID: data.win.system.eventID
+      IpAddress: data.win.eventdata.ipAddress
+      TargetUserName: data.win.eventdata.targetUserName
+      LogonType: data.win.eventdata.logonType
+      TargetImage: data.win.eventdata.targetImage
+      SourceImage: data.win.eventdata.sourceImage
+      GrantedAccess: data.win.eventdata.grantedAccess
+  # logsource générique process_access = Sysmon Event ID 10
+  - id: fyc_sysmon_process_access
+    type: add_condition
+    conditions:
+      data.win.system.eventID: '10'
+      data.win.system.providerName: Microsoft-Windows-Sysmon
+    rule_conditions:
+      - type: logsource
+        category: process_access
+        product: windows

@@ -1,19 +1,24 @@
-# Corrigé — Exercice 3
+# Corrigé — Mission 3
 
 ## Décisions de référence
 
-1. **NOTHING** ou **CONSULT** — jump host connu + compte service + astreinte documentée : bruit attendu si baseline OK. **CONSULT** si l’astreinte n’est pas trouvée dans le runbook ou si le volume sort de la baseline.
-2. **ESCALATE** — accès LSASS via PowerShell utilisateur hors allowlist = signal fort (**T1003**).
-3. **ESCALATE** (ou **CONSULT** si enrichissement IP / owner en cours sous 15 min) — compte sensible + IP hors jump hosts (**T1021.001**).
+| Alerte | Décision typique | Pourquoi |
+|---|---|---|
+| 1 | **NOTHING** ou **CONSULT** | Jump host + service + astreinte : bruit attendu si baseline OK. CONSULT si astreinte introuvable ou volume hors baseline |
+| 2 | **ESCALATE** | LSASS via PowerShell user hors allowlist → credential dumping probable (**T1003.001**, LSASS Memory) |
+| 3 | **ESCALATE** (ou CONSULT si l'enrichissement de l'IP se fait en moins de 15 minutes) | Compte `-adm` + IP hors jump → latéral / accès admin (**T1021.001**) |
 
-## Exemple de `triage.md` acceptable
+## Checkpoints
 
-```
-Alerte 1: CONSULT — jump host allowlisté et compte service, mais volume 40× hors baseline habituelle ; vérifier ticket astreinte avant NOTHING. ATT&CK T1110 possible si astreinte absente.
-Alerte 2: ESCALATE — ProcessAccess LSASS par powershell.exe session user, hors allowlist = credential dumping probable (T1003).
-Alerte 3: ESCALATE — RDP type 10 vers finance-adm depuis IP non listée ; mouvement latéral / accès admin à risque (T1021.001).
-```
+1. Astreinte absente du runbook, volume hors baseline, ou jump host pas vraiment allowlisté.  
+2. T1003 (OS Credential Dumping), sous-technique T1003.001 (LSASS Memory), tactic Credential Access.  
+3. Signal fort / compte sensible / pas d’explication rapide → ESCALATE ; doute enrichissable vite → CONSULT.
+
+## Débrief attendu
+
+- Ambiguïté souvent sur alerte 1.  
+- Automatisation mature : enrichissement jump host / compte service, score FP, collecte contexte IP/user avant l’humain.
 
 ## Rappel
 
-L’important : la **justification écrite**, pas le mot magique. Deux étudiants peuvent diverger sur alerte 1 (NOTHING vs CONSULT) si le raisonnement tient.
+Deux étudiants peuvent diverger sur alerte 1 (NOTHING vs CONSULT) si le raisonnement tient. L’important : **faits + contexte + suite**.

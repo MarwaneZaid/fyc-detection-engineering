@@ -4,7 +4,8 @@
 - **Durée cible** : 8 min
 - **Tournage avant le** : 08/01/2027
 - **Relu par** : Younès
-- **Poly lié** : Chap.6 Rapport
+- **Poly lié** : Chap.7 Rapport (`poly/06-07-tuning-triage-rapport.md`)
+- **Statut** : vidéo optionnelle, hors des 13 vidéos recommandées (décision #29, en attente du mentor)
 - **Message clé** : Rédiger un mini-rapport clair pour un manager.
 
 > Texte à dire en voix off / face caméra. Rythme : environ 130 mots par minute. Les timecodes viennent de l'Excel du projet.
@@ -102,7 +103,7 @@ Dernier conseil : relis ton rapport comme si tu étais le manager. Après deux m
 
 En résumé : un rapport clair a six parties : résumé, timeline, IoC, impact, actions, recommandations. Court, factuel, utile.
 
-Le modèle est dans le dépôt. Dans la dernière vidéo, on fait la synthèse du cours.
+Le modèle est dans le dépôt. Dans la dernière vidéo, on fait la synthèse du cours. (Si le groupe garde 13 vidéos : remplacer par « Tu retrouves le modèle dans le dépôt et dans le poly, chapitre 7. »)
 
 ---
 
@@ -117,4 +118,4 @@ Le modèle est dans le dépôt. Dans la dernière vidéo, on fait la synthèse d
 - [ ] Section du poly en brouillon sous 7 jours
 - [ ] Fichiers déposés dans videos/ (script + srt + mp4)
 
-_Mots dans le script : 655 (≈ 5.0 min à 130 mots/min)._
+_Mots dans le script : 679 (≈ 5.2 min à 130 mots/min, recompté à la revue du 2026-12-15)._

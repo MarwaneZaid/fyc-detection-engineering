@@ -18,15 +18,43 @@ Sans **centralisation**, pas de corrélation SIEM. Sans **qualité** (horloge, c
 
 ## 3.2 Events Windows clés (cours)
 
-- **4625** — échec de logon (bruteforce / spray).
-- **4624** — succès de logon (souvent après rafale d’échecs).
-- **4688** — création de process (si audit activé ; sinon Sysmon 1).
+Un **log** est une ligne de journal : un événement horodaté. Chaque événement Windows porte un numéro, l’**Event ID**.
+
+| Event ID | Journal | Sens |
+|---|---|---|
+| **4625** | Security | Échec de logon (brute force / spray) |
+| **4624** | Security | Succès de logon (souvent après une rafale d’échecs) |
+| **4688** | Security | Création de process (**non activé par défaut** ; sinon Sysmon 1) |
+| **4732** | Security | Ajout d’un membre à un groupe local |
+| **7045** | **System** (pas Security) | Installation d’un service |
+
+Champs importants de 4624 / 4625 : `TargetUserName` (compte visé), `IpAddress` (source), `LogonType`, et pour 4625 `Status` / `SubStatus` (motif de l’échec, par exemple `0xC000006A` = mot de passe incorrect pour un compte existant, `0xC0000064` = compte inexistant).
+
+### LogonType : comment la session a été ouverte
+
+| LogonType | Nom | Exemple |
+|---|---|---|
+| 2 | Interactive | Clavier de la machine |
+| 3 | Network | Accès à un partage réseau |
+| 5 | Service | Un service qui démarre |
+| 7 | Unlock | Déverrouillage de session |
+| 10 | RemoteInteractive | Bureau à distance (RDP) |
+
+Les **audits** (stratégie de sécurité) décident quels événements Windows écrit. Vérifier avec `auditpol /get /category:*` avant d’écrire une règle : un événement non audité n’existe pas pour le SIEM.
 
 ## 3.3 Sysmon (aperçu)
 
 Sysmon (Sysinternals) enrichit la télémétrie process / réseau / fichiers. Configuration XML critique : trop verbeux = coût et bruit ; trop pauvre = trous de détection.
 
-Pour le lab : config minimale orientée process create + network connect + access LSASS (Event ID Sysmon pertinents selon config).
+Les Event ID Sysmon (différents de ceux de Windows) utiles au cours :
+
+| Sysmon ID | Sens | Cas du cours |
+|---|---|---|
+| **1** | Création de processus (avec ligne de commande) | Outils d’attaque lancés |
+| **3** | Connexion réseau initiée par un processus | C2 |
+| **10** | Accès d’un processus à un autre (ProcessAccess) | Cas B : accès à `lsass.exe` |
+
+Pour le lab : config minimale orientée process create + network connect + accès à LSASS. Sans la section `ProcessAccess` sur `lsass.exe` dans la config, l’ID 10 n’est jamais écrit et la règle du cas B ne voit rien. Les événements arrivent dans le journal `Microsoft-Windows-Sysmon/Operational` ; l’agent Wazuh doit être configuré pour le lire.
 
 ## 3.4 Checklist collecte
 

@@ -1,24 +1,53 @@
-# Corrigé — Exercice 1
+# Corrigé — Mission 1
 
-## Attendu
+## Échauffement
 
-- `docker compose up -d` (ou commande doc) sans erreur bloquante ; `docker compose ps` montre les services up.
-- Preuve : capture dashboard **ou** `curl` API manager (ex. `https://localhost:55000` selon compose) documenté dans la PR.
-- Evidence : au moins un event **4625** avec `Timestamp`, `IpAddress`, `TargetUserName` (anonymisés). Référence : `evidence/sample_4625.json`.
-- PR : description remplie, pas de secrets, branche `prenom/ex1-lab`.
+Centraliser les logs permet de **corréler** (voir une rafale sur plusieurs machines / dans le temps) sans ouvrir chaque hôte à la main.
 
-## Exemple de preuve curl (à adapter)
+## Checkpoints
 
-```bash
-curl -k -u wazuh-wui:ChangeMe_LabOnly \
-  -X GET "https://localhost:55000/"
-```
+| # | Attendu (ordre d’idée) |
+|---|---|
+| A | Isoler le travail, revue en PR, ne pas casser `main` |
+| B | `docker compose logs` (ou logs du service qui boucle) |
+| C | **Visibilité** / collecte — pas encore de « détection utile » sans bonnes règles |
+| D | **Non** — un échec de mdp arrive tous les jours ; c’est le **contexte** (volume, succès après, source) qui compte |
 
-Si l’API répond (même 401/403 JSON), le manager écoute — noter le code HTTP dans la PR.
+## Réponses détaillées
+
+- **A** — Une branche isole ton travail : tu peux casser, corriger et faire relire sans toucher à `main`.
+- **B** — `docker compose logs --tail=80 <service>` : on lit d'abord la fin des logs du service qui boucle.
+- **C** — De la **visibilité** : les logs sont centralisés et cherchables. Sans règle, il n'y a pas encore d'alerte utile.
+- **D** — Non. Un échec de mot de passe arrive tous les jours. Ce qui compte : le volume, la source, et un succès juste après.
+
+## Preuve lab
+
+- `docker compose ps` collé  
+- `curl -k …55000` → **401** attendu (403 accepté) : le manager écoute et demande une authentification  
+- Indexer/dashboard en crash certs : **acceptable** sur le compose pédagogique actuel (documenter + pointer #36)  
+- Capture dashboard = bonus seulement
+
+## Evidence
+
+Au minimum EventID 4625 + Timestamp + IpAddress + TargetUserName, anonymisés.  
+`sample_4625.json` est un modèle acceptable s’il est adapté (idéalement timestamp « bizarre » pour l’exo 3).
+
+## Bonus logtest
+
+Si l'étudiant a testé `sample_4625_wazuh.json` dans `wazuh-logtest` : on attend qu'il cite la règle qui correspond (règle Wazuh 60122, « Logon Failure - Unknown user or bad password », pour un 4625 — à vérifier dans sa version). Un « format non reconnu » honnêtement décrit est acceptable : le bonus n'est pas noté.
+
+## Barème indicatif (/10)
+
+| Critère | Détail des points |
+|---|---|
+| Lab up + preuve (ps + code HTTP) | 4 : `ps` collé (1), code 401/403 (2), analyse si un service boucle (1) |
+| Evidence 4625 | 3 : champs obligatoires (2), anonymisation (1) |
+| PR + checkpoints | 3 : template (1), checkpoints A–D réfléchis (2) |
 
 ## Erreurs fréquentes
 
-- Oublier la RAM Docker (≥ 4–8 Go selon stack).
-- Commit de `.env` avec mots de passe.
-- Log non anonymisé (noms réels, IP publiques).
-- Evidence au mauvais chemin (hors `exercises/01-lab-docker-github/evidence/`).
+- Commit de `.env` secrets  
+- IP / noms réels  
+- « Lab up » sans aucune preuve  
+- Abandon parce que le dashboard ne s’ouvre pas (alors que l’API manager répond)  
+- Checkpoints laissés vides (l’exo est pédagogique : on veut le raisonnement)

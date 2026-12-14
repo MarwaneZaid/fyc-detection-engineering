@@ -4,14 +4,16 @@
 
 | Personne | Domaine | Premières cartes |
 |---|---|---|
-| Marwane Zaid | Pilotage | V1, intro poly, état, décisions |
+| Marwane Zaid | Pilotage (responsable domaine) | V1, intro poly, état, décisions |
 | Victor Tassart | Forme | V2, V4 |
 | Younès Hannour | Poly | Chapitres 1 et 2 |
 | Jacques-D'evaldo Tobossou | Labs | V3, Docker (#36) |
 
-Rappel : une personne **répond** d’un domaine (qualité + suivi mentor), tout le monde peut contribuer.
+Rappel : une personne **répond** d’un domaine (dit quand une carte est prête pour le mentor). Le **pilotage se fait à quatre** (ordre du jour, état, rapports, tableau) — on avance et on valide ensemble. Tout le monde écrit.
 
 ## Décision
 
 - [x] Proposition initiale (README)
-- [ ] Confirmation écrite de chaque membre sur l’issue #30
+- [x] Younès : pilotage collectif + responsable domaine OK (`issue #30`)
+- [x] Marwane : confirme (pas de pilotage solo)
+- [ ] Victor / Jacques : confirmer en commentaire sur #30

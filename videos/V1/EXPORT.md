@@ -2,4 +2,4 @@
 
 Fichier : `/Users/skat/Desktop/fyc/out/course/V1_FINAL.mp4`
 
-Taille : 5.4 MB
+Taille : 26.2 MB

@@ -1,0 +1,38 @@
+{
+  "_comment": "Même événement que sample_4625.json, au format des journaux Windows décodés par Wazuh (eventchannel). Modèle à valider dans le lab (#36) avec wazuh-logtest ; les valeurs sont fictives.",
+  "win": {
+    "system": {
+      "providerName": "Microsoft-Windows-Security-Auditing",
+      "providerGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+      "eventID": "4625",
+      "version": "0",
+      "level": "0",
+      "task": "12546",
+      "opcode": "0",
+      "keywords": "0x8010000000000000",
+      "systemTime": "2026-12-06T03:14:22.000000000Z",
+      "eventRecordID": "1000",
+      "channel": "Security",
+      "computer": "lab-win-01.fyc.local",
+      "severityValue": "AUDIT_FAILURE"
+    },
+    "eventdata": {
+      "subjectUserSid": "S-1-0-0",
+      "subjectUserName": "-",
+      "subjectDomainName": "-",
+      "subjectLogonId": "0x0",
+      "logonType": "3",
+      "targetUserSid": "S-1-0-0",
+      "targetUserName": "svc_backup",
+      "targetDomainName": "FYCLAB",
+      "status": "0xc000006d",
+      "failureReason": "%%2313",
+      "subStatus": "0xc000006a",
+      "workstationName": "WS-UNKNOWN",
+      "ipAddress": "10.50.3.88",
+      "ipPort": "49812",
+      "logonProcessName": "NtLmSsp",
+      "authenticationPackageName": "NTLM"
+    }
+  }
+}

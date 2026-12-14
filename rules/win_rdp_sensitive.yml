@@ -1,16 +1,22 @@
-title: RDP Logon to Sensitive Account Outside Baseline
-id: fyc-win-rdp-sensitive
+# Cas C — RDP vers un compte sensible (ATT&CK T1021.001, Remote Services: Remote Desktop Protocol)
+# LogonType 10 = RemoteInteractive (session Bureau à distance / RDP).
+# Limite Sigma : une règle ne sait pas dire "hors horaires". Ce critère se traite
+# au triage (ou dans le SIEM via une règle d'heure), pas dans ce fichier.
+title: RDP Logon to Sensitive Account From Unexpected Source
+id: c94de2ae-d48c-4764-a8eb-d540065f238c
 status: experimental
 description: >
-  Succès de logon RDP (type 10) vers un compte sensible hors fenêtre / hors jump host.
+  Succès de logon RDP (4624, LogonType 10) vers un compte sensible (suffixe -adm
+  ou _admin) depuis une IP qui n'est pas un jump host connu. L'horaire n'est pas
+  testé ici : à vérifier au triage.
 references:
   - https://attack.mitre.org/techniques/T1021/001/
 author: FYC Detection Engineering
 date: 2026/12/06
+modified: 2026/12/15
 tags:
-  - attack.lateral_movement
+  - attack.lateral-movement
   - attack.t1021.001
-  - fyc.cas_c
 logsource:
   product: windows
   service: security
@@ -28,5 +34,5 @@ detection:
   condition: selection and not filter_jump
 falsepositives:
   - Astreinte légitime non documentée
-  - Nouveau jump host pas encore en allowlist
+  - Nouveau jump host pas encore dans filter_jump
 level: medium

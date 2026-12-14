@@ -1,3 +1,5 @@
+> **ARCHIVE — ne pas utiliser.** Première version (3 min), remplacée par `script.md` (qui intègre le retour du mentor). Fichier à supprimer une fois le groupe d'accord.
+
 # V1 — Qu’est-ce qu’un SOC ?
 
 **Durée cible :** 3 min  

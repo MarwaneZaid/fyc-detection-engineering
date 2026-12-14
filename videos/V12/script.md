@@ -68,7 +68,7 @@ On change une seule chose à la fois. Sinon, on ne sait pas ce qui a marché. Et
   <!-- Seuil : 10 échecs en 5 min depuis la même IP -->
   <rule id="100100" level="10" frequency="10" timeframe="300">
     <if_matched_sid>60122</if_matched_sid>
-    <same_source_ip />
+    <same_field>win.eventdata.ipAddress</same_field>
     <description>Brute force : 10 échecs de connexion en 5 min depuis la même IP</description>
     <mitre><id>T1110</id></mitre>
   </rule>
@@ -84,10 +84,13 @@ On change une seule chose à la fois. Sinon, on ne sait pas ce qui a marché. Et
 ```
 
 ```bash
-docker compose exec wazuh.manager /var/ossec/bin/wazuh-control restart
+# 1. vérifier la syntaxe des règles
+docker compose exec wazuh.manager /var/ossec/bin/wazuh-analysisd -t
+# 2. redémarrer le manager pour charger local_rules.xml
+docker compose restart wazuh.manager
 ```
 
-> À tester dans le lab avant le tournage (l'ID 60122 = échec de connexion Windows dans Wazuh ; vérifier dans ta version).
+> À tester dans le lab avant le tournage. Vérifié dans les règles Wazuh 4.9.0 : l'ID 60122 = « Logon Failure - Unknown user or bad password » (4625), et les champs s'écrivent `win.eventdata.ipAddress` et `win.eventdata.targetUserName`. Wazuh a déjà une règle 60204 « Multiple Windows Logon Failures » (même IP) : en production, on la règle avec `overwrite="yes"` au lieu d'en créer une nouvelle ; ici, la règle 100100 est un exemple pédagogique. À vérifier au tournage : que l'exception de la règle 100101 est bien prise en compte aussi par la règle de seuil 100100.
 
 ## 4:30 → 6:00 — Mesurer avant / après
 
@@ -97,9 +100,9 @@ docker compose exec wazuh.manager /var/ossec/bin/wazuh-control restart
 
 Après chaque changement, on mesure. Avant et après, sur la même durée. Par exemple sept jours. On compte trois choses : le nombre d'alertes, le nombre de vraies alertes, et la précision.
 
-Dans le lab Wazuh, je compte les alertes d'une règle avec cette commande, dans le conteneur du manager. Elle est à l'écran.
+Dans le lab Wazuh, je compte les alertes d'une règle avec cette commande, dans le conteneur du manager. Elle est à l'écran. (Les noms de conteneur et de service viennent de la stack officielle, option A du `docker/README.md`.)
 
-Prenons un exemple fictif. Avant : trois cent quarante alertes par semaine, dont douze vraies. La précision est d'environ trois et demi pour cent.
+Prenons un exemple fictif, avec des chiffres inventés pour l'illustration. Avant : trois cent quarante alertes par semaine, dont douze vraies. La précision est d'environ trois et demi pour cent.
 
 Après le tuning : trente-cinq alertes, dont onze vraies. La précision monte à environ trente et un pour cent.
 
@@ -154,4 +157,4 @@ Prochaine vidéo : le triage Tier 1.
 - [ ] Section du poly en brouillon sous 7 jours
 - [ ] Fichiers déposés dans videos/ (script + srt + mp4)
 
-_Mots dans le script : 732 (≈ 5.6 min à 130 mots/min)._
+_Mots dans le script : 754 (≈ 5.8 min à 130 mots/min, recompté à la revue du 2026-12-15)._

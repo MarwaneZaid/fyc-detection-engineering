@@ -1,5 +1,7 @@
 # V15 — Synthèse
 
+> Vidéo optionnelle, hors des 13 vidéos recommandées (décision #29, en attente du mentor). Si elle est abandonnée, la synthèse devient la fin de V13.
+
 **Durée cible :** 2–3 min  
 **Issue :** #15
 

@@ -1,29 +1,69 @@
-title: Windows Multiple Failed Logons Then Success
-id: fyc-win-bruteforce-4625
+# Cas A — Brute force / password spray (ATT&CK T1110)
+# Deux règles dans ce fichier (séparées par ---) :
+#   1. une règle "de base" : un échec de logon Windows (4625) ;
+#   2. une règle de CORRÉLATION (spec Sigma "correlation") : au moins 10 échecs
+#      depuis la même IpAddress en 5 minutes.
+# Le "succès 4624 juste après" n'est volontairement PAS dans cette règle :
+# c'est le signal qui fait passer l'alerte de "suspect" à "critique" au triage
+# (voir exercices/02-regle-versionnee, option 4).
+title: Windows Failed Logon (4625)
+name: fyc_win_failed_logon
+id: d35c84d4-c281-4de6-806e-4d9c920f9f09
 status: experimental
 description: >
-  Détecte une rafale d'échecs de logon (4625) suivie d'un succès (4624)
-  depuis une même source — candidat brute force / password spray.
+  Échec d'ouverture de session Windows (Security 4625), source réseau connue.
+  Règle de base, utilisée par la corrélation ci-dessous. Seule, elle est trop bruyante.
 references:
   - https://attack.mitre.org/techniques/T1110/
 author: FYC Detection Engineering
 date: 2026/12/06
+modified: 2026/12/15
 tags:
-  - attack.credential_access
+  - attack.credential-access
   - attack.t1110
-  - fyc.cas_a
 logsource:
   product: windows
   service: security
 detection:
-  selection_fail:
+  selection:
     EventID: 4625
-  selection_success:
-    EventID: 4624
-  timeframe: 10m
-  # Intention pédagogique : rafale d'échecs puis succès (à adapter backend SIEM)
-  condition: selection_fail | count() by IpAddress > 10
+  filter_no_source:
+    IpAddress:
+      - '-'
+      - '::1'
+      - '127.0.0.1'
+  condition: selection and not filter_no_source
 falsepositives:
-  - Scripts d'inventaire / scans vulnérabilités mal cadrés
-  - Comptes de service avec mauvais secret (bruit récurrent)
+  - Mot de passe mal tapé (un échec isolé est normal)
+level: informational
+---
+title: Windows Multiple Failed Logons From Same Source
+id: 38adf28c-fc75-416c-b4f4-0f91877b9772
+status: experimental
+description: >
+  Au moins 10 échecs de logon (4625) depuis la même adresse IP en 5 minutes :
+  candidat brute force (un compte, beaucoup de mots de passe) ou password spray
+  (beaucoup de comptes, peu de mots de passe). Au triage, chercher un 4624
+  (succès) de la même IP juste après : si oui, escalader.
+references:
+  - https://attack.mitre.org/techniques/T1110/
+author: FYC Detection Engineering
+date: 2026/12/06
+modified: 2026/12/15
+tags:
+  - attack.credential-access
+  - attack.t1110
+correlation:
+  type: event_count
+  rules:
+    - fyc_win_failed_logon
+  group-by:
+    - IpAddress
+  timespan: 5m
+  condition:
+    gte: 10
+falsepositives:
+  - Scanner de vulnérabilités ou script d'inventaire mal cadré
+  - Compte de service avec un mauvais mot de passe (bruit récurrent, à mettre en allowlist précise)
+  - Poste derrière un NAT : beaucoup d'utilisateurs légitimes sous la même IP
 level: high

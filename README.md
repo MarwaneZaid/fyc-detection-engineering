@@ -36,13 +36,13 @@ git config user.email "email-du-compte-github"
 
 | Dossier | Contenu |
 |---|---|
-| `videos/` | Scripts V0–V15, sous-titres, liens des vidéos |
-| `poly/` | Rapport écrit, 40 pages ± 2 (brouillons ch.0–7) |
-| `rules/` | Règles Sigma (3 cas Windows) |
+| `videos/` | Scripts V0–V13 (V14 et V15 optionnelles), sous-titres, lexique voix de synthèse |
+| `poly/` | Rapport écrit, 40 pages ± 2 (brouillons ch.0–7) et glossaire |
+| `rules/` | Règles Sigma (3 cas Windows) et pipeline Wazuh |
 | `exercises/` | 3 exercices Docker / GitHub et leurs corrigés |
 | `exam/` | Sujet, corrigé, barème |
-| `docker/` | Lab reproductible (cold start Wazuh proposé) |
-| `decisions/` | Décisions de séance (SIEM, nb vidéos, rôles) |
+| `docker/` | Lab reproductible (Wazuh retenu, cold start à tester) |
+| `decisions/` | Décisions de séance (SIEM : Wazuh retenu, nb vidéos, rôles) |
 | `etat/` | Points d’avancement hebdo |
 
 Socle initial posé le 2026-12-06 : voir `etat/2026-12-06.md`.

@@ -1,19 +1,32 @@
-# Cold-start pédagogique — à valider (#36, décision Wazuh).
-# Remplace/complète par le compose officiel Wazuh single-node si besoin.
+# Compose pédagogique léger — à valider (#36, décision Wazuh).
+# ATTENTION : sans les certificats générés par Wazuh (voir README, option A),
+# wazuh.indexer et wazuh.dashboard NE démarrent PAS. Seul wazuh.manager est utilisable
+# avec ce fichier. Pour le lab complet (dashboard inclus), utiliser la stack officielle
+# wazuh-docker v4.9.0 single-node (README, option A).
+# Les mots de passe viennent du fichier .env (cp .env.example .env). Aucun mot de passe n'est écrit ici.
 services:
   wazuh.manager:
     image: wazuh/wazuh-manager:4.9.0
     hostname: wazuh.manager
     restart: unless-stopped
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 655360
+        hard: 655360
     ports:
-      - "1514:1514"
-      - "1515:1515"
-      - "55000:55000"
+      - "1514:1514"   # agents : envoi des événements
+      - "1515:1515"   # agents : enrôlement
+      - "55000:55000" # API REST du manager
     environment:
       - INDEXER_URL=https://wazuh.indexer:9200
       - INDEXER_USERNAME=${INDEXER_USERNAME:-admin}
-      - INDEXER_PASSWORD=${INDEXER_PASSWORD:-SecretPassword}
+      - INDEXER_PASSWORD=${INDEXER_PASSWORD:?copier .env.example vers .env}
       - FILEBEAT_SSL_VERIFICATION_MODE=none
+      - API_USERNAME=${API_USERNAME:-wazuh-wui}
+      - API_PASSWORD=${API_PASSWORD:?copier .env.example vers .env}
     volumes:
       - wazuh_api_configuration:/var/ossec/api/configuration
       - wazuh_etc:/var/ossec/etc
@@ -25,6 +38,13 @@ services:
     image: wazuh/wazuh-indexer:4.9.0
     hostname: wazuh.indexer
     restart: unless-stopped
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
     environment:
       - OPENSEARCH_JAVA_OPTS=-Xms1g -Xmx1g
     volumes:
@@ -39,10 +59,12 @@ services:
       - "443:5601"
     environment:
       - INDEXER_USERNAME=${INDEXER_USERNAME:-admin}
-      - INDEXER_PASSWORD=${INDEXER_PASSWORD:-SecretPassword}
+      - INDEXER_PASSWORD=${INDEXER_PASSWORD:?copier .env.example vers .env}
       - WAZUH_API_URL=https://wazuh.manager
       - DASHBOARD_USERNAME=${DASHBOARD_USERNAME:-kibanaserver}
-      - DASHBOARD_PASSWORD=${DASHBOARD_PASSWORD:-kibanaserver}
+      - DASHBOARD_PASSWORD=${DASHBOARD_PASSWORD:?copier .env.example vers .env}
+      - API_USERNAME=${API_USERNAME:-wazuh-wui}
+      - API_PASSWORD=${API_PASSWORD:?copier .env.example vers .env}
     networks: [wazuh]
     depends_on: [wazuh.indexer, wazuh.manager]
 

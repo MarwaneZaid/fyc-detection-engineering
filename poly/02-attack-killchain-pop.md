@@ -6,19 +6,23 @@ Donner un langage commun pour décrire les attaques et choisir ce qu’on détec
 
 ## 2.1 MITRE ATT&CK
 
-**ATT&CK** est un catalogue de techniques d’adversaires observées en conditions réelles. Une entrée typique :
+**ATT&CK** (Adversarial Tactics, Techniques, and Common Knowledge) est une base de connaissances publique des comportements d’attaquants observés en conditions réelles. Elle s’organise en trois niveaux, à lire dans cet ordre :
 
-- **Tactic** — le *pourquoi* (Initial Access, Execution, Persistence…).
-- **Technique / sous-technique** — le *comment* (ex. T1059.001 PowerShell).
-- **Procedure** — l’implémentation concrète chez un acteur.
+1. **Tactic** — le *pourquoi* : le but de l’attaquant à une étape. Exemples : Initial Access (entrer), Execution (faire tourner du code), Persistence (rester), Credential Access (voler des identifiants), Command and Control (piloter la machine à distance), Exfiltration (faire sortir des données).
+2. **Technique** (et **sous-technique**) — le *comment*. Exemples : T1110 Brute Force et T1003 OS Credential Dumping, toutes deux sous la tactic Credential Access ; T1003.001 est la sous-technique « LSASS Memory ».
+3. **Procedure** — le détail concret chez un acteur : quel outil, quelle commande, dans quel ordre.
 
-Un **TTP** décrit donc un comportement, pas seulement une IP ou un hash.
+Une fois ces trois niveaux compris, on peut utiliser le sigle **TTP** (Tactics, Techniques and Procedures) : il désigne ces trois niveaux ensemble, c’est-à-dire un comportement, pas seulement une IP ou un hash.
+
+> Piège : **Command and Control** (C2 : la machine infectée est pilotée à distance) et **Exfiltration** (faire sortir des données) sont deux tactics distinctes, même si elles apparaissent souvent dans la même attaque.
+
+Fil rouge du cours : tactic Credential Access → technique T1110 (brute force) → procedure : tel outil avec telle liste de mots de passe.
 
 Implication SOC : une bonne détection cible un comportement réutilisable, pas un indicateur qui expire demain.
 
 ## 2.2 Cyber Kill Chain (Lockheed Martin)
 
-Modèle linéaire en étapes (reconnaissance → weaponization → delivery → exploitation → installation → C2 → actions on objectives). Utile pour raconter une attaque ; moins granulaire qu’ATT&CK pour écrire des règles.
+Modèle linéaire en sept étapes : reconnaissance → armement (*weaponization*) → livraison (*delivery*) → exploitation → installation → commande et contrôle (C2) → actions sur l’objectif. Utile pour raconter une attaque ; moins granulaire qu’ATT&CK pour écrire des règles. (Ici « C2 » est une étape de la Kill Chain ; dans ATT&CK c’est une tactic.)
 
 Usage pédagogique : situer *où* dans la chaîne on détecte (plus tôt = mieux, mais souvent plus de faux positifs).
 
@@ -26,11 +30,16 @@ Usage pédagogique : situer *où* dans la chaîne on détecte (plus tôt = mieux
 
 Plus on force l’attaquant à changer quelque chose de coûteux, plus la détection « fait mal » :
 
-| Niveau (bas → haut) | Exemple | Coût pour l’attaquant |
+Un **IOC** (Indicator of Compromise) est une trace technique d’une attaque connue : hash, adresse IP, nom de domaine.
+
+| Niveau (bas → haut) | Exemple | Difficulté à changer pour l’attaquant |
 |---|---|---|
-| Hash / IP / Domaine | IOC | Faible (rotation facile) |
-| Outils | binary custom | Moyen |
-| TTP | procédure | Élevé |
+| Valeurs de hash | empreinte d’un fichier | Triviale (un octet change le hash) |
+| Adresses IP | serveur loué | Facile |
+| Noms de domaine | domaine de C2 | Simple (un peu de temps et d’argent) |
+| Artefacts réseau / système | clé de registre, en-tête réseau particulier | Gênante |
+| Outils | programme de dump d’identifiants | Difficile |
+| TTP | comportement complet | Très difficile |
 
 Le cours privilégie volontairement le haut de la pyramide (comportements), tout en montrant pourquoi les IOC restent utiles en enrichissement.
 
@@ -45,7 +54,7 @@ Exercice mental récurrent :
 
 ## À retenir
 
-- ATT&CK = langage commun des techniques.
+- ATT&CK = langage commun, en trois niveaux : tactic (pourquoi), technique (comment), procedure (détail concret) ; TTP = les trois ensemble.
 - Kill Chain = récit linéaire.
 - Pyramid of Pain = privilégier les TTP.
 - Mapper alerte ↔ technique avant d’écrire la règle.

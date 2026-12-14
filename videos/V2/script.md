@@ -49,7 +49,7 @@ Retiens cette phrase : un SIEM ne protège pas. Il ne bloque rien. Il donne de l
 
 Voyons comment ça marche. C'est un pipeline en cinq temps.
 
-Étape un : collecter. Un agent installé sur la machine envoie les logs au SIEM. Dans notre lab, c'est l'agent Wazuh sur Windows. On peut aussi recevoir des logs par syslog ou par API.
+Étape un : collecter. Un agent installé sur la machine envoie les logs au SIEM. Dans notre lab, c'est l'agent Wazuh sur Windows. On peut aussi recevoir des logs par syslog, un protocole standard d'envoi de journaux, ou par API.
 
 Étape deux : parser. Un log brut, c'est du texte ou du XML. Le SIEM le découpe en champs : le nom du compte, l'adresse IP source, le numéro d'événement, l'heure. Grâce à ça, on peut chercher et comparer.
 
@@ -75,7 +75,7 @@ Sur une machine Windows, tu peux les voir avec cette commande PowerShell. Elle e
 
 Dans le SIEM, voilà ce qui se passe. L'agent envoie les événements. Le SIEM lit les champs : le compte visé, l'adresse IP source, le type d'ouverture de session. Puis la règle compte les échecs.
 
-Un échec : rien. Dix échecs en deux minutes, sur le même compte, depuis la même IP : c'est une alerte. Et si un 4624, une connexion réussie, arrive juste après, c'est encore plus grave. Le mot de passe a peut-être été trouvé.
+Un échec : rien. Dix échecs en cinq minutes, depuis la même adresse I P : c'est une alerte. Et si un 4624, une connexion réussie, arrive juste après, c'est encore plus grave. Le mot de passe a peut-être été trouvé.
 
 Voilà la différence entre un log et une alerte. Le log dit ce qui s'est passé. L'alerte dit : regarde ici, c'est important.
 
@@ -94,7 +94,7 @@ Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625} -MaxEvents 5 |
 
 Pour mesurer un SIEM, on utilise deux indicateurs.
 
-TTD : time to detect, le temps pour détecter. C'est le temps entre le début de l'attaque et l'alerte.
+TTD : time to detect, le temps pour détecter. En pratique, on parle souvent de moyennes : MTTD et MTTR. C'est le temps entre le début de l'attaque et l'alerte.
 
 TTR : time to respond, le temps pour répondre. C'est le temps entre l'alerte et l'action.
 
@@ -114,7 +114,7 @@ Pour le lab, on a choisi Wazuh. Pourquoi ?
 
 Wazuh est gratuit, open source, et il se lance facilement avec Docker. Il contient déjà l'agent, le moteur de règles et le tableau de bord.
 
-Elastic Security est très puissant aussi, mais il demande plus de travail pour tout assembler. Il reste notre solution de secours.
+Elastic Security est très puissant aussi, et très présent en entreprise. Mais il est plus lourd à installer et à faire tourner sur un ordinateur d'étudiant. On le cite dans le cours comme alternative, pas comme lab.
 
 Pour lancer Wazuh en local, les commandes sont à l'écran. Tu les retrouveras dans le dépôt.
 
@@ -123,14 +123,16 @@ Le but du cours n'est pas l'outil. Les idées sont les mêmes partout : collecte
 **Commandes à montrer** :
 
 ```bash
-git clone https://github.com/wazuh/wazuh-docker.git
+# Linux / WSL2 uniquement : l'indexer exige cette valeur
+sudo sysctl -w vm.max_map_count=262144
+git clone --depth 1 -b v4.9.0 https://github.com/wazuh/wazuh-docker.git
 cd wazuh-docker/single-node
 docker compose -f generate-indexer-certs.yml run --rm generator
 docker compose up -d
 docker compose ps
 ```
 
-> À vérifier avant le tournage : la bonne version (branche/tag) et les identifiants par défaut sont dans le README de wazuh-docker. Le lab final de Jacques fait foi.
+> Version figée : tag `v4.9.0` (le dépôt wazuh-docker sans tag suit la dernière version, qui peut différer). Les identifiants par défaut sont dans le README de wazuh-docker : ne pas les montrer à l'écran. Procédure détaillée : `docker/README.md` (option A). À tester avant le tournage : le lab final de Jacques fait foi.
 
 ## 7:30 → 8:00 — Takeaway
 
@@ -140,7 +142,7 @@ docker compose ps
 
 Pour résumer : un SIEM transforme des logs dispersés en alertes utilisables. Cinq étapes : collecter, parser, enrichir, corréler, alerter.
 
-Dans la prochaine vidéo, on voit MITRE ATT&CK, la carte des techniques des attaquants. À bientôt.
+Dans la prochaine vidéo, on voit MITRE ATT&CK, la grille qui décrit comment agissent les attaquants. À bientôt.
 
 ---
 
@@ -155,4 +157,4 @@ Dans la prochaine vidéo, on voit MITRE ATT&CK, la carte des techniques des atta
 - [ ] Section du poly en brouillon sous 7 jours
 - [ ] Fichiers déposés dans videos/ (script + srt + mp4)
 
-_Mots dans le script : 780 (≈ 6.0 min à 130 mots/min)._
+_Mots dans le script : 813 (≈ 6.3 min à 130 mots/min, recompté à la revue du 2026-12-15)._

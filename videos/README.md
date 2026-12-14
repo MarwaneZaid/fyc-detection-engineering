@@ -5,7 +5,7 @@
 Les binaires ne sont **pas** dans Git. Exports locaux :
 
 ```
-/Users/skat/Desktop/fyc/out/course/Vx_FINAL.mp4
+<dossier du projet>/out/course/Vx_FINAL.mp4
 ```
 
 Chaque dossier `Vx/` contient :
@@ -33,6 +33,8 @@ Chaque dossier `Vx/` contient :
 | V13 | Triage Tier 1 | [V13/script.md](V13/script.md) |
 
 V14/V15 : optionnels (voir `decisions/2026-13-ou-15-videos.md`).
+
+Autres fichiers : `LEXIQUE_TTS.md` (écriture des sigles et numéros pour la voix de synthèse), `V1/script0.md` (ancienne version, à supprimer).
 
 ## Rebuild
 

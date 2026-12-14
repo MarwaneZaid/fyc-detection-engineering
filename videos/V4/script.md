@@ -45,13 +45,13 @@ La Kill Chain a été créée par Lockheed Martin. Elle découpe une attaque en 
 
 Étape six : commande et contrôle, ou C2. La machine infectée parle avec le serveur de l'attaquant, qui la pilote à distance.
 
-Étape sept : actions sur l'objectif. Il vole des données, chiffre les fichiers, ou se déplace vers l'Active Directory pour prendre le contrôle du domaine.
+Étape sept : actions sur l'objectif. Il vole des données, chiffre les fichiers, ou se déplace vers l'Active Directory, l'annuaire central des comptes et des machines Windows de l'entreprise, pour prendre le contrôle du domaine.
 
 Sept étapes : reconnaissance, armement, livraison, exploitation, installation, C2, objectif.
 
 ## 3:00 → 4:00 — Où agir : coût et efficacité
 
-**À l'écran** : Même schéma, avec les étapes 1 et 2 grisées (« hors de chez nous ») et les étapes 3 à 7 en couleur avec un exemple d'Event ID.
+**À l'écran** : Même schéma, avec les étapes 1 et 2 grisées (« hors de chez nous ») et les étapes 3 à 7 en couleur avec un exemple d'Event ID (7045 : journal System ; Sysmon 3 : journal Sysmon).
 
 **Texte à dire** :
 
@@ -61,7 +61,7 @@ Mais les premières étapes se passent en dehors de chez nous. On ne voit pas la
 
 Pour un SOC, les étapes où l'on a des logs sont surtout : livraison, exploitation, installation, C2 et actions sur l'objectif.
 
-Exemple Windows : l'installation crée un service, événement 7045. Le C2 crée des connexions réseau vers l'extérieur, Sysmon événement 3.
+Exemple Windows : l'installation crée un service, événement 7045, dans le journal System. Le C2 crée des connexions réseau vers l'extérieur, Sysmon événement 3. Sysmon est un outil de journalisation Windows qu'on verra en détail dans deux vidéos.
 
 Le but est d'avoir une détection à plusieurs étapes. Si on rate l'une, on attrape la suivante.
 
@@ -83,7 +83,7 @@ Au milieu : les artefacts réseau et système. Par exemple une clé de registre 
 
 Plus haut : les outils. Si on détecte l'outil lui-même, il doit en trouver ou en écrire un autre. C'est difficile.
 
-Tout en haut : les TTP, tactiques, techniques et procédures. C'est la façon de faire de l'attaquant. Changer son comportement, c'est très dur et ça demande beaucoup de travail.
+Tout en haut : les TTP, les tactics, techniques et procedures vues dans la vidéo précédente. C'est la façon de faire de l'attaquant. Changer son comportement, c'est très dur et ça demande beaucoup de travail.
 
 Retiens : en bas, c'est facile à détecter mais facile à contourner. En haut, c'est plus dur à détecter, mais ça fait vraiment mal à l'attaquant.
 
@@ -135,4 +135,4 @@ Détecter un comportement vaut mieux que bloquer une IP jetable. Dans la prochai
 - [ ] Section du poly en brouillon sous 7 jours
 - [ ] Fichiers déposés dans videos/ (script + srt + mp4)
 
-_Mots dans le script : 731 (≈ 5.6 min à 130 mots/min)._
+_Mots dans le script : 765 (≈ 5.9 min à 130 mots/min, recompté à la revue du 2026-12-15)._

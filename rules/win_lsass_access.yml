@@ -1,22 +1,30 @@
+# Cas B — Accès mémoire à LSASS (ATT&CK T1003.001, OS Credential Dumping: LSASS Memory)
+# Logsource générique process_access = Sysmon Event ID 10 (le pipeline du SIEM fait la correspondance).
+# Prérequis : Sysmon installé ET configuré pour journaliser l'Event ID 10 (ProcessAccess)
+# sur lsass.exe. Sans cette règle dans la config Sysmon, la détection ne verra rien.
+# GrantedAccess = droits demandés sur le process cible (masque de bits) :
+#   0x0010 = lire la mémoire (VM_READ) ; 0x1000 = interroger le process ;
+#   0x1010 / 0x1410 = lecture mémoire + requête (typique des outils de dump) ;
+#   0x143a = idem + écriture / création de thread ; 0x1fffff = tous les droits.
 title: Suspicious Process Access to LSASS
-id: fyc-win-lsass-access
+id: bc5c602f-fa5a-430c-bf0e-ba151139ae1b
 status: experimental
 description: >
-  Accès mémoire à LSASS par un process hors allowlist — candidat credential dumping (T1003).
+  Un process hors allowlist ouvre lsass.exe avec des droits de lecture mémoire :
+  candidat credential dumping (T1003.001), par exemple Mimikatz ou ProcDump.
 references:
-  - https://attack.mitre.org/techniques/T1003/
+  - https://attack.mitre.org/techniques/T1003/001/
 author: FYC Detection Engineering
 date: 2026/12/06
+modified: 2026/12/15
 tags:
-  - attack.credential_access
-  - attack.t1003
-  - fyc.cas_b
+  - attack.credential-access
+  - attack.t1003.001
 logsource:
+  category: process_access
   product: windows
-  service: sysmon
 detection:
   selection:
-    EventID: 10
     TargetImage|endswith: '\lsass.exe'
     GrantedAccess|contains:
       - '0x1010'
@@ -27,8 +35,9 @@ detection:
     SourceImage|endswith:
       - '\MsMpEng.exe'
       - '\csrss.exe'
+      - '\wininit.exe'
   condition: selection and not filter_main
 falsepositives:
-  - EDR / AV légitimes non listés
-  - Outils d'admin (ProcDump) en maintenance — allowlist temporaire documentée
+  - EDR / antivirus légitimes non listés dans filter_main
+  - Outils d'admin (ProcDump, Process Explorer) en maintenance — allowlist temporaire documentée
 level: high

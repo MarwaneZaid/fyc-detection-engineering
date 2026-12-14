@@ -1,111 +1,121 @@
 # V1 — Qu'est-ce qu'un SOC ?
 
-- **Durée cible** : 5 min 
-- **Responsable** : Marwane (pilotage / V1)
+- **Auteur / tournage** : Marwane Zaid (base corrigée forme : Victor)
+- **Durée cible** : 5–6 min
+- **Relu par** : Victor (forme)
 - **Issue** : #1
+- **Poly lié** : Chap.1 SOC
+- **Message clé** : Un SOC est une organisation ; le SIEM est un outil ; une part du workflow mature est automatisée.
+- **Feedback mentor** : `feedback/2026-12-mentor-videos.md`
 
-## Objectif pédagogique
+> Texte à dire en voix off. Rythme : environ 130 mots par minute.
 
-À la fin de la vidéo, l'étudiant peut :
-- définir un SOC, ses 3 piliers et les rôles Tier 1 / 2 / 3 ;
-- distinguer SIEM, EDR, XDR et SOAR ;
-- expliquer la différence entre un SIEM on-premise et un SIEM cloud ;
-- ne pas confondre SOC et SIEM.
+## 0:00 → 0:40 — Accroche
 
-## Storyboard
+**À l'écran** : Titre « SOC ≠ logiciel ».
 
-| Temps | Écran | VO |
-|---|---|---|
-| 0:00 | Titre « SOC ≠ logiciel » | Accroche : on n'achète pas un SOC, on le construit. |
-| 0:25 | 3 blocs People / Process / Tech | Les trois piliers. |
-| 1:10 | Pyramide des tiers | Tier 1 trie, Tier 2 enquête, Tier 3 expert. |
-| 1:50 | Tableau SIEM / EDR / XDR / SOAR | Ce que chaque outil voit et fait. |
-| 3:00 | Deux colonnes : on-premise / cloud | Le SIEM, deux façons de le mettre en place. |
-| 4:00 | Fiche de définitions | Baseline, faux/vrai positif, playbook. |
-| 4:30 | Boucle detect → learn + bloc « automatisé » | Le SOC mature boucle et automatise. |
-| 5:00 | CTA | Prochaine vidéo : le SIEM en détail. |
+**Texte à dire** :
 
-## Script VO (oral terrain)
+Un SOC, Security Operations Center, ce n’est pas un logiciel que tu installes un vendredi soir. C’est une organisation. Concrètement : une équipe, des règles de travail et des outils, qui surveillent le système d’information, détectent les attaques et y répondent. Dans cette vidéo, on pose le vocabulaire.
 
-### 0:00 — Accroche
+## 0:40 → 1:20 — Les trois piliers
 
-« Un SOC, Security Operations Center, ce n'est pas un logiciel que tu installes un vendredi soir. C'est une organisation. Concrètement, c'est une équipe, des règles de travail et des outils, qui surveillent le système d'information, détectent les attaques et y répondent. Dans cette vidéo, on pose le vocabulaire. »
+**À l'écran** : People / Process / Tech.
 
-### 0:25 — Les trois piliers
+**Texte à dire** :
 
-« Trois piliers. Les gens : les analystes, les ingénieurs de détection, et ceux qui répondent aux incidents. Les processus : comment on trie une alerte, comment on la remonte à un niveau supérieur, et comment on apprend de chaque incident. Ce retour d'expérience s'appelle le RETEX. Et la technique : la collecte des logs, le SIEM, l'EDR, les tickets. La technique est au service des processus, pas l'inverse. »
+Trois piliers. Les gens : les analystes, les ingénieurs de détection, et ceux qui répondent aux incidents. Les processus : comment on trie une alerte, comment on la remonte à un expert, et comment on apprend de chaque incident. Ce retour d’expérience s’appelle le RETEX. Et la technique : la collecte des logs, c’est-à-dire les journaux d’événements des machines, puis le SIEM, l’EDR et les tickets. On les détaille dans quelques minutes. La technique est au service des processus, pas l’inverse.
 
-### 1:10 — Les trois niveaux (tiers)
+## 1:20 → 2:00 — Les tiers
 
-« Trois niveaux, qu'on appelle les tiers. Le Tier 1 reçoit les alertes et décide vite : rien à signaler, à regarder, ou à remonter. Le Tier 2 enquête : il confirme si c'est une vraie attaque. Le Tier 3 est l'expert : il traite les cas difficiles et améliore les règles de détection. Quand l'incident est grave, l'équipe de réponse à incident, qu'on appelle l'IR, contient l'attaque. »
+**À l'écran** : Pyramide Tier 1 / 2 / 3 + IR.
 
-### 1:50 — Les outils : SIEM, EDR, XDR, SOAR
+**Texte à dire** :
 
-« Maintenant, les outils. Quatre sigles à connaître.
+Trois niveaux, qu’on appelle les tiers. Le Tier 1 reçoit les alertes et décide vite : rien à signaler, à regarder, ou à remonter. Ce tri s’appelle le triage. Le Tier 2 enquête : il confirme si c’est une vraie attaque. Le Tier 3 est l’expert : cas difficiles et amélioration des règles. Quand l’incident est grave, l’équipe de réponse à incident, qu’on appelle I R, contient l’attaque : elle l’empêche de s’étendre.
+
+## 2:00 → 3:10 — SIEM, EDR, XDR, SOAR
+
+**À l'écran** : Tableau 4 colonnes SIEM / EDR / XDR / SOAR.
+
+**Texte à dire** :
+
+Quatre sigles à connaître.
 
 Le SIEM collecte les logs de tout le réseau et lève des alertes. Il voit large.
 
-L'EDR, Endpoint Detection and Response, est un agent installé sur chaque poste et chaque serveur. Il voit en détail ce qui se passe sur la machine, et il peut agir : par exemple, isoler la machine du réseau.
+L’EDR, Endpoint Detection and Response, est un agent sur chaque poste et serveur. Il voit la machine en détail, et il peut agir : par exemple isoler la machine du réseau.
 
-Le XDR est un EDR étendu. Il réunit plusieurs sources : les postes, les mails, les identités, le réseau, le cloud. Le but : voir l'attaque en entier.
+Le XDR est un EDR étendu. Il réunit plusieurs sources : postes, mails, identités, réseau, cloud. Le but : voir l’attaque en entier.
 
-Le SOAR, Security Orchestration, Automation and Response, automatise la réponse. Par exemple : bloquer une adresse IP, désactiver un compte, ouvrir un ticket. Il suit des playbooks.
+Le SOAR automatise la réponse avec des playbooks. Un playbook, c’est une liste d’étapes écrites à l’avance : bloquer une adresse I P, désactiver un compte, ouvrir un ticket.
 
-Retiens : le SIEM voit tout le réseau, l'EDR voit une machine en détail, le XDR réunit plusieurs sources, et le SOAR automatise. »
+Retiens : SIEM voit large, EDR voit une machine, XDR réunit les sources, SOAR automatise.
 
-### 3:00 — Le SIEM : on-premise ou cloud
+## 3:10 → 4:10 — SIEM on-premise ou cloud
 
-« Zoom sur le SIEM. Il collecte, range, corrèle et alerte. Il ne bloque rien : il donne de la visibilité. On peut le mettre en place de deux façons.
+**À l'écran** : Deux colonnes on-premise / cloud.
 
-Première façon : on-premise, c'est-à-dire chez soi. Le SIEM tourne sur les serveurs de l'entreprise. Exemples : Wazuh, Elastic, Splunk Enterprise. L'entreprise garde le contrôle total de ses données, mais elle doit l'installer et le maintenir.
+**Texte à dire** :
 
-Deuxième façon : le cloud. Le SIEM est hébergé par un fournisseur. Exemples : Microsoft Sentinel, Google SecOps, Splunk Cloud. On démarre vite et la maintenance est faite par le fournisseur. Mais les données sont chez lui, et le coût dépend du volume de logs.
+Zoom sur le SIEM. Il collecte, range, corrèle et alerte. Il ne bloque rien : il donne de la visibilité.
 
-Le choix dépend des données, du budget et de l'équipe. Dans ce cours, on utilise Wazuh en on-premise, avec Docker. Les idées sont les mêmes partout. »
+On-premise : chez soi, sur les serveurs de l’entreprise. Exemples : Wazuh, Elastic, Splunk Enterprise. Contrôle des données, mais installation et maintenance à charge.
 
-### 4:00 — Définitions utiles
+Cloud : hébergé par un fournisseur. Exemples : Microsoft Sentinel, Google SecOps, Splunk Cloud. On démarre vite ; la maintenance est chez le fournisseur. Les données sont chez lui ; le coût suit le volume de logs.
 
-« Quelques définitions pour la suite. Une baseline, c'est le comportement normal d'un utilisateur : on la mesure avant d'écrire des règles. Un faux positif, c'est une alerte alors que tout est normal. Un vrai positif, c'est une vraie attaque. Un playbook, ce sont les étapes à suivre après une alerte, pour la qualifier : faux positif ou vrai positif. »
+Le choix dépend du client : données, budget, équipe. Beaucoup de clients sont en cloud ; l’on-prem existe encore, c’est moins la tendance. Dans ce cours, lab Wazuh en local avec Docker. Les idées sont les mêmes partout.
 
-### 4:30 — Le SOC mature
+## 4:10 → 4:40 — Définitions utiles
 
-« Un SOC mature boucle : il détecte, il apprend, il améliore ses règles. Et il automatise une partie du travail : le tri des faux positifs, la qualification de l'alerte, et une partie de l'investigation, comme la collecte du contexte autour d'un compte ou d'une adresse IP. L'analyste garde les décisions difficiles. »
+**À l'écran** : Baseline · Faux/vrai positif · Playbook.
 
-### 5:00 — Conclusion
+**Texte à dire** :
 
-« Si tu retiens une seule phrase : sans gens et sans process, le meilleur SIEM du marché ne fait qu'accélérer le bruit. Dans la prochaine vidéo, on regarde où naît l'alerte : le SIEM. »
+Quelques définitions. Une baseline, c’est le comportement normal : on la mesure avant d’écrire des règles. Un faux positif : une alerte alors que tout est normal. Un vrai positif : une alerte sur une vraie attaque. Un playbook, on l’a vu : les étapes à suivre après une alerte.
 
-## Pourquoi parler du SIEM dans la partie SOC ?
+## 4:40 → 5:20 — SOC mature (corrigé mentor)
 
-- Le SIEM est l'outil central du SOC : les analystes y voient les alertes toute la journée.
-- On donne le contexte avant la vidéo V2 : l'étudiant sait où se place le SIEM avant de voir comment il marche.
-- La comparaison on-premise / cloud montre les vrais choix d'une entreprise (données, budget, équipe).
-- Elle relie notre lab (Wazuh) à ce qu'on voit en entreprise.
+**À l'écran** : Boucle detect → learn → improve + blocs Automatiser.
+
+**Texte à dire** :
+
+Un SOC mature boucle : il détecte, il apprend, il améliore ses règles.
+
+Et surtout : une partie du workflow est automatisée. Le tri des faux positifs. La qualification de l’alerte, c’est-à-dire décider si elle est sérieuse ou non. Une partie de l’investigation, comme rassembler le contexte autour d’un compte ou d’une adresse I P. C’est là que le SOAR entre en jeu. L’analyste garde les décisions difficiles.
+
+## 5:20 → 5:40 — Takeaway
+
+**À l'écran** : Phrase clé + CTA V2.
+
+**Texte à dire** :
+
+Si tu retiens une seule phrase : sans gens et sans process, le meilleur SIEM du marché ne fait qu’accélérer le bruit. Prochaine vidéo : où naît l’alerte, le SIEM.
+
+---
 
 ## Définitions à l'écran
 
 | Terme | Définition |
 |---|---|
-| **SOC** | Organisation qui surveille, détecte et répond aux incidents (people, process, tech) |
-| **SIEM** | Collecte les logs, corrèle, alerte. Ne bloque rien |
-| **EDR** | Agent sur la machine : détecte et peut agir (isoler) |
-| **XDR** | EDR étendu à plusieurs sources (postes, mails, identités, réseau, cloud) |
-| **SOAR** | Automatise la réponse avec des playbooks |
-| **Baseline utilisateur** | Comportement normal d'un utilisateur, mesuré avant d'écrire les règles |
-| **Playbook** | Étapes à suivre après une alerte : faux positif ou vrai positif |
-| **Faux positif / Vrai positif** | Alerte sans attaque / alerte pour une vraie attaque |
-| **RETEX** | Retour d'expérience après un incident |
+| **SOC** | Organisation people / process / tech |
+| **SIEM** | Collecte, corrèle, alerte — ne bloque pas |
+| **EDR** | Agent machine : détecte et peut agir |
+| **XDR** | EDR étendu multi-sources |
+| **SOAR** | Automatise la réponse (playbooks) |
+| **Baseline** | Comportement normal mesuré |
+| **Playbook** | Étapes écrites à l'avance, à suivre après une alerte |
+| **Triage** | Tri rapide des alertes (Tier 1) |
+| **Logs** | Journaux d'événements des machines |
+| **RETEX** | Retour d’expérience |
 
-> Le SOAR est une **notion** dans ce cours 
+## Checklist avant envoi au relecteur
 
-## Checklist prod
+- [ ] Script relu à voix haute avec un chrono
+- [ ] Slide outils + cloud / on-prem
+- [ ] Slide SOC mature (automatisation)
+- [ ] VO / TTS testée — voir `videos/LEXIQUE_TTS.md` (« I R », « I P » écrits en clair pour la voix de synthèse)
+- [ ] Relecture forme
+- [ ] Fichiers dans `videos/V1/`
 
-- [ ] VO enregistrée / TTS validée (test de 20 s fait)
-- [ ] Schéma piliers + tiers
-- [ ] Tableau SIEM / EDR / XDR / SOAR
-- [ ] Slide on-premise / cloud
-- [ ] Slide définitions
-- [ ] Slide « SOC mature » (workflow en partie automatisé)
-- [ ] Sous-titres
-- [ ] Relecture Victor (forme)
-- [ ] Label mentor
+_Mots dans le script : 587 (≈ 4.5 min à 130 mots/min, recompté à la revue du 2026-12-15)._
