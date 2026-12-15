@@ -12,7 +12,8 @@
 3. Monter le lab Docker (`docker/`) — issue #36
 4. Exercices 1 → 3 (`exercises/`) — issues #24 #25 #26
 5. Lire les règles Sigma (`rules/`)
-6. Passer l'examen (`exam/`)
+6. Après chaque vidéo, faire son quiz (`quiz/`, importé dans Moodle)
+7. Passer l'examen final (`exam/`) : 75 min, QCM + mapping + conception + triage
 
 Document interne (hors parcours étudiant) : `CHECK_MARWANE.md`.
 
@@ -26,7 +27,8 @@ Document interne (hors parcours étudiant) : `CHECK_MARWANE.md`.
 | État | `etat/` | Hebdo |
 | Rules | `rules/` | 3 cas Sigma (4 règles) + pipeline Wazuh |
 | Exercises | `exercises/` | 3 + corrigés |
-| Exam | `exam/` | Sujet / corrigé / barème |
+| Quiz | `quiz/` | 62 QCM V1–V14 (Markdown + GIFT Moodle) |
+| Exam | `exam/` | Sujet 75 min /20 au format ESGI (A QCM 6, B mapping 5, C conception 5, D triage 4) + corrigé + barème |
 | Lab | `docker/` | Compose léger + procédure officielle Wazuh v4.9.0 |
 | Rapport | `rapport/rapport incident/` | Modèle de rapport d'incident |
 

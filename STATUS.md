@@ -7,6 +7,8 @@
 - [x] Scripts V0–V15
 - [x] Décisions SIEM / nb vidéos / rôles
 - [x] 3 règles Sigma + 3 exercices + examen
+- [x] **Examen final refait au format ESGI le 2026-12-15** : 75 min, /20 — A QCM 20 questions (6 pts), B mapping 4 logs (5 pts), C conception d'une détection (5 pts), D triage (4 pts) ; corrigé détaillé + barème + mentions (`exam/`)
+- [x] **Quiz par vidéo V1–V14** (62 QCM) : `quiz/quiz_videos.md` + import Moodle `quiz/moodle_quiz.gift` (`quiz/README.md`)
 - [x] Exercices 1–3 enrichis (énoncé, corrigé, evidence 4625, triage exemple)
 - [x] Docker cold-start documenté (+ vérifs exo 1)
 - [x] Pipeline Remotion multi-vidéos (`npm run course`)
@@ -21,6 +23,7 @@
 
 - [ ] **Mettre à jour `PROGRESS.md`** (deadlines + % par carte) — sync avec Victor
 - [ ] Upload Moodle des MP4
+- [ ] Import du quiz GIFT dans Moodle + relire les quiz de V5–V11 et V13 quand ces vidéos seront étoffées
 - [ ] Poly → 40 pages (enrichissement)
 - [ ] Cold start Docker **testé** machine réelle (#36 — Jacques)
 - [ ] Assigner exos #24–#26 si besoin + PR GitHub du socle

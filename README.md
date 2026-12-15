@@ -40,7 +40,8 @@ git config user.email "email-du-compte-github"
 | `poly/` | Rapport écrit, 40 pages ± 2 (brouillons ch.0–7) et glossaire |
 | `rules/` | Règles Sigma (3 cas Windows) et pipeline Wazuh |
 | `exercises/` | 3 exercices Docker / GitHub et leurs corrigés |
-| `exam/` | Sujet, corrigé, barème |
+| `quiz/` | Quiz par vidéo V1–V14 (Markdown + import Moodle GIFT) |
+| `exam/` | Examen final 75 min (format ESGI) : sujet, corrigé, barème |
 | `docker/` | Lab reproductible (Wazuh retenu, cold start à tester) |
 | `decisions/` | Décisions de séance (SIEM : Wazuh retenu, nb vidéos, rôles) |
 | `etat/` | Points d’avancement hebdo |
