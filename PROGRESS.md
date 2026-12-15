@@ -23,7 +23,7 @@ Pour chaque carte : `%` + statut + une ligne « fait / reste ».
 | #1 V1 SOC | — | **80 %** | Quasi prêt | Script + MP4 OK ; **reste** VO final + relecture forme |
 | #17 Intro poly | — | **80 %** | Quasi prêt | Intro rédigée ; **reste** relecture mentor + lien poly 40p |
 | #28 Décision Wazuh | séance | **70 %** | En validation | Reco + note cloud/on-prem ; **reste** OK mentor |
-| #29 Décision 13 vidéos | séance | **70 %** | En validation | Doc prêt ; **reste** OK mentor |
+| #29 Décision 13 à 15 vidéos | séance | **100 %** | Réglée | Consigne ESGI : 13–15 vidéos ; V1–V14 = 14, conforme (2026-12-15) |
 | #30 Décision rôles | séance | **70 %** | En validation | Tableau prêt ; **reste** confirmation membres + mentor |
 | #31 État | hebdo | **90 %** | À jour | `etat/2026-12-12.md` ; **reste** sync deadlines avec Victor |
 | #32 Setup Marwane | — | **100 %** | Fait | Repo + droits write groupe |

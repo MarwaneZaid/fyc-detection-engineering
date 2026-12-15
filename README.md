@@ -36,7 +36,7 @@ git config user.email "email-du-compte-github"
 
 | Dossier | Contenu |
 |---|---|
-| `videos/` | Scripts V0–V13 (V14 et V15 optionnelles), sous-titres, lexique voix de synthèse |
+| `videos/` | Scripts V0–V14 (V15 optionnelle), sous-titres, lexique voix de synthèse |
 | `poly/` | Rapport écrit, 40 pages ± 2 (brouillons ch.0–7) et glossaire |
 | `rules/` | Règles Sigma (3 cas Windows) et pipeline Wazuh |
 | `exercises/` | 3 exercices Docker / GitHub et leurs corrigés |

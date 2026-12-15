@@ -2,8 +2,8 @@
 
 ## Avant upload
 
-- [ ] Décisions #28 #29 #30 validées mentor
-- [ ] MP4 dans `out/course/` du projet local (V0–V13), régénérés après les corrections de scripts (V0, V1, V3, V5–V11, V13)
+- [ ] Décisions #28 #30 validées mentor (#29 réglée par la consigne ESGI le 2026-12-15)
+- [ ] MP4 dans `out/course/` du projet local (V0–V14), régénérés le 2026-12-15 ; V0 ≤ 3 min, V1–V14 ≤ 8 min, tous sous-titrés
 - [ ] Liens ou fichiers Moodle + description courte par vidéo
 - [ ] Poly PDF (export depuis `poly/` — pandoc recommandé)
 - [ ] ZIP `rules/` + `exercises/` + `exam/` + `docker/` (README, compose, .env.example) — jamais de fichier `.env`
@@ -21,4 +21,4 @@ pandoc 00-intro.md 01-soc-siem.md 02-attack-killchain-pop.md \
 
 ## Nommage Moodle suggéré
 
-`FYC_V0_Intro.mp4` … `FYC_V13_Triage.mp4`
+`FYC_V0_Intro.mp4` … `FYC_V14_Rapport.mp4`

@@ -1,11 +1,12 @@
 # V1 — Qu'est-ce qu'un SOC ?
 
 - **Auteur / tournage** : Marwane Zaid (base corrigée forme : Victor)
-- **Durée cible** : 5–6 min
+- **Durée cible** : 5–6 min (maximum 8 min, consigne ESGI)
 - **Relu par** : Victor (forme)
 - **Issue** : #1
 - **Poly lié** : Chap.1 SOC
 - **Message clé** : Un SOC est une organisation ; le SIEM est un outil ; une part du workflow mature est automatisée.
+- **Statut** : 2026-12-15 — ajout de MITRE ATT&CK en bref (déplacé depuis V0, qui doit tenir en 3 min). Le détail reste dans V3.
 - **Feedback mentor** : `feedback/2026-12-mentor-videos.md`
 
 > Texte à dire en voix off. Rythme : environ 130 mots par minute.
@@ -74,7 +75,21 @@ Le choix dépend du client : données, budget, équipe. Beaucoup de clients sont
 
 Quelques définitions. Une baseline, c’est le comportement normal : on la mesure avant d’écrire des règles. Un faux positif : une alerte alors que tout est normal. Un vrai positif : une alerte sur une vraie attaque. Un playbook, on l’a vu : les étapes à suivre après une alerte.
 
-## 4:40 → 5:20 — SOC mature (corrigé mentor)
+## 4:40 → 5:40 — MITRE ATT&CK en bref
+
+**À l'écran** : Six tactics, chacune dans son propre bloc : Initial Access, Execution, Persistence, Credential Access, Command and Control, Exfiltration. Puis flèche Tactic → Technique → Procedure → T T P.
+
+**Texte à dire** :
+
+Un mot sur la grille Mitre Attack, que tu retrouveras partout. Elle décrit comment les attaquants agissent, avec un langage commun à tous les SOC. Elle a trois niveaux.
+
+Premier niveau : les tactics, le pourquoi. Entrer dans le réseau, lancer du code, rester, voler des mots de passe, piloter la machine à distance, faire sortir des données. Attention : piloter la machine, le Command and Control qu’on appelle C deux, et l’exfiltration sont deux tactics différentes.
+
+Deuxième niveau : les techniques, le comment. Par exemple, deviner beaucoup de mots de passe d’un coup : le brute force. Troisième niveau : les procedures, le détail concret chez un attaquant : quel outil, quelle liste, dans quel ordre.
+
+Les trois ensemble s’appellent T T P. Détecter un T T P, c’est détecter un comportement, pas juste une adresse I P jetable. La vidéo trois détaille tout ça.
+
+## 5:40 → 6:20 — SOC mature (corrigé mentor)
 
 **À l'écran** : Boucle detect → learn → improve + blocs Automatiser.
 
@@ -84,7 +99,7 @@ Un SOC mature boucle : il détecte, il apprend, il améliore ses règles.
 
 Et surtout : une partie du workflow est automatisée. Le tri des faux positifs. La qualification de l’alerte, c’est-à-dire décider si elle est sérieuse ou non. Une partie de l’investigation, comme rassembler le contexte autour d’un compte ou d’une adresse I P. C’est là que le SOAR entre en jeu. L’analyste garde les décisions difficiles.
 
-## 5:20 → 5:40 — Takeaway
+## 6:20 → 6:40 — Takeaway
 
 **À l'écran** : Phrase clé + CTA V2.
 
@@ -108,6 +123,7 @@ Si tu retiens une seule phrase : sans gens et sans process, le meilleur SIEM du 
 | **Triage** | Tri rapide des alertes (Tier 1) |
 | **Logs** | Journaux d'événements des machines |
 | **RETEX** | Retour d’expérience |
+| **Tactic / Technique / Procedure** | Le pourquoi / le comment / le détail concret chez l’attaquant. Les trois = T T P |
 
 ## Checklist avant envoi au relecteur
 
@@ -118,4 +134,4 @@ Si tu retiens une seule phrase : sans gens et sans process, le meilleur SIEM du 
 - [ ] Relecture forme
 - [ ] Fichiers dans `videos/V1/`
 
-_Mots dans le script : 587 (≈ 4.5 min à 130 mots/min, recompté à la revue du 2026-12-15)._
+_Mots dans le script : 724 ; vidéo rendue le 2026-12-15 : 5 min 05 (maximum ESGI : 8 min)._

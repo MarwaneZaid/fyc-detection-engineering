@@ -8,7 +8,7 @@
 ## 1. Parcours étudiant
 
 1. Lire `poly/00-intro.md` (le glossaire `poly/glossaire.md` sert de référence)
-2. Suivre les vidéos V0 → V13 (`videos/`)
+2. Suivre les vidéos V0 → V14 (`videos/`) : V0 présente l'équipe et le parcours, V1 à V14 sont le cours
 3. Monter le lab Docker (`docker/`) — issue #36
 4. Exercices 1 → 3 (`exercises/`) — issues #24 #25 #26
 5. Lire les règles Sigma (`rules/`)
@@ -21,8 +21,8 @@ Document interne (hors parcours étudiant) : `CHECK_MARWANE.md`.
 | Bloc | Dossier | État |
 |---|---|---|
 | Poly | `poly/` | Brouillon structuré + glossaire (à étoffer → 40 p.) |
-| Vidéos | `videos/` + exports `../out/course/` | Scripts V0–V13 (V14, V15 optionnelles) ; MP4 générés hors Git |
-| Décisions | `decisions/` | Wazuh (retenu), 13 vidéos, rôles |
+| Vidéos | `videos/` + exports `../out/course/` | Scripts V0–V14 (V1–V14 = 14 vidéos de cours, 8 min max ; V15 optionnelle) ; MP4 générés hors Git |
+| Décisions | `decisions/` | Wazuh (retenu), nombre de vidéos (réglé par la consigne ESGI : 14), rôles |
 | État | `etat/` | Hebdo |
 | Rules | `rules/` | 3 cas Sigma (4 règles) + pipeline Wazuh |
 | Exercises | `exercises/` | 3 + corrigés |
@@ -34,8 +34,8 @@ Document interne (hors parcours étudiant) : `CHECK_MARWANE.md`.
 
 | Vidéo | Titre | Poly | Lab / exo / règle |
 |---|---|---|---|
-| V0 | Présentation du cours | 00 | — |
-| V1 | Qu'est-ce qu'un SOC ? | 01 | — |
+| V0 | Présentation de l'équipe et du parcours (3 min max) | 00 | — |
+| V1 | Qu'est-ce qu'un SOC ? (+ MITRE ATT&CK en bref) | 01 | — |
 | V2 | SIEM | 01 | docker (option A), exo 1 |
 | V3 | MITRE ATT&CK | 02 | — |
 | V4 | Kill Chain / Pyramid of Pain | 02 | — |
@@ -48,7 +48,7 @@ Document interne (hors parcours étudiant) : `CHECK_MARWANE.md`.
 | V11 | RDP et comptes à risque | 05 | `rules/win_rdp_sensitive.yml`, exo 3 |
 | V12 | Tuning et faux positifs | 06–07 | exo 2 |
 | V13 | Triage Tier 1 | 06–07 | exo 3 |
-| V14 | Rapport d'incident (optionnelle) | 07 | `rapport/` |
+| V14 | Rapport d'incident | 07 | `rapport/` |
 | V15 | Synthèse (optionnelle) | — | — |
 
 ## 4. Production vidéo

@@ -1,115 +1,72 @@
-# V0 — Présentation du cours
+# V0 — Présentation du cours et de l'équipe
 
 - **Auteur / tournage** : Marwane Zaid
-- **Durée cible** : 6 min
+- **Durée cible** : 2 min 30 à 2 min 50 (maximum 3 min, consigne ESGI)
 - **Relu par** : à faire (Victor — forme)
 - **Issue** : #11
 - **Poly lié** : Intro
-- **Message clé** : Trop d’alertes sans méthode : le Detection Engineering donne une méthode pour un SOC.
-- **Feedback mentor** : `feedback/2026-12-mentor-videos.md`
+- **Message clé** : Trop d’alertes sans méthode : on présente l'équipe, le problème, et le parcours théorie → méthode → labs → triage.
+- **Feedback mentor** : feedback/2026-12-mentor-videos.md
+- **Statut** : réécrit le 2026-12-15 pour tenir en 3 min maximum. Le détail de MITRE ATT&CK (6 tactics, tactic → technique → procedure → T T P) est passé dans V1.
 
-> Texte à dire en voix off. Rythme : environ 130 mots par minute.
+> Texte à dire en voix off. Rythme réel de la voix de synthèse : environ 140 mots par minute. Sigles écrits pour la voix : voir videos/LEXIQUE_TTS.md.
 
-## 0:00 → 0:50 — Le problème : trop d’alertes
+## 0:00 → 0:45 — Le problème : trop d’alertes
 
 **À l'écran** : Compteur d’alertes qui monte. Titre « Trop de bruit ».
 
 **Texte à dire** :
 
-Dans un vrai SOC, tu ouvres la journée avec des centaines d’alertes. Une alerte, c’est un message automatique qui dit : regarde ici, il se passe peut-être quelque chose. La plupart du temps, c’est du bruit. Des faux positifs : des alertes sur un comportement tout à fait normal. Des règles trop larges. Des sources mal rangées.
+Dans un vrai SOC, tu ouvres la journée avec des centaines d’alertes. Une alerte, c’est un message automatique qui dit : regarde ici, il se passe peut-être quelque chose. La plupart du temps, c’est du bruit : des faux positifs, c’est-à-dire des alertes sur un comportement tout à fait normal.
 
-Sans méthode, tu noies le signal dans le volume. L’attaquant passe. Ce cours ne vend pas un outil magique. Il enseigne une méthode : le Detection Engineering, pour concevoir des détections utiles.
+Imagine un analyste qui doit en traiter des centaines : il ne peut pas tout lire. Il en ignore, ou il choisit au hasard. Dans les deux cas, une vraie attaque peut passer.
 
-## 0:50 → 1:40 — Définir le SOC
+Le SOC, Security Operations Center, c’est l’équipe et les outils qui surveillent une entreprise. Son vrai problème, ce n’est pas le manque d’alertes. C’est le manque de méthode.
 
-**À l'écran** : Trois blocs People / Process / Tech.
+## 0:45 → 1:20 — L'équipe
 
-**Texte à dire** :
-
-Le SOC, Security Operations Center, ce n’est pas un logiciel que tu installes. C’est une organisation.
-
-Trois piliers. Les gens : analystes, ingénieurs de détection, équipe de réponse à incident. Les processus : comment on trie les alertes, comment on les remonte à un expert, comment on apprend de chaque incident. La technique : la collecte des logs, c’est-à-dire les journaux d’événements des machines, puis le SIEM, l’EDR et les tickets. On détaille tout ça dans la vidéo suivante. La technique est au service des processus, pas l’inverse.
-
-## 1:40 → 2:20 — Définir l’alerte
-
-**À l'écran** : Chaîne Événement → Règle → Alerte → Triage → Action.
+**À l'écran** : Quatre cartes : Marwane (pilotage), Victor (forme), Younès (poly), Jacques (labs).
 
 **Texte à dire** :
 
-Une alerte, concrètement : une règle a vu un comportement qui mérite un regard. Ce n’est ni une preuve ni une condamnation. C’est une hypothèse opérationnelle.
+Ce cours, on le construit à quatre, dans le cadre de la promo ESGI. Moi, c’est Marwane : je pilote le projet. Victor s’occupe de la forme : les vidéos et leur rendu. Younès écrit le poly, le support de cours. Et Jacques monte les labs, les environnements où tu t’entraînes. Chacun répond d’un domaine, mais on avance et on valide ensemble.
 
-Le cycle : un événement arrive dans les logs, une règle correspond, une alerte part, le Tier 1 la trie, puis une action. Le Tier 1, c’est le premier niveau d’analystes : celui qui reçoit les alertes en premier. Retiens cette chaîne.
+## 1:20 → 1:50 — Notre réponse : le Detection Engineering
 
-## 2:20 → 3:00 — Logs et SIEM
-
-**À l'écran** : Sources de logs, puis pipeline SIEM simplifié.
+**À l'écran** : Quatre cases : hypothèse, données, logique, validation.
 
 **Texte à dire** :
 
-Premier bloc du SOC : les logs. Windows, pare-feu, identité, EDR. Pas de sources utiles centralisées, rien à détecter.
+Notre réponse s’appelle le Detection Engineering : concevoir des détections utiles, testées, avec une méthode. Une règle de détection, c’est une hypothèse testable sur un comportement. Par exemple : beaucoup d’échecs de connexion, puis un succès, c’est peut-être un brute force. Ce cours ne vend pas un outil magique. Il t’apprend une façon de travailler.
 
-Le SIEM rassemble les logs au même endroit, les range dans un format commun, et les met en relation pour repérer ce qui est suspect. Ce cours t’apprend à concevoir les détections qui le font travailler. Le SIEM est le support. La méthode est le sujet.
+## 1:50 → 2:40 — Le parcours
 
-## 3:00 → 4:20 — MITRE ATT&CK (corrigé mentor)
-
-**À l'écran** : Six tactics, chacune dans son propre bloc : Initial Access, Execution, Persistence, Credential Access, Command and Control, Exfiltration. Puis flèche Tactic → Technique → Procedure → TTP, avec un seul fil rouge : voler des mots de passe.
+**À l'écran** : Quatre étapes en ligne : Théorie → Méthode → Labs → Triage.
 
 **Texte à dire** :
 
-Mitre Attack est une grande grille qui décrit comment les attaquants agissent. Elle donne un langage commun à tous les SOC. Elle a trois niveaux.
+Le parcours suit quatre étapes. D’abord la théorie : ce qu’est un SOC, le SIEM, la grille Mitre Attack, les logs Windows. Ensuite la méthode : huit étapes pour passer d’une idée d’attaque à une règle, écrite en Sigma. Puis les labs : sur un SIEM Wazuh dans Docker, on applique la méthode à trois cas Windows, le brute force, le vol de mots de passe en mémoire, et le R D P, le bureau à distance. Enfin le triage : le Tier 1, le premier niveau d’analystes, décide si une alerte est du bruit ou une vraie attaque, et on apprend à régler les règles trop bruyantes.
 
-Premier niveau : les tactics. Une tactic, c’est le pourquoi : le but de l’attaquant à une étape. Par exemple : entrer dans le réseau, c’est l’accès initial. Lancer du code, c’est l’exécution. Voler des mots de passe, c’est l’accès aux identifiants.
+Trois exercices et un examen te permettent de vérifier ce que tu as retenu.
 
-Attention : Command and Control, qu’on appelle C deux, et l’exfiltration sont deux tactics différentes. Le C deux, c’est piloter la machine à distance. L’exfiltration, c’est faire sortir des données.
+Chaque vidéo est sous-titrée et dure moins de huit minutes.
 
-Deuxième niveau : les techniques. Une technique, c’est le comment. Pour voler des mots de passe : en deviner beaucoup d’un coup, ça s’appelle le brute force.
+## 2:40 → 2:55 — Takeaway
 
-Troisième niveau : les procedures. La procedure, c’est le détail concret chez un attaquant : quel outil, quelle liste de mots de passe, dans quel ordre.
-
-Quand on met les trois ensemble, on parle de T T P : tactics, techniques et procedures. Détecter un T T P, c’est détecter un comportement, pas juste une adresse I P jetable. On en reparle en détail dans la vidéo trois.
-
-## 4:20 → 5:00 — Règles, méthode, trois cas
-
-**À l'écran** : Hypothèse → règle ; grille 8 étapes ; trois cas 4625 / LSASS / RDP.
+**À l'écran** : Théorie · Méthode · Labs · Triage. CTA V1.
 
 **Texte à dire** :
 
-Une règle, c’est une hypothèse testable sur un comportement. Exemple : beaucoup d’échecs de connexion, l’événement Windows quatre six deux cinq, puis un succès, l’événement quatre six deux quatre. C’est un candidat brute force.
-
-La méthode Detection Engineering suit huit étapes : technique, hypothèse, logs, règle, simulation, vérification, faux positifs, procédure opérationnelle.
-
-On applique la même grille sur trois cas Windows : le brute force, l’accès à LSASS, le processus Windows qui garde les mots de passe en mémoire, et le RDP, c’est-à-dire le bureau à distance, vers un compte sensible.
-
-## 5:00 → 5:40 — Triage et SOC mature (corrigé mentor)
-
-**À l'écran** : NOTHING / CONSULT / ESCALATE. Puis trois blocs « Automatisé » : tri des faux positifs, qualification de l'alerte, collecte de contexte pour l'investigation. Un bloc « Humain » : décisions difficiles.
-
-**Texte à dire** :
-
-Le Tier 1 décide : nothing, c’est-à-dire rien à signaler, consult, c’est-à-dire j’ai un doute, je demande de l’aide, ou escalate, c’est-à-dire je remonte à un expert. Avec une justification écrite.
-
-Puis la boucle : investiguer, répondre, améliorer les règles.
-
-Un SOC mature, ce n’est pas seulement des humains qui cliquent toute la journée. Une partie du workflow est automatisée : le tri des faux positifs, la qualification de l’alerte, et une partie de l’investigation, comme rassembler le contexte autour d’un compte ou d’une adresse I P. L’analyste garde les décisions difficiles.
-
-## 5:40 → 6:00 — Takeaway
-
-**À l'écran** : Méthode · Lab · Procédure. CTA V1.
-
-**Texte à dire** :
-
-Tu repartiras avec une méthode, un lab, et une procédure. Dans la prochaine vidéo : le SOC en détail.
+Tu repartiras avec une méthode, un lab, et un réflexe de triage. Installe-toi, et on commence. Dans la prochaine vidéo : le SOC en détail.
 
 ---
 
 ## Checklist avant envoi au relecteur
 
-- [ ] Script relu à voix haute avec un chrono
-- [ ] Slide ATT&CK : 6 tactics dont Credential Access ; C2 ≠ Exfiltration (blocs séparés)
-- [ ] TTP expliqué après tactics / techniques / procedures
-- [ ] SOC mature = automatisation du workflow
-- [ ] VO / TTS testée (prononciation) — voir `videos/LEXIQUE_TTS.md` (« C deux », « T T P », « I P » sont écrits tels quels pour la voix de synthèse ; les sous-titres et l'écran gardent C2 / TTP / IP)
+- [ ] Script relu à voix haute avec un chrono (3 min maximum)
+- [ ] Prénoms et rôles confirmés par chacun (Victor et Jacques : confirmation sur #30)
+- [ ] Parcours théorie → méthode → labs → triage à l'écran
+- [ ] VO / TTS testée (prononciation) — voir videos/LEXIQUE_TTS.md
+- [ ] Sous-titres
 - [ ] Relecture Victor (forme)
-- [ ] Fichiers dans `videos/V0/`
-
-_Mots dans le script : 704 (≈ 5.4 min à 130 mots/min, recompté à la revue du 2026-12-15)._
+- [ ] Fichiers dans videos/V0/
