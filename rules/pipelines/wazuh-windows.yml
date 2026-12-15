@@ -1,7 +1,10 @@
 # Pipeline pySigma : champs Sigma -> champs de l'indexer Wazuh (index wazuh-alerts-*).
-# STATUT : à valider dans le lab (#36). Les noms de champs sont ceux des événements
-# Windows (eventchannel) décodés par Wazuh ; vérifier dans le dashboard (Discover)
-# sur une vraie alerte avant de faire confiance à la requête générée.
+# STATUT (2026-12-15) : champs du 4625 (eventID, ipAddress, targetUserName, logonType)
+# comparés à la sortie décodée de wazuh-logtest 4.9.0 : noms identiques, avec le préfixe data.
+# dans l'indexer. Les champs Sysmon (targetImage, grantedAccess, sourceImage) suivent la
+# même convention mais n'ont pas été testés sur un vrai événement Sysmon. Les requêtes
+# n'ont pas été exécutées sur des alertes réelles. Dans l'indexer, ces champs sont des
+# keyword : la recherche est sensible à la casse (ex. lsass.exe en minuscules).
 name: FYC Wazuh Windows field mapping
 priority: 20
 transformations:

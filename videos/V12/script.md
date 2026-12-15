@@ -76,8 +76,8 @@ On change une seule chose à la fois. Sinon, on ne sait pas ce qui a marché. Et
   <!-- Allowlist précise : compte de service de sauvegarde -->
   <rule id="100101" level="0">
     <if_sid>60122</if_sid>
-    <field name="win.eventdata.targetUserName">svc-backup</field>
-    <description>Exception documentée : échecs du compte svc-backup (voir PR)</description>
+    <field name="win.eventdata.targetUserName">^svc_backup$</field>
+    <description>Exception documentée : échecs du compte svc_backup (voir PR)</description>
   </rule>
 
 </group>
@@ -90,7 +90,7 @@ docker compose exec wazuh.manager /var/ossec/bin/wazuh-analysisd -t
 docker compose restart wazuh.manager
 ```
 
-> À tester dans le lab avant le tournage. Vérifié dans les règles Wazuh 4.9.0 : l'ID 60122 = « Logon Failure - Unknown user or bad password » (4625), et les champs s'écrivent `win.eventdata.ipAddress` et `win.eventdata.targetUserName`. Wazuh a déjà une règle 60204 « Multiple Windows Logon Failures » (même IP) : en production, on la règle avec `overwrite="yes"` au lieu d'en créer une nouvelle ; ici, la règle 100100 est un exemple pédagogique. À vérifier au tournage : que l'exception de la règle 100101 est bien prise en compte aussi par la règle de seuil 100100.
+> À tester dans le lab avant le tournage. Vérifié dans les règles Wazuh 4.9.0 : l'ID 60122 = « Logon Failure - Unknown user or bad password » (4625), et les champs s'écrivent `win.eventdata.ipAddress` et `win.eventdata.targetUserName`. Wazuh a déjà une règle 60204 « Multiple Windows Logon Failures » (même IP) : en production, on la règle avec `overwrite="yes"` au lieu d'en créer une nouvelle ; ici, la règle 100100 est un exemple pédagogique. Testé le 2026-12-15 dans le lab Wazuh 4.9.0 avec `wazuh-logtest` : 12 échecs 4625 de la même IP → la règle 100100 sonne au 10e (niveau 10) ; avec le compte `svc_backup` (l'exemple des fichiers du cours), la règle 100101 prend la main (niveau 0) et 100100 ne sonne jamais pour ce compte. L'exception est donc bien prise en compte par la règle de seuil. Attention : dans `wazuh-logtest` il faut d'abord déclarer le décodeur de test décrit dans `docker/README.md`, sinon les règles Windows 60xxx ne se déclenchent pas. Les alertes de logtest ne sont pas écrites dans `alerts.json` : la commande de comptage ci-dessous ne compte que de vrais événements. Non vérifié : la règle native 60204 (8 échecs en 240 s) n'a pas sonné dans logtest avec 9 événements identiques.
 
 ## 4:30 → 6:00 — Mesurer avant / après
 

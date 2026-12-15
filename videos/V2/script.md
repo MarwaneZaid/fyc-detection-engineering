@@ -132,7 +132,7 @@ docker compose up -d
 docker compose ps
 ```
 
-> Version figée : tag `v4.9.0` (le dépôt wazuh-docker sans tag suit la dernière version, qui peut différer). Les identifiants par défaut sont dans le README de wazuh-docker : ne pas les montrer à l'écran. Procédure détaillée : `docker/README.md` (option A). À tester avant le tournage : le lab final de Jacques fait foi.
+> Version figée : tag `v4.9.0` (le dépôt wazuh-docker sans tag suit la dernière version, qui peut différer). Les identifiants par défaut sont dans le README de wazuh-docker : ne pas les montrer à l'écran. Procédure détaillée : `docker/README.md` (option A). Testé le 2026-12-15 sur Mac Apple Silicon (8 Go) : environ 4 minutes jusqu'à l'API en 401 et au dashboard en 302. À reconfirmer par Jacques (#36) : le lab final de Jacques fait foi.
 
 ## 7:30 → 8:00 — Takeaway
 

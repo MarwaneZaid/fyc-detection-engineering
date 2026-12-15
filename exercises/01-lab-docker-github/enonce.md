@@ -91,7 +91,7 @@ Un event **4625** = échec d’ouverture de session Windows.
 
 **Mini-défi :** change l’heure pour un créneau « bizarre » (ex. 03:14) — tu t’en serviras en exo 3.
 
-**Bonus (si tu as du temps) :** `evidence/sample_4625_wazuh.json` est le même événement au format que Wazuh produit pour les journaux Windows (`win.system`, `win.eventdata`). Colle-le dans `wazuh-logtest` (commande dans `docker/README.md`) et note quelle règle correspond. Ce bonus n'est pas noté ; s'il ne marche pas, décris ce que tu as vu.
+**Bonus (si tu as du temps) :** `evidence/sample_4625_wazuh.json` est le même événement au format que Wazuh produit pour les journaux Windows (`win.system`, `win.eventdata`). Colle-le (sur **une seule ligne** : voir la commande `jq` dans `docker/README.md`) dans `wazuh-logtest` et note le décodeur et la règle qui correspondent. Ce bonus n'est pas noté ; s'il ne marche pas, décris ce que tu as vu.
 
 - [ ] Fichier dans `evidence/` (pas de noms réels, pas d’IP publiques)
 

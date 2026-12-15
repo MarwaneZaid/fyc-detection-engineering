@@ -1,5 +1,5 @@
 {
-  "_comment": "Même événement que sample_4625.json, au format des journaux Windows décodés par Wazuh (eventchannel). Modèle à valider dans le lab (#36) avec wazuh-logtest ; les valeurs sont fictives.",
+  "_comment": "Même événement que sample_4625.json, au format des journaux Windows décodés par Wazuh (eventchannel). Testé avec wazuh-logtest 4.9.0 (2026-12-15) : à coller sur une seule ligne sans cette clé _comment (voir docker/README.md) ; les valeurs sont fictives.",
   "win": {
     "system": {
       "providerName": "Microsoft-Windows-Security-Auditing",

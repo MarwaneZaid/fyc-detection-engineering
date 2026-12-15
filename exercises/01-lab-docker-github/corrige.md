@@ -34,7 +34,7 @@ Au minimum EventID 4625 + Timestamp + IpAddress + TargetUserName, anonymisés.
 
 ## Bonus logtest
 
-Si l'étudiant a testé `sample_4625_wazuh.json` dans `wazuh-logtest` : on attend qu'il cite la règle qui correspond (règle Wazuh 60122, « Logon Failure - Unknown user or bad password », pour un 4625 — à vérifier dans sa version). Un « format non reconnu » honnêtement décrit est acceptable : le bonus n'est pas noté.
+Si l'étudiant a testé `sample_4625_wazuh.json` dans `wazuh-logtest`, résultat vérifié sur Wazuh 4.9.0 : sans réglage, logtest décode en `json` et déclenche la règle **1002** (niveau 2, « Unknown problem somewhere in the system ») : c'est normal, logtest n'utilise pas le décodeur Windows interne. Avec le décodeur de test de `docker/README.md`, on obtient la règle **60122** (niveau 5, « Logon Failure - Unknown user or bad password »). Les deux réponses sont acceptables si l'étudiant décrit honnêtement ce qu'il a vu et comprend pourquoi 1002 n'est pas la bonne règle : le bonus n'est pas noté.
 
 ## Barème indicatif (/10)
 
