@@ -17,7 +17,7 @@
 
 - [x] **#28 Wazuh** retenu pour le lab (2026-12-15)
 - [x] **#29 réglé le 2026-12-15** : la consigne ESGI impose 13 à 15 vidéos de cours ; V1 à V14 = 14 vidéos, V14 (rapport) est dans le cours. Plus d'accord mentor à attendre.
-- [ ] Mentor : #30 rôles (Victor et Jacques doivent encore confirmer)
+- [x] #30 rôles validés par les 4 membres (2026-12-15)
 
 - [ ] **Mettre à jour `PROGRESS.md`** (deadlines + % par carte) — sync avec Victor
 - [ ] Upload Moodle des MP4

@@ -16,4 +16,6 @@ Rappel : une personne **répond** d’un domaine (dit quand une carte est prête
 - [x] Proposition initiale (README)
 - [x] Younès : pilotage collectif + responsable domaine OK (`issue #30`)
 - [x] Marwane : confirme (pas de pilotage solo)
-- [ ] Victor / Jacques : confirmer en commentaire sur #30
+- [x] Victor / Jacques : confirmé (2026-12-15)
+
+**Statut : validé par les 4 membres le 2026-12-15.**

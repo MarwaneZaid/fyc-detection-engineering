@@ -24,7 +24,7 @@ Pour chaque carte : `%` + statut + une ligne « fait / reste ».
 | #17 Intro poly | — | **80 %** | Quasi prêt | Intro rédigée ; **reste** relecture mentor + lien poly 40p |
 | #28 Décision Wazuh | séance | **70 %** | En validation | Reco + note cloud/on-prem ; **reste** OK mentor |
 | #29 Décision 13 à 15 vidéos | séance | **100 %** | Réglée | Consigne ESGI : 13–15 vidéos ; V1–V14 = 14, conforme (2026-12-15) |
-| #30 Décision rôles | séance | **70 %** | En validation | Tableau prêt ; **reste** confirmation membres + mentor |
+| #30 Décision rôles | séance | **100 %** | Validé | Confirmé par les 4 membres le 2026-12-15 |
 | #31 État | hebdo | **90 %** | À jour | `etat/2026-12-12.md` ; **reste** sync deadlines avec Victor |
 | #32 Setup Marwane | — | **100 %** | Fait | Repo + droits write groupe |
 
