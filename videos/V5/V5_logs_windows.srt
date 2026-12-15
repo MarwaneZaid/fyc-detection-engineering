@@ -1,0 +1,126 @@
+1
+00:00:00,094 --> 00:00:02,964
+Une règle de détection ne devine rien.
+
+2
+00:00:02,964 --> 00:00:07,475
+Elle lit des logs. Un log, c’est
+une ligne de journal qui dit :
+
+3
+00:00:07,475 --> 00:00:10,149
+à telle heure, il s’est passé telle chose.
+
+4
+00:00:10,149 --> 00:00:13,815
+Si l’événement n’est pas écrit,
+aucune règle ne le verra.
+
+5
+00:00:13,815 --> 00:00:19,638
+Sur Windows, la source la plus utile pour
+commencer, c’est le journal Security.
+
+6
+00:00:21,808 --> 00:00:24,665
+Chaque événement a un numéro, l’Event ID.
+
+7
+00:00:24,665 --> 00:00:26,742
+Trois à retenir pour ce cours.
+
+8
+00:00:26,742 --> 00:00:29,512
+4625 : un échec d’ouverture de session.
+
+9
+00:00:29,512 --> 00:00:32,455
+Quelqu’un a donné un mauvais mot de passe.
+
+10
+00:00:32,455 --> 00:00:35,311
+4624 : une ouverture de session réussie.
+
+11
+00:00:35,311 --> 00:00:40,851
+4688 : la création d’un processus,
+c’est-à-dire le lancement d’un programme.
+
+12
+00:00:40,851 --> 00:00:43,880
+Ces événements portent des champs utiles.
+
+13
+00:00:43,880 --> 00:00:49,160
+Le compte visé, l’adresse IP de la
+source, et le type d’ouverture de session,
+
+14
+00:00:49,160 --> 00:00:51,151
+qu’on appelle le LogonType.
+
+15
+00:00:51,151 --> 00:00:54,008
+Trois veut dire connexion par le réseau.
+
+16
+00:00:54,008 --> 00:00:56,691
+Dix veut dire bureau à distance, le RDP.
+
+17
+00:00:56,691 --> 00:01:00,057
+Tu les retrouveras dans
+les règles du cours.
+
+18
+00:01:02,255 --> 00:01:06,129
+Piège classique : Windows
+n’écrit pas tout par défaut.
+
+19
+00:01:06,129 --> 00:01:12,198
+La création de processus, le 4688,
+n’est en général pas activée.
+
+20
+00:01:12,198 --> 00:01:17,089
+Même chose pour la ligne de commande du
+processus, qu’il faut activer à part,
+
+21
+00:01:17,089 --> 00:01:18,983
+avec une stratégie de groupe.
+
+22
+00:01:18,983 --> 00:01:23,507
+Avant d’écrire la moindre règle, tu
+vérifies donc que l’audit est actif,
+
+23
+00:01:23,507 --> 00:01:26,423
+avec la commande auditpol,
+affichée à l’écran.
+
+24
+00:01:26,423 --> 00:01:31,686
+Une règle sur un événement jamais écrit,
+c’est une règle qui ne sonnera jamais.
+
+25
+00:01:32,298 --> 00:01:39,297
+Retiens : trois événements,
+4625, 4624, 4688.
+
+26
+00:01:39,297 --> 00:01:43,381
+Et une habitude : vérifier
+l’audit avant d’écrire la règle.
+
+27
+00:01:43,381 --> 00:01:46,269
+Mais le journal Security ne voit pas tout.
+
+28
+00:01:46,269 --> 00:01:50,537
+Dans la prochaine vidéo :
+Sysmon, qui voit beaucoup plus.

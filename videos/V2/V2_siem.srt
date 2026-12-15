@@ -51,150 +51,150 @@ Pour le voir, il faut
 tout regarder ensemble.
 
 12
-00:00:45,319 --> 00:00:51,934
+00:00:45,319 --> 00:00:51,935
 C'est le rôle du SIEM. SIEM veut dire
 Security Information and Event Management.
 
 13
-00:00:51,934 --> 00:00:56,540
+00:00:51,935 --> 00:00:56,541
 En français : gestion des informations
 et des événements de sécurité.
 
 14
-00:00:56,540 --> 00:00:59,956
+00:00:56,541 --> 00:00:59,957
 Simplement, c'est un outil
 qui fait trois choses.
 
 15
-00:00:59,956 --> 00:01:03,955
+00:00:59,957 --> 00:01:03,956
 Un : il collecte les logs de toutes
 les machines au même endroit.
 
 16
-00:01:03,955 --> 00:01:08,623
+00:01:03,956 --> 00:01:08,624
 Deux : il les range dans un format
 commun, pour pouvoir les comparer.
 
 17
-00:01:08,623 --> 00:01:13,550
+00:01:08,624 --> 00:01:13,551
 Trois : il applique des règles de détection
 et il lève une alerte quand quelque chose
 
 18
-00:01:13,550 --> 00:01:17,634
+00:01:13,551 --> 00:01:17,635
 est suspect. Retiens cette
 phrase : un SIEM ne protège pas.
 
 19
-00:01:17,634 --> 00:01:21,873
+00:01:17,635 --> 00:01:21,874
 Il ne bloque rien. Il
 donne de la visibilité.
 
 20
-00:01:21,873 --> 00:01:25,703
+00:01:21,874 --> 00:01:25,704
 Sans bonnes règles, ce n'est
 qu'une grosse base de données.
 
 21
-00:01:26,217 --> 00:01:28,391
+00:01:29,414 --> 00:01:31,266
 Voyons comment ça marche.
 
 22
-00:01:28,391 --> 00:01:30,946
+00:01:31,266 --> 00:01:33,560
 C'est un pipeline en cinq temps.
 
 23
-00:01:30,946 --> 00:01:37,148
+00:01:33,560 --> 00:01:39,118
 Étape un : collecter. Un agent installé
 sur la machine envoie les logs au SIEM.
 
 24
-00:01:37,148 --> 00:01:40,821
+00:01:39,118 --> 00:01:42,558
 Dans notre lab, c'est
 l'agent Wazuh sur Windows.
 
 25
-00:01:40,821 --> 00:01:47,364
-On peut aussi recevoir des logs par
-syslog, un protocole standard d'envoi de
+00:01:42,558 --> 00:01:48,822
+On peut aussi recevoir des logs par syslog,
+un protocole standard d'envoi de journaux,
 
 26
-00:01:47,364 --> 00:01:52,675
-journaux, ou par API. Étape deux : parser.
+00:01:48,822 --> 00:01:50,939
+ou par API. Étape deux : parser.
 
 27
-00:01:52,675 --> 00:01:59,493
+00:01:50,939 --> 00:01:53,409
 Un log brut, c'est du texte ou du XML.
 
 28
-00:01:59,493 --> 00:02:01,720
+00:01:53,409 --> 00:01:58,173
 Le SIEM le découpe en champs : le
 nom du compte, l'adresse IP source,
 
 29
-00:02:01,720 --> 00:02:02,793
+00:01:58,173 --> 00:02:00,467
 le numéro d'événement, l'heure.
 
 30
-00:02:02,793 --> 00:02:05,477
+00:02:00,467 --> 00:02:03,290
 Grâce à ça, on peut chercher et comparer.
 
 31
-00:02:05,477 --> 00:02:11,924
+00:02:03,290 --> 00:02:06,907
 Étape trois : enrichir. Le
 SIEM ajoute du contexte.
 
 32
-00:02:11,924 --> 00:02:15,494
+00:02:06,907 --> 00:02:10,612
 Par exemple : ce compte
 est-il un administrateur ?
 
 33
-00:02:15,494 --> 00:02:17,972
+00:02:10,612 --> 00:02:15,023
 Quelle technique MITRE ATT&CK
 correspond à cet événement ?
 
 34
-00:02:17,972 --> 00:02:23,520
+00:02:15,023 --> 00:02:18,287
 Étape quatre : corréler.
 C'est le cœur du SIEM.
 
 35
-00:02:23,520 --> 00:02:30,422
-Une règle regarde plusieurs événements
+00:02:18,287 --> 00:02:21,992
+Une règle regarde plusieurs
+événements ensemble.
 
 36
-00:02:30,422 --> 00:02:34,686
-ensemble. Par exemple : cinq échecs
-de connexion, puis une réussite,
+00:02:21,992 --> 00:02:26,138
+Par exemple : cinq échecs de
+connexion, puis une réussite,
 
 37
-00:02:34,686 --> 00:02:36,989
+00:02:26,138 --> 00:02:29,755
 en moins de cinq minutes,
 depuis la même adresse IP.
 
 38
-00:02:36,989 --> 00:02:43,980
-Étape cinq : alerter. Si la règle
-correspond, le SIEM crée une alerte
+00:02:29,755 --> 00:02:35,666
+Étape cinq : alerter. Si la règle correspond,
+le SIEM crée une alerte avec un niveau
 
 39
-00:02:43,980 --> 00:02:46,069
-avec un niveau de gravité.
+00:02:35,666 --> 00:02:39,635
+de gravité. L'analyste la
+voit dans son tableau de bord.
 
 40
-00:02:46,069 --> 00:02:48,430
-L'analyste la voit dans
-son tableau de bord.
-
-41
-00:02:48,430 --> 00:02:49,390
+00:02:39,635 --> 00:02:43,782
 Je répète : collecter, parser,
 enrichir, corréler, alerter.
 
-42
-00:02:49,390 --> 00:02:54,051
+41
+00:02:43,782 --> 00:02:50,895
 Cinq mots à retenir. Prenons un exemple
+
+42
+00:02:50,895 --> 00:02:54,051
 concret : l'événement Windows 4625.
 
 43

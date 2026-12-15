@@ -1,0 +1,127 @@
+1
+00:00:00,092 --> 00:00:03,201
+Le journal Security
+dit qui s’est connecté.
+
+2
+00:00:03,201 --> 00:00:06,848
+Il dit très peu sur ce que fait
+ensuite un programme : quels fichiers,
+
+3
+00:00:06,848 --> 00:00:10,170
+quelles connexions réseau, quels
+autres processus il touche.
+
+4
+00:00:10,170 --> 00:00:13,055
+Pour ça, on ajoute Sysmon.
+
+5
+00:00:13,665 --> 00:00:18,323
+Sysmon, System Monitor, est
+un outil gratuit de Microsoft,
+
+6
+00:00:18,323 --> 00:00:20,356
+de la suite Sysinternals.
+
+7
+00:00:20,356 --> 00:00:24,302
+Il s’installe comme un service
+et écrit ses propres journaux.
+
+8
+00:00:24,302 --> 00:00:29,304
+Chaque type d’événement a son numéro, et
+il ne faut pas les confondre avec ceux de
+
+9
+00:00:29,304 --> 00:00:33,173
+Windows. Sysmon un :
+création de processus.
+
+10
+00:00:33,173 --> 00:00:36,027
+Avec la ligne de commande complète.
+
+11
+00:00:36,027 --> 00:00:40,317
+Sysmon trois : connexion réseau
+initiée par un processus.
+
+12
+00:00:40,317 --> 00:00:42,894
+Utile pour repérer le C2.
+
+13
+00:00:42,894 --> 00:00:47,322
+Sysmon 10 : accès d’un
+processus à un autre processus.
+
+14
+00:00:47,322 --> 00:00:51,327
+C’est celui qui voit quelqu’un
+lire la mémoire de LSASS,
+
+15
+00:00:51,327 --> 00:00:57,630
+notre cas deux. Sysmon n’écrit que ce que
+son fichier de configuration lui demande.
+
+16
+00:00:57,630 --> 00:01:01,027
+Trop large : tu noies
+le SIEM sous le bruit.
+
+17
+00:01:01,027 --> 00:01:04,426
+Trop étroit : tu as
+des trous de détection.
+
+18
+00:01:04,426 --> 00:01:10,458
+Pour notre règle LSASS, la configuration
+doit demander explicitement l’événement
+
+19
+00:01:10,458 --> 00:01:14,792
+dix sur lsass point exe. Sinon,
+la règle ne verra jamais rien,
+
+20
+00:01:14,792 --> 00:01:16,838
+même parfaitement écrite.
+
+21
+00:01:16,838 --> 00:01:20,894
+Il existe des configurations
+communautaires très utilisées,
+
+22
+00:01:20,894 --> 00:01:23,001
+comme celle de SwiftOnSecurity.
+
+23
+00:01:23,001 --> 00:01:28,584
+Pour le lab, on part d’une configuration
+minimale : création de processus,
+
+24
+00:01:28,584 --> 00:01:31,214
+connexion réseau, accès à LSASS.
+
+25
+00:01:31,818 --> 00:01:37,209
+Retiens : Security voit les connexions,
+Sysmon voit les comportements des programmes.
+
+26
+00:01:37,209 --> 00:01:41,407
+Et la configuration décide de
+ta couverture, et de ton bruit.
+
+27
+00:01:41,407 --> 00:01:46,140
+Dans la prochaine vidéo : la méthode
+pour transformer tout ça en détection.

@@ -1,0 +1,122 @@
+1
+00:00:00,093 --> 00:00:03,206
+Écrire une règle au hasard, c’est facile.
+
+2
+00:00:03,206 --> 00:00:07,409
+Écrire une règle qui sonne au bon
+moment, et seulement à ce moment-là,
+
+3
+00:00:07,409 --> 00:00:11,005
+demande une méthode. C’est
+ça, le Detection Engineering :
+
+4
+00:00:11,005 --> 00:00:15,665
+concevoir une détection comme on
+conçoit un logiciel, avec des tests.
+
+5
+00:00:16,271 --> 00:00:19,198
+Huit étapes, toujours dans cet ordre.
+
+6
+00:00:19,198 --> 00:00:22,459
+Je prends un fil rouge : le brute force.
+
+7
+00:00:22,459 --> 00:00:25,114
+Un : choisir la technique.
+
+8
+00:00:25,114 --> 00:00:30,630
+Brute force, T1110. Deux
+: formuler l’hypothèse.
+
+9
+00:00:30,630 --> 00:00:33,810
+Si une même adresse IP enchaîne
+des échecs de connexion,
+
+10
+00:00:33,810 --> 00:00:36,853
+c’est peut-être quelqu’un
+qui devine un mot de passe.
+
+11
+00:00:36,853 --> 00:00:40,280
+Trois : identifier les logs nécessaires.
+
+12
+00:00:40,280 --> 00:00:44,449
+Ici, l’événement 4625 de Windows.
+
+13
+00:00:44,449 --> 00:00:49,517
+Quatre : écrire la règle, avec une
+logique claire et un seuil explicite.
+
+14
+00:00:49,517 --> 00:00:52,648
+Par exemple dix échecs en cinq minutes.
+
+15
+00:00:52,648 --> 00:00:56,215
+Cinq : simuler l’attaque, dans notre lab.
+
+16
+00:00:56,215 --> 00:00:59,254
+Jamais sur un système
+qui n’est pas le tien.
+
+17
+00:00:59,254 --> 00:01:02,591
+Six : vérifier que la règle sonne.
+
+18
+00:01:02,591 --> 00:01:05,426
+Sept : traiter les faux positifs.
+
+19
+00:01:05,426 --> 00:01:09,604
+Un compte de service qui se trompe
+de mot de passe toutes les nuits,
+
+20
+00:01:09,604 --> 00:01:13,636
+par exemple. Huit : écrire
+la procédure de triage.
+
+21
+00:01:13,636 --> 00:01:17,871
+Qui regarde l’alerte, quoi
+vérifier, quand escalader.
+
+22
+00:01:17,871 --> 00:01:22,515
+Ce document s’appelle une SOP,
+Standard Operating Procedure,
+
+23
+00:01:22,515 --> 00:01:25,588
+procédure opérationnelle standard.
+
+24
+00:01:26,207 --> 00:01:31,328
+Technique, hypothèse, logs,
+règle, simulation, vérification,
+
+25
+00:01:31,328 --> 00:01:33,477
+faux positifs, procédure.
+
+26
+00:01:33,477 --> 00:01:38,061
+Si tu sautes une étape, tu le paieras en
+fausses alertes ou en attaques ratées.
+
+27
+00:01:38,061 --> 00:01:42,194
+Dans la prochaine vidéo :
+l’étape quatre, écrire la règle.

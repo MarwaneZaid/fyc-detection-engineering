@@ -1,0 +1,363 @@
+1
+00:00:00,094 --> 00:00:05,386
+Un SOC, Security Operations Center, ce
+n’est pas un logiciel que tu installes un
+
+2
+00:00:05,386 --> 00:00:08,379
+vendredi soir. C’est une organisation.
+
+3
+00:00:08,379 --> 00:00:11,955
+Concrètement : une équipe, des
+règles de travail et des outils,
+
+4
+00:00:11,955 --> 00:00:16,724
+qui surveillent le système d’information,
+détectent les attaques et y répondent.
+
+5
+00:00:16,724 --> 00:00:20,237
+Dans cette vidéo, on pose le vocabulaire.
+
+6
+00:00:20,846 --> 00:00:25,908
+Trois piliers. Les gens : les
+analystes, les ingénieurs de détection,
+
+7
+00:00:25,908 --> 00:00:28,274
+et ceux qui répondent aux incidents.
+
+8
+00:00:28,274 --> 00:00:33,020
+Les processus : comment on trie une
+alerte, comment on la remonte à un expert,
+
+9
+00:00:33,020 --> 00:00:35,623
+et comment on apprend de chaque incident.
+
+10
+00:00:35,623 --> 00:00:39,045
+Ce retour d’expérience s’appelle le RETEX.
+
+11
+00:00:39,045 --> 00:00:44,380
+Et la technique : la collecte des logs,
+c’est-à-dire les journaux d’événements des
+
+12
+00:00:44,380 --> 00:00:47,087
+machines, puis le SIEM,
+l’EDR et les tickets.
+
+13
+00:00:47,087 --> 00:00:49,712
+On les détaille dans quelques minutes.
+
+14
+00:00:49,712 --> 00:00:54,027
+La technique est au service
+des processus, pas l’inverse.
+
+15
+00:00:54,616 --> 00:00:57,429
+Trois niveaux, qu’on appelle les tiers.
+
+16
+00:00:57,429 --> 00:01:01,784
+Le Tier 1 reçoit les alertes et
+décide vite : rien à signaler,
+
+17
+00:01:01,784 --> 00:01:03,563
+à regarder, ou à remonter.
+
+18
+00:01:03,563 --> 00:01:05,920
+Ce tri s’appelle le triage.
+
+19
+00:01:05,920 --> 00:01:09,884
+Le Tier 2 enquête : il confirme
+si c’est une vraie attaque.
+
+20
+00:01:09,884 --> 00:01:14,424
+Le Tier 3 est l’expert : cas
+difficiles et amélioration des règles.
+
+21
+00:01:14,424 --> 00:01:17,883
+Quand l’incident est grave,
+l’équipe de réponse à incident,
+
+22
+00:01:17,883 --> 00:01:22,087
+qu’on appelle IR, contient l’attaque
+: elle l’empêche de s’étendre.
+
+23
+00:01:22,691 --> 00:01:24,851
+Quatre sigles à connaître.
+
+24
+00:01:24,851 --> 00:01:28,909
+Le SIEM collecte les logs de tout
+le réseau et lève des alertes.
+
+25
+00:01:28,909 --> 00:01:35,845
+Il voit large. L’EDR, Endpoint Detection
+and Response, est un agent sur chaque poste
+
+26
+00:01:35,845 --> 00:01:39,726
+et serveur. Il voit la machine
+en détail, et il peut agir :
+
+27
+00:01:39,726 --> 00:01:42,529
+par exemple isoler la machine du réseau.
+
+28
+00:01:42,529 --> 00:01:45,695
+Le XDR est un EDR étendu.
+
+29
+00:01:45,695 --> 00:01:50,411
+Il réunit plusieurs sources
+: postes, mails, identités,
+
+30
+00:01:50,411 --> 00:01:54,528
+réseau, cloud. Le but :
+voir l’attaque en entier.
+
+31
+00:01:54,528 --> 00:01:58,254
+Le SOAR automatise la
+réponse avec des playbooks.
+
+32
+00:01:58,254 --> 00:02:02,116
+Un playbook, c’est une liste
+d’étapes écrites à l’avance :
+
+33
+00:02:02,116 --> 00:02:06,220
+bloquer une adresse IP, désactiver
+un compte, ouvrir un ticket.
+
+34
+00:02:06,220 --> 00:02:11,988
+Retiens : SIEM voit large, EDR voit
+une machine, XDR réunit les sources,
+
+35
+00:02:11,988 --> 00:02:16,175
+SOAR automatise. Zoom sur le SIEM.
+
+36
+00:02:16,175 --> 00:02:19,706
+Il collecte, range, corrèle et alerte.
+
+37
+00:02:19,706 --> 00:02:23,415
+Il ne bloque rien : il
+donne de la visibilité.
+
+38
+00:02:23,415 --> 00:02:27,558
+On-premise : chez soi, sur
+les serveurs de l’entreprise.
+
+39
+00:02:27,558 --> 00:02:31,971
+Exemples : Wazuh, Elastic,
+Splunk Enterprise.
+
+40
+00:02:31,971 --> 00:02:36,230
+Contrôle des données, mais
+installation et maintenance à charge.
+
+41
+00:02:36,230 --> 00:02:39,352
+Cloud : hébergé par un fournisseur.
+
+42
+00:02:39,352 --> 00:02:45,209
+Exemples : Microsoft Sentinel,
+Google SecOps, Splunk Cloud.
+
+43
+00:02:45,209 --> 00:02:49,148
+On démarre vite ; la maintenance
+est chez le fournisseur.
+
+44
+00:02:49,148 --> 00:02:52,986
+Les données sont chez lui ; le
+coût suit le volume de logs.
+
+45
+00:02:52,986 --> 00:02:57,335
+Le choix dépend du client
+: données, budget, équipe.
+
+46
+00:02:57,335 --> 00:03:01,162
+Beaucoup de clients sont en
+cloud ; l’on-prem existe encore,
+
+47
+00:03:01,162 --> 00:03:06,416
+c’est moins la tendance. Dans ce
+cours, lab Wazuh en local avec Docker.
+
+48
+00:03:06,416 --> 00:03:09,095
+Les idées sont les mêmes partout.
+
+49
+00:03:09,716 --> 00:03:14,467
+Quelques définitions. Une baseline,
+c’est le comportement normal :
+
+50
+00:03:14,467 --> 00:03:16,920
+on la mesure avant d’écrire des règles.
+
+51
+00:03:16,920 --> 00:03:20,662
+Un faux positif : une alerte
+alors que tout est normal.
+
+52
+00:03:20,662 --> 00:03:24,145
+Un vrai positif : une alerte
+sur une vraie attaque.
+
+53
+00:03:24,145 --> 00:03:28,618
+Un playbook, on l’a vu : les
+étapes à suivre après une alerte.
+
+54
+00:03:31,432 --> 00:03:35,317
+Un mot sur la grille MITRE ATT&CK,
+que tu retrouveras partout.
+
+55
+00:03:35,317 --> 00:03:40,599
+Elle décrit comment les attaquants agissent,
+avec un langage commun à tous les SOC.
+
+56
+00:03:40,599 --> 00:03:44,562
+Elle a trois niveaux. Premier
+niveau : les tactics, le pourquoi.
+
+57
+00:03:44,562 --> 00:03:48,834
+Entrer dans le réseau, lancer du
+code, rester, voler des mots de passe,
+
+58
+00:03:48,834 --> 00:03:52,408
+piloter la machine à distance,
+faire sortir des données.
+
+59
+00:03:52,408 --> 00:03:56,992
+Attention : piloter la machine, le
+Command and Control qu’on appelle C2,
+
+60
+00:03:56,992 --> 00:04:00,255
+et l’exfiltration sont
+deux tactics différentes.
+
+61
+00:04:00,255 --> 00:04:03,129
+Deuxième niveau : les
+techniques, le comment.
+
+62
+00:04:03,129 --> 00:04:06,781
+Par exemple, deviner beaucoup
+de mots de passe d’un coup :
+
+63
+00:04:06,781 --> 00:04:12,297
+le brute force. Troisième niveau : les
+procedures, le détail concret chez un attaquant
+
+64
+00:04:12,297 --> 00:04:14,938
+: quel outil, quelle
+liste, dans quel ordre.
+
+65
+00:04:14,938 --> 00:04:17,269
+Les trois ensemble s’appellent TTP.
+
+66
+00:04:17,269 --> 00:04:22,474
+Détecter un TTP, c’est détecter un
+comportement, pas juste une adresse IP jetable.
+
+67
+00:04:22,474 --> 00:04:24,744
+La vidéo trois détaille tout ça.
+
+68
+00:04:28,554 --> 00:04:32,592
+Un SOC mature boucle : il détecte,
+il apprend, il améliore ses règles.
+
+69
+00:04:32,592 --> 00:04:35,748
+Et surtout : une partie du
+workflow est automatisée.
+
+70
+00:04:35,748 --> 00:04:37,216
+Le tri des faux positifs.
+
+71
+00:04:37,216 --> 00:04:42,061
+La qualification de l’alerte, c’est-à-dire
+décider si elle est sérieuse ou non.
+
+72
+00:04:42,061 --> 00:04:47,126
+Une partie de l’investigation, comme
+rassembler le contexte autour d’un compte ou
+
+73
+00:04:47,126 --> 00:04:50,063
+d’une adresse IP. C’est là
+que le SOAR entre en jeu.
+
+74
+00:04:50,063 --> 00:04:53,029
+L’analyste garde les décisions difficiles.
+
+75
+00:04:54,622 --> 00:04:57,904
+Si tu retiens une seule phrase
+: sans gens et sans process,
+
+76
+00:04:57,904 --> 00:05:01,142
+le meilleur SIEM du marché ne
+fait qu’accélérer le bruit.
+
+77
+00:05:01,142 --> 00:05:04,488
+Prochaine vidéo : où
+naît l’alerte, le SIEM.

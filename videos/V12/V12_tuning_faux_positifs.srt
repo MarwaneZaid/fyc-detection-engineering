@@ -111,96 +111,96 @@ Si tu règles trop fort, tu n'as
 plus de bruit, mais tu es aveugle.
 
 25
-00:01:33,303 --> 00:01:36,866
+00:01:33,304 --> 00:01:36,867
 La méthode de tuning se
 fait avec trois leviers.
 
 26
-00:01:36,866 --> 00:01:39,745
+00:01:36,867 --> 00:01:39,746
 Premier levier : la baseline.
 
 27
-00:01:39,745 --> 00:01:44,139
+00:01:39,746 --> 00:01:44,140
 Avant de changer quoi que ce soit,
 on observe ce qui est normal.
 
 28
-00:01:44,139 --> 00:01:48,625
+00:01:44,140 --> 00:01:48,626
 Combien d'échecs de connexion par
 heure, par compte, par machine ?
 
 29
-00:01:48,625 --> 00:01:51,554
+00:01:48,626 --> 00:01:51,555
 Sans baseline, on règle au hasard.
 
 30
-00:01:51,554 --> 00:01:55,922
+00:01:51,555 --> 00:01:55,923
 Deuxième levier : la liste
 d'exceptions, ou allowlist.
 
 31
-00:01:55,922 --> 00:01:59,044
+00:01:55,923 --> 00:01:59,045
 On exclut un comportement normal connu.
 
 32
-00:01:59,044 --> 00:02:03,804
+00:01:59,045 --> 00:02:03,805
 Par exemple, le compte de service de
 sauvegarde qui échoue à se connecter chaque
 
 33
-00:02:03,804 --> 00:02:08,349
+00:02:03,805 --> 00:02:08,350
 nuit à deux heures, ou le scanner de
 vulnérabilités du service informatique.
 
 34
-00:02:08,349 --> 00:02:11,844
+00:02:08,350 --> 00:02:11,845
 Attention : une exception
 doit être précise.
 
 35
-00:02:11,844 --> 00:02:15,854
+00:02:11,845 --> 00:02:15,855
 On exclut un compte sur une
 machine, pas tout un réseau.
 
 36
-00:02:15,854 --> 00:02:20,595
+00:02:15,855 --> 00:02:20,596
 Et on la documente : qui l'a
 demandée, pourquoi, et jusqu'à quand.
 
 37
-00:02:20,595 --> 00:02:23,320
+00:02:20,596 --> 00:02:23,321
 Troisième levier : les seuils.
 
 38
-00:02:23,320 --> 00:02:28,190
+00:02:23,321 --> 00:02:28,191
 Par exemple, la règle brute force
 sonne à cinq échecs en cinq minutes.
 
 39
-00:02:28,190 --> 00:02:32,982
+00:02:28,191 --> 00:02:32,983
 Trop de bruit ? On passe à
 dix échecs en cinq minutes.
 
 40
-00:02:32,982 --> 00:02:37,930
+00:02:32,983 --> 00:02:37,931
 On peut aussi changer la fenêtre de
 temps ou regrouper par adresse IP source.
 
 41
-00:02:37,930 --> 00:02:40,513
+00:02:37,931 --> 00:02:40,514
 On change une seule chose à la fois.
 
 42
-00:02:40,513 --> 00:02:43,417
+00:02:40,514 --> 00:02:43,418
 Sinon, on ne sait pas ce qui a marché.
 
 43
-00:02:43,417 --> 00:02:48,222
+00:02:43,418 --> 00:02:48,223
 Et on note chaque changement dans le
 dépôt GitHub, avec une pull request.
 
 44
-00:02:48,222 --> 00:02:52,533
+00:02:48,223 --> 00:02:52,534
 Comme ça, tout est versionné
 et on peut revenir en arrière.
 

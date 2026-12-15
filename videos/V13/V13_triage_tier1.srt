@@ -1,0 +1,125 @@
+1
+00:00:00,095 --> 00:00:03,070
+Le Tier 1 reçoit les alertes en premier.
+
+2
+00:00:03,070 --> 00:00:07,777
+Son travail s’appelle le triage :
+décider vite, et écrire pourquoi.
+
+3
+00:00:07,777 --> 00:00:10,037
+Trois décisions possibles.
+
+4
+00:00:10,037 --> 00:00:14,183
+Nothing : rien à signaler,
+le bruit est expliqué.
+
+5
+00:00:14,183 --> 00:00:18,403
+Consult : j’ai un doute, je
+demande un avis ou une information.
+
+6
+00:00:18,403 --> 00:00:24,458
+Escalate : signal fort, je remonte au Tier
+2 ou à l’équipe de réponse à incident.
+
+7
+00:00:25,077 --> 00:00:28,522
+Pour ne pas décider au
+feeling, on remplit une fiche.
+
+8
+00:00:28,522 --> 00:00:31,316
+Les faits : ce que montrent les logs.
+
+9
+00:00:31,316 --> 00:00:35,102
+Le contexte : quelle machine,
+quel compte, quelle heure,
+
+10
+00:00:35,102 --> 00:00:37,627
+est-ce normal pour cette baseline ?
+
+11
+00:00:37,627 --> 00:00:41,056
+L’hypothèse : qu’est-ce que
+l’attaquant chercherait ?
+
+12
+00:00:41,056 --> 00:00:44,269
+La technique MITRE ATT&CK,
+si elle est claire.
+
+13
+00:00:44,269 --> 00:00:48,106
+Puis la décision, la justification
+en trois ou cinq lignes,
+
+14
+00:00:48,106 --> 00:00:49,945
+et ce que tu fais juste après.
+
+15
+00:00:49,945 --> 00:00:54,598
+Exemple : un accès à un compte
+d’administration depuis une adresse inconnue,
+
+16
+00:00:54,598 --> 00:00:57,145
+en pleine nuit, sans
+astreinte au planning.
+
+17
+00:00:57,145 --> 00:01:01,007
+Faits clairs, contexte anormal : escalate.
+
+18
+00:01:01,007 --> 00:01:06,058
+La même alerte depuis un jump host
+connu, avec une astreinte documentée :
+
+19
+00:01:06,058 --> 00:01:09,002
+nothing, avec la justification écrite.
+
+20
+00:01:09,617 --> 00:01:13,864
+Dans un SOC mature, une partie
+de ce travail est automatisée.
+
+21
+00:01:13,864 --> 00:01:16,462
+Le tri des faux positifs connus.
+
+22
+00:01:16,462 --> 00:01:20,617
+La qualification de l’alerte,
+par exemple un score de risque.
+
+23
+00:01:20,617 --> 00:01:25,389
+Et une partie de l’investigation : l’outil
+rassemble déjà le contexte du compte et
+
+24
+00:01:25,389 --> 00:01:27,948
+de l’adresse IP avant
+que tu ouvres l’alerte.
+
+25
+00:01:27,948 --> 00:01:32,731
+L’analyste garde les décisions
+difficiles, et il écrit toujours pourquoi.
+
+26
+00:01:32,731 --> 00:01:38,013
+À toi de jouer : l’exercice trois te met en
+situation de Tier 1 pendant quarante-cinq
+
+27
+00:01:38,013 --> 00:01:38,541
+minutes.

@@ -1,0 +1,116 @@
+1
+00:00:01,280 --> 00:00:06,398
+Deuxième cas. LSASS, c’est le processus
+Windows qui gère les ouvertures de session
+
+2
+00:00:06,398 --> 00:00:11,441
+: lsass point exe. Pour que tu n’aies pas à
+retaper ton mot de passe à chaque fichier,
+
+3
+00:00:11,441 --> 00:00:14,753
+il garde des secrets
+d’authentification en mémoire.
+
+4
+00:00:14,753 --> 00:00:19,796
+Un attaquant qui lit cette mémoire peut
+les voler et s’en servir ailleurs dans le
+
+5
+00:00:19,796 --> 00:00:23,560
+réseau. C’est la technique
+T1003.001, OS Credential Dumping,
+
+6
+00:00:23,560 --> 00:00:27,022
+version LSASS. Des outils
+connus font ça, comme Mimikatz,
+
+7
+00:00:27,022 --> 00:00:30,960
+ou des outils d’administration
+détournés, comme ProcDump.
+
+8
+00:00:32,787 --> 00:00:36,624
+Ce vol laisse une trace, si
+Sysmon est bien configuré :
+
+9
+00:00:36,624 --> 00:00:39,232
+l’événement dix. Trois champs.
+
+10
+00:00:39,232 --> 00:00:41,938
+SourceImage : qui accède.
+
+11
+00:00:41,938 --> 00:00:45,724
+TargetImage : ici lsass point exe.
+
+12
+00:00:45,724 --> 00:00:48,925
+Et GrantedAccess : les droits demandés.
+
+13
+00:00:48,925 --> 00:00:53,811
+Ce nombre en hexadécimal dit si le
+programme demande seulement à regarder,
+
+14
+00:00:53,811 --> 00:01:00,145
+ou à lire la mémoire. Les valeurs
+0x1010, 0x1410, ou 0x1FFFFF,
+
+15
+00:01:00,145 --> 00:01:04,425
+sont typiques des outils de dump.
+
+16
+00:01:04,425 --> 00:01:08,243
+Notre règle cherche tout
+accès à lsass avec ces droits,
+
+17
+00:01:08,243 --> 00:01:12,906
+sauf une liste courte de processus
+normaux, comme l’antivirus.
+
+18
+00:01:13,529 --> 00:01:16,459
+Au triage, c’est un signal fort.
+
+19
+00:01:16,459 --> 00:01:21,484
+Un PowerShell lancé par un
+utilisateur standard qui ouvre LSASS :
+
+20
+00:01:21,484 --> 00:01:27,013
+on escalade. Les exceptions sont rares et
+documentées, par exemple un outil de support
+
+21
+00:01:27,013 --> 00:01:28,906
+en maintenance, avec un ticket.
+
+22
+00:01:28,906 --> 00:01:34,406
+Côté prévention, Windows propose la
+protection de LSASS et Credential Guard,
+
+23
+00:01:34,406 --> 00:01:36,813
+qui rendent le vol plus difficile.
+
+24
+00:01:36,813 --> 00:01:40,963
+Mais on détecte quand même : une
+protection peut être contournée.
+
+25
+00:01:40,963 --> 00:01:44,935
+Prochaine vidéo : le cas
+trois, le bureau à distance.

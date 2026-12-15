@@ -1,0 +1,107 @@
+1
+00:00:00,095 --> 00:00:04,965
+Premier cas. Le brute
+force, technique T1110.
+
+2
+00:00:04,965 --> 00:00:08,846
+L’attaquant essaie énormément
+de mots de passe sur un compte,
+
+3
+00:00:08,846 --> 00:00:12,975
+jusqu’à tomber juste.
+Variante : le password spray.
+
+4
+00:00:12,975 --> 00:00:17,992
+Là, il essaie un seul mot de passe,
+très courant, sur beaucoup de comptes.
+
+5
+00:00:17,992 --> 00:00:23,157
+Dans les deux cas, chaque essai
+raté laisse un événement 4625.
+
+6
+00:00:23,772 --> 00:00:27,848
+Dans un événement 4625,
+trois champs comptent.
+
+7
+00:00:27,848 --> 00:00:31,720
+L’adresse IP source. Le compte visé.
+
+8
+00:00:31,720 --> 00:00:36,701
+Et le motif de l’échec : le SubStatus, qui
+distingue par exemple un mauvais mot de
+
+9
+00:00:36,701 --> 00:00:38,892
+passe d’un compte qui n’existe pas.
+
+10
+00:00:38,892 --> 00:00:41,410
+Un échec isolé est normal.
+
+11
+00:00:41,410 --> 00:00:46,697
+Notre hypothèse : au moins dix échecs
+depuis la même adresse IP en cinq minutes.
+
+12
+00:00:46,697 --> 00:00:51,606
+C’est une règle de corrélation : elle compte
+des événements dans une fenêtre de temps.
+
+13
+00:00:51,606 --> 00:00:56,502
+Ce qui rend l’alerte vraiment grave
+: un 4624, une connexion réussie,
+
+14
+00:00:56,502 --> 00:00:59,562
+de la même adresse IP
+juste après la rafale.
+
+15
+00:00:59,562 --> 00:01:02,644
+Le mot de passe a peut-être été trouvé.
+
+16
+00:01:03,223 --> 00:01:06,819
+Avant d’escalader, on vérifie le contexte.
+
+17
+00:01:06,819 --> 00:01:11,481
+La source est-elle un scanner de
+vulnérabilités ou un outil d’inventaire connu ?
+
+18
+00:01:11,481 --> 00:01:15,527
+Le compte est-il un compte de
+service avec un vieux mot de passe ?
+
+19
+00:01:15,527 --> 00:01:18,211
+Y a-t-il un succès après la rafale ?
+
+20
+00:01:18,211 --> 00:01:22,509
+Rafale sans succès depuis une
+source inconnue : à surveiller.
+
+21
+00:01:22,509 --> 00:01:25,609
+Rafale puis succès : on escalade.
+
+22
+00:01:25,609 --> 00:01:30,284
+Dans l’exercice un, tu
+rejoues un 4625 dans ton lab.
+
+23
+00:01:30,284 --> 00:01:34,858
+Prochaine vidéo : un cas
+beaucoup plus discret, LSASS.

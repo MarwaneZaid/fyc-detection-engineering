@@ -1,0 +1,185 @@
+1
+00:00:00,097 --> 00:00:04,293
+Dans un vrai SOC, tu ouvres la
+journée avec des centaines d’alertes.
+
+2
+00:00:04,293 --> 00:00:08,396
+Une alerte, c’est un message
+automatique qui dit : regarde ici,
+
+3
+00:00:08,396 --> 00:00:10,810
+il se passe peut-être quelque chose.
+
+4
+00:00:10,810 --> 00:00:14,197
+La plupart du temps, c’est
+du bruit : des faux positifs,
+
+5
+00:00:14,197 --> 00:00:18,356
+c’est-à-dire des alertes sur un
+comportement tout à fait normal.
+
+6
+00:00:18,356 --> 00:00:21,924
+Imagine un analyste qui doit
+en traiter des centaines :
+
+7
+00:00:21,924 --> 00:00:23,399
+il ne peut pas tout lire.
+
+8
+00:00:23,399 --> 00:00:26,778
+Il en ignore, ou il choisit au hasard.
+
+9
+00:00:26,778 --> 00:00:30,157
+Dans les deux cas, une
+vraie attaque peut passer.
+
+10
+00:00:30,157 --> 00:00:35,444
+Le SOC, Security Operations Center, c’est
+l’équipe et les outils qui surveillent
+
+11
+00:00:35,444 --> 00:00:39,825
+une entreprise. Son vrai problème,
+ce n’est pas le manque d’alertes.
+
+12
+00:00:39,825 --> 00:00:42,323
+C’est le manque de méthode.
+
+13
+00:00:42,942 --> 00:00:47,709
+Ce cours, on le construit à quatre,
+dans le cadre de la promo ESGI.
+
+14
+00:00:47,709 --> 00:00:51,400
+Moi, c’est Marwane : je pilote le projet.
+
+15
+00:00:51,400 --> 00:00:55,639
+Victor s’occupe de la forme
+: les vidéos et leur rendu.
+
+16
+00:00:55,639 --> 00:00:58,955
+Younès écrit le poly, le support de cours.
+
+17
+00:00:58,955 --> 00:01:03,020
+Et Jacques monte les labs, les
+environnements où tu t’entraînes.
+
+18
+00:01:03,020 --> 00:01:07,633
+Chacun répond d’un domaine, mais
+on avance et on valide ensemble.
+
+19
+00:01:08,233 --> 00:01:14,260
+Notre réponse s’appelle le Detection
+Engineering : concevoir des détections utiles,
+
+20
+00:01:14,260 --> 00:01:15,970
+testées, avec une méthode.
+
+21
+00:01:15,970 --> 00:01:20,558
+Une règle de détection, c’est une
+hypothèse testable sur un comportement.
+
+22
+00:01:20,558 --> 00:01:24,271
+Par exemple : beaucoup d’échecs
+de connexion, puis un succès,
+
+23
+00:01:24,271 --> 00:01:26,203
+c’est peut-être un brute force.
+
+24
+00:01:26,203 --> 00:01:28,838
+Ce cours ne vend pas un outil magique.
+
+25
+00:01:28,838 --> 00:01:31,748
+Il t’apprend une façon de travailler.
+
+26
+00:01:32,356 --> 00:01:34,789
+Le parcours suit quatre étapes.
+
+27
+00:01:34,789 --> 00:01:39,869
+D’abord la théorie : ce qu’est un
+SOC, le SIEM, la grille MITRE ATT&CK,
+
+28
+00:01:39,869 --> 00:01:45,243
+les logs Windows. Ensuite la méthode : huit
+étapes pour passer d’une idée d’attaque
+
+29
+00:01:45,243 --> 00:01:46,876
+à une règle, écrite en Sigma.
+
+30
+00:01:46,876 --> 00:01:52,192
+Puis les labs : sur un SIEM Wazuh dans
+Docker, on applique la méthode à trois cas
+
+31
+00:01:52,192 --> 00:01:56,014
+Windows, le brute force, le vol
+de mots de passe en mémoire,
+
+32
+00:01:56,014 --> 00:01:58,009
+et le RDP, le bureau à distance.
+
+33
+00:01:58,009 --> 00:02:01,583
+Enfin le triage : le Tier 1,
+le premier niveau d’analystes,
+
+34
+00:02:01,583 --> 00:02:04,929
+décide si une alerte est du
+bruit ou une vraie attaque,
+
+35
+00:02:04,929 --> 00:02:07,971
+et on apprend à régler
+les règles trop bruyantes.
+
+36
+00:02:07,971 --> 00:02:12,793
+Trois exercices et un examen te permettent
+de vérifier ce que tu as retenu.
+
+37
+00:02:12,793 --> 00:02:16,885
+Chaque vidéo est sous-titrée
+et dure moins de huit minutes.
+
+38
+00:02:17,488 --> 00:02:22,135
+Tu repartiras avec une méthode,
+un lab, et un réflexe de triage.
+
+39
+00:02:22,135 --> 00:02:24,597
+Installe-toi, et on commence.
+
+40
+00:02:24,597 --> 00:02:27,878
+Dans la prochaine vidéo
+: le SOC en détail.

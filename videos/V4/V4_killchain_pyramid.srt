@@ -39,349 +39,352 @@ Avec les deux ensemble, on
 sait où regarder et quoi viser.
 
 9
-00:00:34,465 --> 00:00:40,066
-Allons-y. La Kill Chain a été
-créée par Lockheed Martin.
+00:00:34,465 --> 00:00:41,014
+Allons-y. La Kill Chain a
 
 10
-00:00:40,066 --> 00:00:42,706
-Elle découpe une attaque en sept étapes.
+00:00:41,014 --> 00:00:43,080
+été créée par Lockheed Martin.
 
 11
-00:00:42,706 --> 00:00:47,518
+00:00:43,080 --> 00:00:45,807
+Elle découpe une attaque en sept étapes.
+
+12
+00:00:45,807 --> 00:00:50,352
 C'est comme un cambriolage : il
 faut préparer, entrer, s'installer,
 
-12
-00:00:47,518 --> 00:00:50,985
+13
+00:00:50,352 --> 00:00:52,914
 puis voler. Étape un : reconnaissance.
 
-13
-00:00:50,985 --> 00:00:53,302
+14
+00:00:52,914 --> 00:00:54,732
 L'attaquant se renseigne.
 
-14
-00:00:53,302 --> 00:00:57,357
+15
+00:00:54,732 --> 00:00:58,864
 Il cherche des adresses e-mail,
 les technologies utilisées,
 
-15
-00:00:57,357 --> 00:01:00,575
+16
+00:00:58,864 --> 00:01:01,178
 les failles. Étape deux : armement.
 
-16
-00:01:00,575 --> 00:01:05,944
+17
+00:01:01,178 --> 00:01:06,633
 Il prépare son outil, par exemple un
 document piégé ou un programme malveillant.
 
-17
-00:01:05,944 --> 00:01:11,781
+18
+00:01:06,633 --> 00:01:10,434
 Étape trois : livraison. Il
 envoie l'outil à la victime :
 
-18
-00:01:11,781 --> 00:01:16,642
+19
+00:01:10,434 --> 00:01:13,740
 un e-mail de phishing, un
 site infecté, une clé USB.
 
-19
-00:01:16,642 --> 00:01:21,237
+20
+00:01:13,740 --> 00:01:15,723
 Étape quatre : exploitation.
 
-20
-00:01:21,237 --> 00:01:23,852
+21
+00:01:15,723 --> 00:01:20,434
 Le code s'exécute grâce à une faille
 ou à une erreur de l'utilisateur.
 
-21
-00:01:23,852 --> 00:01:30,482
+22
+00:01:20,434 --> 00:01:22,252
 Étape cinq : installation.
 
-22
-00:01:30,482 --> 00:01:33,551
+23
+00:01:22,252 --> 00:01:27,376
 L'attaquant s'installe de façon durable
 : un service, une tâche planifiée,
 
-23
-00:01:33,551 --> 00:01:39,932
+24
+00:01:27,376 --> 00:01:31,260
 une clé de registre. Étape six
 : commande et contrôle, ou C2.
 
-24
-00:01:39,932 --> 00:01:42,066
+25
+00:01:31,260 --> 00:01:35,226
 La machine infectée parle avec
 le serveur de l'attaquant,
 
-25
-00:01:42,066 --> 00:01:42,957
+26
+00:01:35,226 --> 00:01:36,879
 qui la pilote à distance.
 
-26
-00:01:42,957 --> 00:01:50,415
-Étape sept : actions sur
-
 27
-00:01:50,415 --> 00:01:56,981
-l'objectif. Il vole des données, chiffre
-les fichiers, ou se déplace vers l'Active
+00:01:36,879 --> 00:01:39,359
+Étape sept : actions sur l'objectif.
 
 28
-00:01:56,981 --> 00:02:00,465
-Directory, l'annuaire central des comptes
-et des machines Windows de l'entreprise,
+00:01:39,359 --> 00:01:44,813
+Il vole des données, chiffre les fichiers,
+ou se déplace vers l'Active Directory,
 
 29
-00:02:00,465 --> 00:02:01,959
-pour prendre le contrôle du domaine.
+00:01:44,813 --> 00:01:49,854
+l'annuaire central des comptes et
+des machines Windows de l'entreprise,
 
 30
-00:02:01,959 --> 00:02:02,799
+00:01:49,854 --> 00:01:52,333
+pour prendre le contrôle du domaine.
+
+31
+00:01:52,333 --> 00:01:56,796
 Sept étapes : reconnaissance,
 armement, livraison, exploitation,
 
-31
-00:02:02,799 --> 00:02:02,728
+32
+00:01:56,796 --> 00:01:58,864
 installation, C2, objectif.
 
-32
-00:02:02,728 --> 00:02:06,315
+33
+00:02:02,729 --> 00:02:06,316
 Maintenant, la question utile : où agir ?
 
-33
-00:02:06,315 --> 00:02:12,127
+34
+00:02:06,316 --> 00:02:12,128
 Le principe est simple. Plus on coupe
 tôt, moins l'attaquant a avancé.
 
-34
-00:02:12,127 --> 00:02:15,583
+35
+00:02:12,128 --> 00:02:15,584
 Mais les premières étapes se
 passent en dehors de chez nous.
 
-35
-00:02:15,583 --> 00:02:18,896
+36
+00:02:15,584 --> 00:02:18,897
 On ne voit pas la reconnaissance
 faite sur internet.
 
-36
-00:02:18,896 --> 00:02:22,833
+37
+00:02:18,897 --> 00:02:22,834
 Pour un SOC, les étapes où
 l'on a des logs sont surtout :
 
-37
-00:02:22,833 --> 00:02:27,935
+38
+00:02:22,834 --> 00:02:27,936
 livraison, exploitation, installation,
 C2 et actions sur l'objectif.
 
-38
-00:02:27,935 --> 00:02:33,335
+39
+00:02:27,936 --> 00:02:33,336
 Exemple Windows : l'installation
 crée un service, événement 7045,
 
-39
-00:02:33,335 --> 00:02:38,820
+40
+00:02:33,336 --> 00:02:38,821
 dans le journal System. Le C2 crée des
 connexions réseau vers l'extérieur,
 
-40
-00:02:38,820 --> 00:02:44,136
+41
+00:02:38,821 --> 00:02:44,137
 Sysmon événement 3. Sysmon est un outil
 de journalisation Windows qu'on verra en
 
-41
-00:02:44,136 --> 00:02:49,109
+42
+00:02:44,137 --> 00:02:49,110
 détail dans deux vidéos. Le but est
 d'avoir une détection à plusieurs étapes.
 
-42
-00:02:49,109 --> 00:02:52,597
+43
+00:02:49,110 --> 00:02:52,598
 Si on rate l'une, on attrape la suivante.
 
-43
-00:02:53,120 --> 00:02:57,883
+44
+00:02:56,351 --> 00:03:00,400
 Deuxième grille : la Pyramid of
 Pain, créée par David Bianco.
 
-44
-00:02:57,883 --> 00:03:03,273
+45
+00:03:00,400 --> 00:03:06,599
 Elle classe les indicateurs que l'on peut
 détecter, selon la difficulté pour l'attaquant
 
-45
-00:03:03,273 --> 00:03:06,029
+46
+00:03:06,599 --> 00:03:08,748
 de les changer. Il y a six niveaux.
 
-46
-00:03:06,029 --> 00:03:09,643
+47
+00:03:08,748 --> 00:03:11,723
 En bas : les hash, les
 empreintes de fichiers.
 
-47
-00:03:09,643 --> 00:03:15,433
+48
+00:03:11,723 --> 00:03:16,434
 Les changer est trivial. Je te montre
 : je calcule le hash d'un fichier,
 
-48
-00:03:15,433 --> 00:03:18,006
+49
+00:03:16,434 --> 00:03:18,748
 j'ajoute une lettre, je recalcule.
 
-49
-00:03:18,006 --> 00:03:20,592
+50
+00:03:18,748 --> 00:03:21,228
 Le hash est complètement différent.
 
-50
-00:03:20,592 --> 00:03:25,455
+51
+00:03:21,228 --> 00:03:22,963
 Ensuite : les adresses IP.
 
-51
-00:03:25,455 --> 00:03:28,131
+52
+00:03:22,963 --> 00:03:25,526
 C'est facile, il loue un autre serveur.
 
-52
-00:03:28,131 --> 00:03:31,772
+53
+00:03:25,526 --> 00:03:27,509
 Ensuite : les noms de domaine.
 
-53
-00:03:31,772 --> 00:03:35,542
+54
+00:03:27,509 --> 00:03:31,146
 C'est simple, mais ça coûte
 un peu d'argent et de temps.
 
-54
-00:03:35,542 --> 00:03:40,599
+55
+00:03:31,146 --> 00:03:34,121
 Au milieu : les artefacts
 réseau et système.
 
-55
-00:03:40,599 --> 00:03:43,763
+56
+00:03:34,121 --> 00:03:39,493
 Par exemple une clé de registre particulière
 ou un en-tête réseau inhabituel.
 
-56
-00:03:43,763 --> 00:03:46,182
+57
+00:03:39,493 --> 00:03:42,138
 Là, ça devient gênant pour l'attaquant.
 
-57
-00:03:46,182 --> 00:03:52,034
+58
+00:03:42,138 --> 00:03:45,775
 Plus haut : les outils. Si
 on détecte l'outil lui-même,
 
-58
-00:03:52,034 --> 00:03:53,078
+59
+00:03:45,775 --> 00:03:48,419
 il doit en trouver ou en écrire un autre.
 
-59
-00:03:53,078 --> 00:03:59,644
-C'est difficile. Tout en
-
 60
-00:03:59,644 --> 00:04:02,173
-haut : les TTP, les tactics, techniques et
-procedures vues dans la vidéo précédente.
+00:03:48,419 --> 00:03:53,957
+C'est difficile. Tout en haut : les TTP,
+les tactics, techniques et procedures vues
 
 61
-00:04:02,173 --> 00:04:06,805
-C'est la façon de faire de l'attaquant.
+00:03:53,957 --> 00:03:55,692
+dans la vidéo précédente.
 
 62
-00:04:06,805 --> 00:04:11,385
+00:03:55,692 --> 00:03:58,337
+C'est la façon de faire de l'attaquant.
+
+63
+00:03:58,337 --> 00:04:03,461
 Changer son comportement, c'est très
 dur et ça demande beaucoup de travail.
 
-63
-00:04:11,385 --> 00:04:16,131
+64
+00:04:03,461 --> 00:04:07,925
 Retiens : en bas, c'est facile à
 détecter mais facile à contourner.
 
-64
-00:04:16,131 --> 00:04:16,909
+65
+00:04:07,925 --> 00:04:13,133
 En haut, c'est plus dur à détecter,
 mais ça fait vraiment mal à l'attaquant.
 
-65
+66
 00:04:16,909 --> 00:04:21,931
 Alors, pourquoi ce cours vise le comportement
 et pas seulement les adresses IP ?
 
-66
+67
 00:04:21,931 --> 00:04:26,848
 Prenons un exemple. Tu bloques
 l'adresse IP d'un attaquant.
 
-67
+68
 00:04:26,848 --> 00:04:29,862
 Il change de serveur en dix minutes.
 
-68
+69
 00:04:29,862 --> 00:04:34,338
 Tu as perdu du temps. Maintenant,
 tu détectes la technique :
 
-69
+70
 00:04:34,338 --> 00:04:37,600
 trop d'échecs de connexion
 suivis d'une réussite.
 
-70
+71
 00:04:37,600 --> 00:04:42,147
 C'est le brute force, la
 technique T1110 de MITRE ATT&CK.
 
-71
+72
 00:04:42,147 --> 00:04:46,932
 Peu importe l'IP, le pays ou l'outil
 : le comportement reste le même,
 
-72
+73
 00:04:46,932 --> 00:04:49,107
 et ta règle fonctionne encore.
 
-73
+74
 00:04:49,107 --> 00:04:53,707
 Autre exemple : l'accès à la
 mémoire du processus lsass.exe,
 
-74
+75
 00:04:53,707 --> 00:04:55,825
 pour voler des mots de passe.
 
-75
+76
 00:04:55,825 --> 00:05:00,358
 Même si l'outil change,
 l'accès, lui, reste visible.
 
-76
+77
 00:05:00,358 --> 00:05:03,743
 Bien sûr, on ne jette
 pas les IP et les hash.
 
-77
+78
 00:05:03,743 --> 00:05:06,347
 Ils sont rapides à mettre en place.
 
-78
+79
 00:05:06,347 --> 00:05:08,543
 On les garde comme complément.
 
-79
+80
 00:05:08,543 --> 00:05:12,597
 Mais notre effort principal va
 vers le haut de la pyramide.
 
-80
+81
 00:05:13,081 --> 00:05:17,559
 En résumé : la Kill Chain nous dit
 où est l'attaquant dans son parcours.
 
-81
+82
 00:05:17,559 --> 00:05:21,851
 La Pyramid of Pain nous dit quoi
 détecter pour lui compliquer la vie.
 
-82
+83
 00:05:21,851 --> 00:05:25,931
 Détecter un comportement vaut
 mieux que bloquer une IP jetable.
 
-83
+84
 00:05:25,931 --> 00:05:29,314
 Dans la prochaine vidéo
 : les logs Windows.

@@ -1,0 +1,272 @@
+1
+00:00:00,096 --> 00:00:04,046
+Dans un SOC, tout le monde
+doit parler le même langage.
+
+2
+00:00:04,046 --> 00:00:09,173
+Sinon, une alerte veut dire une chose pour
+le Tier 1 et autre chose pour l’ingénieur
+
+3
+00:00:09,173 --> 00:00:12,617
+de détection. MITRE ATT&CK
+donne ce langage commun.
+
+4
+00:00:12,617 --> 00:00:15,145
+Ce n’est pas une liste de virus.
+
+5
+00:00:15,145 --> 00:00:18,965
+C’est une grille pour décrire
+le comportement des attaquants,
+
+6
+00:00:18,965 --> 00:00:22,272
+de façon stable, même si
+l’outil ou l’adresse IP change.
+
+7
+00:00:22,272 --> 00:00:25,851
+Cette grille a trois niveaux,
+qu’on va voir dans l’ordre :
+
+8
+00:00:25,851 --> 00:00:28,843
+les tactics, les
+techniques, les procedures.
+
+9
+00:00:31,973 --> 00:00:33,864
+On commence par les tactics.
+
+10
+00:00:33,864 --> 00:00:38,716
+Une tactic, c’est le pourquoi :
+l’objectif de l’attaquant à cette étape.
+
+11
+00:00:38,716 --> 00:00:42,170
+Exemples. Initial Access,
+l’accès initial : entrer.
+
+12
+00:00:42,170 --> 00:00:44,473
+Execution : faire tourner du code.
+
+13
+00:00:44,473 --> 00:00:47,763
+Persistence : rester,
+même après un redémarrage.
+
+14
+00:00:47,763 --> 00:00:52,533
+Credential Access, l’accès aux
+identifiants : voler des mots de passe.
+
+15
+00:00:52,533 --> 00:00:57,385
+C’est la tactic de nos deux premiers
+cas de cours, le brute force et LSASS.
+
+16
+00:00:57,385 --> 00:01:01,497
+Le troisième, le bureau à distance,
+relève d’une autre tactic,
+
+17
+00:01:01,497 --> 00:01:05,362
+Lateral Movement : le mouvement
+d’une machine à l’autre.
+
+18
+00:01:05,362 --> 00:01:07,911
+Attention à une confusion fréquente.
+
+19
+00:01:07,911 --> 00:01:11,776
+Command and Control, qu’on
+écrit C2 et qu’on prononce C2 :
+
+20
+00:01:11,776 --> 00:01:15,724
+la machine infectée parle avec
+le serveur de l’attaquant,
+
+21
+00:01:15,724 --> 00:01:17,369
+qui la pilote à distance.
+
+22
+00:01:17,369 --> 00:01:21,316
+Exfiltration : faire sortir
+des données de l’entreprise.
+
+23
+00:01:21,316 --> 00:01:23,619
+Ce sont deux tactics différentes.
+
+24
+00:01:23,619 --> 00:01:26,908
+Pas le même bloc. Sur
+l’image, elles sont séparées.
+
+25
+00:01:26,908 --> 00:01:30,362
+Il existe d’autres tactics
+dans la matrice ATT&CK.
+
+26
+00:01:30,362 --> 00:01:34,642
+Ici on en montre six pour lire
+l’attaque comme une histoire.
+
+27
+00:01:39,795 --> 00:01:43,484
+Ensuite, les techniques. Une
+technique, c’est le comment.
+
+28
+00:01:43,484 --> 00:01:49,098
+Pas un hash de fichier. Un comportement qu’on
+peut chercher dans les logs et retester.
+
+29
+00:01:49,098 --> 00:01:52,226
+Chaque technique a un
+numéro, qui commence par T.
+
+30
+00:01:52,226 --> 00:01:57,920
+Exemple, sous la tactic Credential Access :
+trop d’échecs de connexion puis un succès.
+
+31
+00:01:57,920 --> 00:02:00,567
+C’est le brute force, la technique T1110.
+
+32
+00:02:00,567 --> 00:02:04,497
+Autre exemple, sous la même
+tactic : lire la mémoire de LSASS,
+
+33
+00:02:04,497 --> 00:02:08,427
+le processus Windows qui garde
+les mots de passe en mémoire,
+
+34
+00:02:08,427 --> 00:02:13,559
+pour les voler. C’est la technique T1003,
+qui s’appelle OS Credential Dumping.
+
+35
+00:02:13,559 --> 00:02:17,570
+Certaines techniques ont des
+sous-techniques : T1003.001,
+
+36
+00:02:17,570 --> 00:02:23,023
+c’est précisément LSASS. La technique
+reste utile même si l’adresse IP ou l’outil
+
+37
+00:02:23,023 --> 00:02:28,085
+change. C’est pour ça que le Detection
+Engineering vise le comportement.
+
+38
+00:02:30,620 --> 00:02:34,605
+La procedure, c’est le concret
+chez un acteur : quel outil,
+
+39
+00:02:34,605 --> 00:02:36,847
+quelle commande, dans quel ordre.
+
+40
+00:02:36,847 --> 00:02:42,197
+Par exemple, pour le brute force : quel
+logiciel, quelle liste de mots de passe,
+
+41
+00:02:42,197 --> 00:02:47,207
+sur quels comptes. Maintenant seulement,
+on peut utiliser le sigle TTP :
+
+42
+00:02:47,207 --> 00:02:49,670
+tactics, techniques et procedures.
+
+43
+00:02:49,670 --> 00:02:53,745
+Il désigne ces trois niveaux
+ensemble : le pourquoi, le comment,
+
+44
+00:02:53,745 --> 00:02:56,268
+et le détail concret d’une attaque.
+
+45
+00:02:56,772 --> 00:02:59,501
+Avant d’écrire une règle, on mappe.
+
+46
+00:02:59,501 --> 00:03:02,717
+Quelle alerte ? Quels logs ?
+
+47
+00:03:02,717 --> 00:03:04,711
+Quelle technique ATT&CK ?
+
+48
+00:03:04,711 --> 00:03:06,918
+Quels faux positifs connus ?
+
+49
+00:03:06,918 --> 00:03:11,661
+Exemple : alerte PowerShell encodé
+plus connexion réseau suspecte.
+
+50
+00:03:11,661 --> 00:03:16,975
+On peut pointer une technique
+d’exécution PowerShell, T1059.001,
+
+51
+00:03:16,975 --> 00:03:21,710
+et une technique de C2 sur un
+protocole applicatif courant,
+
+52
+00:03:21,710 --> 00:03:25,436
+T1071. Deux mappings possibles,
+deux tests différents.
+
+53
+00:03:25,436 --> 00:03:29,547
+Sans ce lien, tu empiles des
+règles sans couverture claire.
+
+54
+00:03:30,688 --> 00:03:36,050
+Retiens l’ordre. D’abord les tactics, le
+pourquoi — et C2 n’est pas l’exfiltration.
+
+55
+00:03:36,050 --> 00:03:38,337
+Ensuite les techniques, le comment.
+
+56
+00:03:38,337 --> 00:03:41,097
+Ensuite les procedures, le détail concret.
+
+57
+00:03:41,097 --> 00:03:45,119
+Puis le mot TTP. Prochaine vidéo
+: Kill Chain et Pyramid of Pain,
+
+58
+00:03:45,119 --> 00:03:47,248
+pour prioriser ce qu’on détecte.

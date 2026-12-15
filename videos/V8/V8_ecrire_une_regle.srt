@@ -1,0 +1,97 @@
+1
+00:00:00,094 --> 00:00:03,315
+Dans le cours, on écrit
+les règles en Sigma.
+
+2
+00:00:03,315 --> 00:00:07,902
+Sigma est un format de règle,
+en YAML, indépendant du SIEM.
+
+3
+00:00:07,902 --> 00:00:12,659
+Tu l’écris une fois, et un outil de
+conversion la traduit dans le langage de ton
+
+4
+00:00:12,659 --> 00:00:17,022
+SIEM. Pour notre lab Wazuh, on
+convertit vers une requête OpenSearch,
+
+5
+00:00:17,022 --> 00:00:19,148
+la base de l’indexer de Wazuh.
+
+6
+00:00:19,750 --> 00:00:22,935
+Regardons la règle LSASS du dépôt.
+
+7
+00:00:22,935 --> 00:00:26,650
+Le titre et la description
+disent pourquoi elle existe.
+
+8
+00:00:26,650 --> 00:00:30,480
+L’identifiant est un UUID, un code unique.
+
+9
+00:00:30,480 --> 00:00:36,932
+Les tags relient la règle à MITRE ATT&CK
+: la tactic, et la technique T1003.001.
+
+10
+00:00:36,932 --> 00:00:42,772
+Le logsource dit où chercher : ici,
+les accès entre processus de Windows.
+
+11
+00:00:42,772 --> 00:00:47,369
+Le bloc detection est le cœur : une
+sélection, des conditions sur les champs,
+
+12
+00:00:47,369 --> 00:00:51,374
+et un filtre qui exclut les cas
+normaux connus, comme l’antivirus.
+
+13
+00:00:51,374 --> 00:00:53,995
+La ligne condition combine le tout.
+
+14
+00:00:53,995 --> 00:00:58,040
+Enfin les faux positifs connus,
+et le niveau de gravité.
+
+15
+00:00:58,040 --> 00:01:01,726
+Chaque pièce répond à une
+question d’analyste : pourquoi,
+
+16
+00:01:01,726 --> 00:01:04,818
+quoi chercher, où, et
+qu’est-ce qui est normal.
+
+17
+00:01:05,431 --> 00:01:08,511
+Avant chaque pull request, deux commandes.
+
+18
+00:01:08,511 --> 00:01:11,367
+Sigma check valide la syntaxe.
+
+19
+00:01:11,367 --> 00:01:14,541
+Sigma convert montre la requête finale.
+
+20
+00:01:14,541 --> 00:01:18,206
+Si la règle ne passe pas ces
+deux tests, elle n’est pas prête.
+
+21
+00:01:18,206 --> 00:01:22,054
+Prochaine vidéo : le
+premier cas, le brute force.
