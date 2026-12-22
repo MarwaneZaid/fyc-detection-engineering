@@ -13,6 +13,7 @@
 4. Exercices 1 → 3 (`exercises/`) — issues #24 #25 #26
 5. Lire les règles Sigma (`rules/`)
 6. Après chaque vidéo, faire son quiz (`quiz/`, importé dans Moodle)
+   - Quiz et exercices se font aussi pas à pas dans le tableau de bord local : [`dashboard/`](dashboard/README.md)
 7. Passer l'examen final (`exam/`) : 75 min, QCM + mapping + conception + triage
 
 Document interne (hors parcours étudiant) : `CHECK_MARWANE.md`.

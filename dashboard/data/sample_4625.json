@@ -1,0 +1,18 @@
+{
+  "_comment": "Event Windows Security 4625 anonymisé — lab FYC. Remplacer les valeurs si tu rejoues ton propre export.",
+  "EventID": 4625,
+  "Channel": "Security",
+  "Computer": "lab-win-01.fyc.local",
+  "Timestamp": "2026-12-06T03:14:22.000Z",
+  "IpAddress": "10.50.3.88",
+  "IpPort": "49812",
+  "TargetUserName": "svc_backup",
+  "TargetDomainName": "FYCLAB",
+  "LogonType": 3,
+  "Status": "0xC000006D",
+  "SubStatus": "0xC000006A",
+  "FailureReason": "%%2313",
+  "WorkstationName": "WS-UNKNOWN",
+  "ProcessName": "-",
+  "AuthenticationPackageName": "NTLM"
+}

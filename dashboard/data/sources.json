@@ -1,0 +1,72 @@
+{
+  "videos": {
+    "V0": {
+      "srt": "videos/V0/V0_presentation.srt",
+      "script": "videos/V0/script.md"
+    },
+    "V1": {
+      "srt": "videos/V1/V1_soc.srt",
+      "script": "videos/V1/script.md"
+    },
+    "V2": {
+      "srt": "videos/V2/V2_siem.srt",
+      "script": "videos/V2/script.md"
+    },
+    "V3": {
+      "srt": "videos/V3/V3_mitre_attack.srt",
+      "script": "videos/V3/script.md"
+    },
+    "V4": {
+      "srt": "videos/V4/V4_killchain_pyramid.srt",
+      "script": "videos/V4/script.md"
+    },
+    "V5": {
+      "srt": "videos/V5/V5_logs_windows.srt",
+      "script": "videos/V5/script.md"
+    },
+    "V6": {
+      "srt": "videos/V6/V6_sysmon.srt",
+      "script": "videos/V6/script.md"
+    },
+    "V7": {
+      "srt": "videos/V7/V7_methode_detection.srt",
+      "script": "videos/V7/script.md"
+    },
+    "V8": {
+      "srt": "videos/V8/V8_ecrire_une_regle.srt",
+      "script": "videos/V8/script.md"
+    },
+    "V9": {
+      "srt": "videos/V9/V9_bruteforce_4625.srt",
+      "script": "videos/V9/script.md"
+    },
+    "V10": {
+      "srt": "videos/V10/V10_lsass.srt",
+      "script": "videos/V10/script.md"
+    },
+    "V11": {
+      "srt": "videos/V11/V11_rdp_comptes_a_risque.srt",
+      "script": "videos/V11/script.md"
+    },
+    "V12": {
+      "srt": "videos/V12/V12_tuning_faux_positifs.srt",
+      "script": "videos/V12/script.md"
+    },
+    "V13": {
+      "srt": "videos/V13/V13_triage_tier1.srt",
+      "script": "videos/V13/script.md"
+    },
+    "V14": {
+      "srt": "videos/V14/V14_rapport_incident.srt",
+      "script": "videos/V14/script.md"
+    },
+    "V15": {
+      "script": "videos/V15/script.md"
+    }
+  },
+  "missions": {
+    "m1": "exercises/01-lab-docker-github/",
+    "m2": "exercises/02-regle-versionnee/",
+    "m3": "exercises/03-alerte-triage/"
+  }
+}

@@ -17,6 +17,8 @@ Chaque exo est une **mission guidée** :
 3. **Checkpoints** — mini-questions (réponses dans `corrige.md`, pas avant)  
 4. **Livrable** — PR + fichiers demandés  
 
+Version interactive (une étape à la fois, export pour la PR) : [`dashboard/`](../dashboard/README.md).
+
 Pas de spoiler : lis le corrigé **après** ton rendu (ou mentor seulement).
 
 ## Vidéos à voir avant
