@@ -83,7 +83,7 @@ Technique : **T1110 Brute Force** (Credential Access). Le succès relève aussi 
 
 ```yaml
 title: Successful Logon After Brute Force From Same Source
-id: <uuid à générer>
+id: a6c4b2e1-7f3a-4d9c-8b1e-3c5d7e9f1a2b
 status: experimental
 description: >
   Au moins 10 échecs 4625 depuis la même IP en 5 minutes, puis un 4624 réussi
@@ -111,6 +111,8 @@ Avec la règle de base :
 ```yaml
 title: Windows Successful Network Or RDP Logon
 name: fyc_win_success_logon
+id: b7d5c3f2-8a4b-4e0d-9c2f-4d6e8f0a2b3c
+status: experimental
 logsource:
   product: windows
   service: security

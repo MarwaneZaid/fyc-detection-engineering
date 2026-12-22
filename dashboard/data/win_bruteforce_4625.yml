@@ -5,7 +5,7 @@
 #      depuis la même IpAddress en 5 minutes.
 # Le "succès 4624 juste après" n'est volontairement PAS dans cette règle :
 # c'est le signal qui fait passer l'alerte de "suspect" à "critique" au triage
-# (voir exercices/02-regle-versionnee, option 4).
+# (voir exercises/02-regle-versionnee, option 4).
 title: Windows Failed Logon (4625)
 name: fyc_win_failed_logon
 id: d35c84d4-c281-4de6-806e-4d9c920f9f09
@@ -65,5 +65,5 @@ correlation:
 falsepositives:
   - Scanner de vulnérabilités ou script d'inventaire mal cadré
   - Compte de service avec un mauvais mot de passe (bruit récurrent, à mettre en allowlist précise)
-  - Poste derrière un NAT : beaucoup d'utilisateurs légitimes sous la même IP
+  - "Poste derrière un NAT : beaucoup d'utilisateurs légitimes sous la même IP"
 level: high
