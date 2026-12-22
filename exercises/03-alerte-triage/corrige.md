@@ -19,6 +19,14 @@
 - Ambiguïté souvent sur alerte 1.  
 - Automatisation mature : enrichissement jump host / compte service, score FP, collecte contexte IP/user avant l’humain.
 
+## Barème indicatif (/10)
+
+| Critère | Détail des points |
+|---|---|
+| Décisions cohérentes | 4 : alerte 1 NOTHING ou CONSULT justifié (1), alerte 2 ESCALATE (1,5), alerte 3 ESCALATE ou CONSULT avec enrichissement (1,5) |
+| Justifications + fiches | 4 : 3 fiches complètes (faits, contexte, hypothèse, suite) (3), raisonnement factuel, pas au « feeling » (1) |
+| ATT&CK + débrief | 2 : T1003.001 et T1021.001 cités (1), débrief et checkpoints 1–3 (1) |
+
 ## Rappel
 
 Deux étudiants peuvent diverger sur alerte 1 (NOTHING vs CONSULT) si le raisonnement tient. L’important : **faits + contexte + suite**.

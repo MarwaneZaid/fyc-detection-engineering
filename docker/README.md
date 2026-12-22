@@ -101,8 +101,10 @@ docker compose exec wazuh.manager /var/ossec/bin/wazuh-logtest
 
 **3. Contournement pour le lab seulement** : déclarer un décodeur de test qui porte ce nom, puis relancer logtest (pas de redémarrage nécessaire) :
 
+Le `grep -q` rend la commande idempotente : relancée, elle n'ajoute pas le décodeur une deuxième fois.
+
 ```bash
-docker compose exec wazuh.manager bash -c 'cat >> /var/ossec/etc/decoders/local_decoder.xml <<EOF
+docker compose exec wazuh.manager bash -c 'grep -q windows_eventchannel /var/ossec/etc/decoders/local_decoder.xml || cat >> /var/ossec/etc/decoders/local_decoder.xml <<EOF
 <decoder name="windows_eventchannel">
   <parent>json</parent>
   <use_own_name>true</use_own_name>
