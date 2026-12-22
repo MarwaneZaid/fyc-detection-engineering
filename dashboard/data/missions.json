@@ -6,11 +6,27 @@
       "title": "Faire vivre le lab Wazuh",
       "short": "Lab Wazuh",
       "duration": "90 à 120 min",
-      "videos": ["V2", "V5"],
+      "videos": [
+        "V2",
+        "V5"
+      ],
       "branch": "ex1-lab",
-      "goal": "Démarrer un SIEM pédagogique, prouver qu'il répond, déposer un log 4625 anonymisé et tracer le tout dans Git.",
+      "goal": "Démarrer Wazuh 4.9.0 (Option B ou Option A), prouver que l'API répond (401), anonymiser un log 4625 (heure ouvrée → créneau bizarre) et tracer le travail en PR.",
       "outcome": "J'ai démarré Wazuh, j'ai prouvé qu'il répond, j'ai déposé un log 4625 anonymisé, et j'ai tracé ça dans Git.",
-      "scoring": [["Lab up + preuve", "4"], ["Evidence 4625 OK", "3"], ["PR + checkpoints réfléchis", "3"]],
+      "scoring": [
+        [
+          "Lab up + preuve",
+          "4"
+        ],
+        [
+          "Evidence 4625 OK",
+          "3"
+        ],
+        [
+          "PR + checkpoints réfléchis",
+          "3"
+        ]
+      ],
       "steps": [
         {
           "id": "prep",
@@ -18,16 +34,45 @@
           "title": "Avant de commencer",
           "minutes": "2 min",
           "blocks": [
-            { "type": "p", "text": "Vérifie que ta machine est prête. Rien n'est lancé depuis ce tableau de bord : tu tapes les commandes dans ton propre terminal, puis tu notes ici ce que tu observes." },
-            { "type": "checks", "id": "prep", "title": "Prérequis", "items": [
-              { "id": "docker", "label": "Docker Desktop ou Docker Engine tourne (idéalement **8 Go de RAM** alloués)" },
-              { "id": "clone", "label": "J'ai cloné le dépôt FYC" },
-              { "id": "readme", "label": "J'ai lu `docker/README.md` une fois, sans tout lancer" }
-            ] },
-            { "type": "code", "label": "Vérifier Docker", "code": "docker --version\ndocker compose version\ndocker info --format '{{.MemTotal}}'" },
-            { "type": "checkpoint", "id": "warmup", "title": "Question d'échauffement", "question": "Pourquoi un analyste a-t-il besoin d'un endroit **central** pour les logs, plutôt que d'ouvrir chaque machine ?", "help": "Une phrase suffit. Elle ira dans ta PR.",
-              "hints": ["Imagine 200 postes et une même adresse IP qui échoue une fois sur chacun. Que vois-tu en ouvrant un seul poste ?"],
-              "expected": "Centraliser les logs permet de **corréler** (voir une rafale sur plusieurs machines ou dans le temps) sans ouvrir chaque hôte à la main." }
+            {
+              "type": "p",
+              "text": "Vérifie que ta machine est prête. Rien n'est lancé depuis ce tableau de bord : tu tapes les commandes dans ton propre terminal, puis tu notes ici ce que tu observes."
+            },
+            {
+              "type": "checks",
+              "id": "prep",
+              "title": "Prérequis",
+              "items": [
+                {
+                  "id": "docker",
+                  "label": "Docker Desktop ou Docker Engine tourne (idéalement **8 Go de RAM** alloués)"
+                },
+                {
+                  "id": "clone",
+                  "label": "J'ai cloné le dépôt FYC"
+                },
+                {
+                  "id": "readme",
+                  "label": "J'ai lu `docker/README.md` une fois, sans tout lancer"
+                }
+              ]
+            },
+            {
+              "type": "code",
+              "label": "Vérifier Docker, la RAM (~8 Go) et les ports libres",
+              "code": "docker --version\ndocker compose version\ndocker info --format '{{.MemTotal}}'\nlsof -iTCP:443,1514,1515,55000,9200 -sTCP:LISTEN"
+            },
+            {
+              "type": "checkpoint",
+              "id": "warmup",
+              "title": "Question d'échauffement",
+              "question": "Pourquoi un analyste a-t-il besoin d'un endroit **central** pour les logs, plutôt que d'ouvrir chaque machine ?",
+              "help": "Une phrase suffit. Elle ira dans ta PR.",
+              "hints": [
+                "Imagine 200 postes et une même adresse IP qui échoue une fois sur chacun. Que vois-tu en ouvrant un seul poste ?"
+              ],
+              "expected": "Centraliser les logs permet de **corréler** (voir une rafale sur plusieurs machines ou dans le temps) sans ouvrir chaque hôte à la main."
+            }
           ]
         },
         {
@@ -36,14 +81,36 @@
           "title": "Étape A : créer ta branche Git",
           "minutes": "5 min",
           "blocks": [
-            { "type": "prenom" },
-            { "type": "code", "label": "Créer la branche et vérifier", "code": "git checkout -b {{prenom}}/ex1-lab\ngit branch --show-current" },
-            { "type": "checks", "id": "a", "title": "À faire", "items": [
-              { "id": "branch", "label": "Ma branche est créée et je ne suis pas sur `main`" }
-            ] },
-            { "type": "checkpoint", "id": "cpA", "title": "Checkpoint A", "question": "Qu'est-ce qu'on évite en travaillant sur une branche dédiée ?",
-              "hints": ["Pense à ce qui arrive aux autres membres du groupe si ton essai est cassé.", "À quel moment quelqu'un relit-il ton travail ?"],
-              "expected": "Une branche **isole ton travail** : tu peux casser, corriger et faire relire en PR sans toucher à `main`." }
+            {
+              "type": "prenom"
+            },
+            {
+              "type": "code",
+              "label": "Créer la branche et vérifier",
+              "code": "git checkout -b {{prenom}}/ex1-lab\ngit branch --show-current"
+            },
+            {
+              "type": "checks",
+              "id": "a",
+              "title": "À faire",
+              "items": [
+                {
+                  "id": "branch",
+                  "label": "Ma branche est créée et je ne suis pas sur `main`"
+                }
+              ]
+            },
+            {
+              "type": "checkpoint",
+              "id": "cpA",
+              "title": "Checkpoint A",
+              "question": "Qu'est-ce qu'on évite en travaillant sur une branche dédiée ?",
+              "hints": [
+                "Pense à ce qui arrive aux autres membres du groupe si ton essai est cassé.",
+                "À quel moment quelqu'un relit-il ton travail ?"
+              ],
+              "expected": "Une branche **isole ton travail** : tu peux casser, corriger et faire relire en PR sans toucher à `main`."
+            }
           ]
         },
         {
@@ -52,21 +119,81 @@
           "title": "Étape B : premier démarrage de Wazuh",
           "minutes": "20 à 40 min",
           "blocks": [
-            { "type": "p", "text": "Pour cet exercice, l'**option B** suffit : le compose léger du dépôt. Si tu veux le dashboard web de Wazuh, utilise l'option A décrite dans `docker/README.md`." },
-            { "type": "code", "label": "1. Préparer le fichier .env", "code": "cd docker\ncp .env.example .env" },
-            { "type": "callout", "tone": "warn", "title": "Change les mots de passe dans .env avant de continuer", "text": "`API_PASSWORD` doit avoir 8 caractères ou plus, avec majuscule, minuscule, chiffre **et** symbole. Sinon le manager redémarre en boucle (Error 5007). Le fichier `.env` n'est jamais commité." },
-            { "type": "code", "label": "2. Démarrer le lab", "code": "docker compose pull\ndocker compose up -d\ndocker compose ps" },
-            { "type": "callout", "tone": "info", "title": "Résultat attendu", "text": "Les 3 services sont listés et `wazuh.manager` est en état `running`. `wazuh.indexer` et `wazuh.dashboard` peuvent redémarrer en boucle : ce compose n'a pas de certificats, c'est normal et ce n'est **pas** un échec de la mission." },
-            { "type": "checks", "id": "b", "title": "À faire", "items": [
-              { "id": "wait", "label": "J'ai attendu 1 à 3 minutes le premier démarrage" },
-              { "id": "running", "label": "`wazuh.manager` est en état `running`" }
-            ] },
-            { "type": "field", "id": "ps", "label": "Colle ici la sortie de docker compose ps", "help": "Même si l'indexer ou le dashboard redémarrent. Ne colle jamais le contenu de `.env`.", "rows": 6, "min": 20, "mono": true },
-            { "type": "checkpoint", "id": "cpB", "title": "Checkpoint B", "question": "Si un conteneur redémarre en boucle, quelle commande regardes-tu en premier ?",
-              "hints": ["Avant de relancer quoi que ce soit : où un conteneur écrit-il la raison de son arrêt ?"],
-              "expected": "`docker compose logs --tail=80 <service>` : on lit d'abord la **fin des logs** du service qui boucle." },
-            { "type": "code", "after": "cpB", "label": "Diagnostiquer un service qui boucle", "code": "docker compose logs --tail=80 wazuh.manager\ndocker compose logs --tail=80 wazuh.indexer\ndocker compose logs --tail=80 wazuh.dashboard" },
-            { "type": "field", "after": "cpB", "id": "loop", "label": "Analyse d'un service qui boucle", "help": "5 lignes : quel service, quel message, ce que tu en conclus. Laisse vide si aucun service ne boucle.", "rows": 5, "optional": true }
+            {
+              "type": "p",
+              "text": "Choisis **une seule option** (ne lance jamais Option A et Option B en même temps : mêmes ports et RAM doublée). L'**option B** (compose léger `docker/`) suffit pour l'API ; l'**option A** (stack officielle `wazuh-docker` v4.9.0) ajoute le dashboard web."
+            },
+            {
+              "type": "code",
+              "label": "1. Préparer le fichier .env",
+              "code": "cd docker\ncp .env.example .env"
+            },
+            {
+              "type": "callout",
+              "tone": "warn",
+              "title": "Change les mots de passe dans .env avant de continuer",
+              "text": "`API_PASSWORD` doit avoir 8 caractères ou plus, avec majuscule, minuscule, chiffre **et** symbole. Sinon le manager redémarre en boucle (Error 5007). Le fichier `.env` n'est jamais commité."
+            },
+            {
+              "type": "code",
+              "label": "2. Démarrer le lab",
+              "code": "docker compose pull\ndocker compose up -d\ndocker compose ps"
+            },
+            {
+              "type": "callout",
+              "tone": "info",
+              "title": "Résultat attendu",
+              "text": "Les 3 services sont listés et `wazuh.manager` est en état `running`. `wazuh.indexer` et `wazuh.dashboard` peuvent redémarrer en boucle : ce compose n'a pas de certificats, c'est normal et ce n'est **pas** un échec de la mission."
+            },
+            {
+              "type": "checks",
+              "id": "b",
+              "title": "À faire",
+              "items": [
+                {
+                  "id": "wait",
+                  "label": "J'ai attendu 1 à 3 minutes le premier démarrage"
+                },
+                {
+                  "id": "running",
+                  "label": "`wazuh.manager` est en état `running`"
+                }
+              ]
+            },
+            {
+              "type": "field",
+              "id": "ps",
+              "label": "Colle ici la sortie de docker compose ps",
+              "help": "Même si l'indexer ou le dashboard redémarrent. Ne colle jamais le contenu de `.env`.",
+              "rows": 6,
+              "min": 20,
+              "mono": true
+            },
+            {
+              "type": "checkpoint",
+              "id": "cpB",
+              "title": "Checkpoint B",
+              "question": "Si un conteneur redémarre en boucle, quelle commande regardes-tu en premier ?",
+              "hints": [
+                "Avant de relancer quoi que ce soit : où un conteneur écrit-il la raison de son arrêt ?"
+              ],
+              "expected": "`docker compose logs --tail=80 <service>` : on lit d'abord la **fin des logs** du service qui boucle."
+            },
+            {
+              "type": "code",
+              "after": "cpB",
+              "label": "Diagnostiquer un service qui boucle",
+              "code": "docker compose logs --tail=80 wazuh.manager\ndocker compose logs --tail=80 wazuh.indexer\ndocker compose logs --tail=80 wazuh.dashboard"
+            },
+            {
+              "type": "field",
+              "after": "cpB",
+              "id": "loop",
+              "label": "Analyse d'un service qui boucle",
+              "help": "5 lignes : quel service, quel message, ce que tu en conclus. Laisse vide si aucun service ne boucle.",
+              "rows": 5,
+              "optional": true
+            }
           ]
         },
         {
@@ -75,16 +202,48 @@
           "title": "Étape C : prouver que le lab répond",
           "minutes": "15 min",
           "blocks": [
-            { "type": "p", "text": "Un conteneur « running » ne prouve pas que le service écoute. La preuve obligatoire, c'est la réponse de l'API du manager." },
-            { "type": "code", "label": "Interroger l'API du manager", "code": "curl -k -o /dev/null -w \"%{http_code}\\n\" https://localhost:55000/" },
-            { "type": "callout", "tone": "info", "title": "401 est une bonne nouvelle", "text": "Un code **401** (ou 403) veut dire : le manager écoute et demande une authentification. C'est le résultat attendu." },
-            { "type": "http", "id": "http" },
-            { "type": "checks", "id": "c", "title": "Bonus (facultatif)", "items": [
-              { "id": "ui", "label": "Capture floutée du dashboard sur `https://localhost`, sans secret (option A seulement)", "optional": true }
-            ] },
-            { "type": "checkpoint", "id": "cpC", "title": "Checkpoint C", "question": "Un SIEM qui « tourne » sans règle utile, qu'est-ce qu'il te donne quand même ?", "help": "Un mot ou une idée.",
-              "hints": ["Tu n'as aucune alerte. Mais qu'est-ce que tu peux faire maintenant que tu ne pouvais pas faire hier ?"],
-              "expected": "De la **visibilité** : les logs sont centralisés et cherchables. Sans bonnes règles, il n'y a pas encore de détection utile." }
+            {
+              "type": "p",
+              "text": "Un conteneur « running » ne prouve pas que le service écoute. La preuve obligatoire, c'est la réponse de l'API du manager."
+            },
+            {
+              "type": "code",
+              "label": "Interroger l'API du manager",
+              "code": "# Obligatoire (Option A et Option B) : attendu 401\ncurl -k -o /dev/null -w \"%{http_code}\\n\" https://localhost:55000/\n\n# Bonus Option A : dashboard (302) et indexer (401)\ncurl -k -o /dev/null -w \"%{http_code}\\n\" https://localhost/\ncurl -k -o /dev/null -w \"%{http_code}\\n\" https://localhost:9200/"
+            },
+            {
+              "type": "callout",
+              "tone": "info",
+              "title": "401 est une bonne nouvelle",
+              "text": "Un code **401** (ou 403) veut dire : le manager écoute et demande une authentification. C'est le résultat attendu."
+            },
+            {
+              "type": "http",
+              "id": "http"
+            },
+            {
+              "type": "checks",
+              "id": "c",
+              "title": "Bonus (facultatif)",
+              "items": [
+                {
+                  "id": "ui",
+                  "label": "Capture floutée du dashboard sur `https://localhost`, sans secret (option A seulement)",
+                  "optional": true
+                }
+              ]
+            },
+            {
+              "type": "checkpoint",
+              "id": "cpC",
+              "title": "Checkpoint C",
+              "question": "Un SIEM qui « tourne » sans règle utile, qu'est-ce qu'il te donne quand même ?",
+              "help": "Un mot ou une idée.",
+              "hints": [
+                "Tu n'as aucune alerte. Mais qu'est-ce que tu peux faire maintenant que tu ne pouvais pas faire hier ?"
+              ],
+              "expected": "De la **visibilité** : les logs sont centralisés et cherchables. Sans bonnes règles, il n'y a pas encore de détection utile."
+            }
           ]
         },
         {
@@ -93,22 +252,85 @@
           "title": "Étape D : préparer l'evidence 4625",
           "minutes": "20 min",
           "blocks": [
-            { "type": "p", "text": "Un événement **4625** est un échec d'ouverture de session Windows. Pars du modèle ci-dessous et modifie l'IP, le compte et l'heure, ou colle ton propre export anonymisé." },
-            { "type": "callout", "tone": "info", "title": "Mini-défi", "text": "Choisis un créneau « bizarre » (par exemple 03:14). L'heure d'un événement te servira en mission 3." },
-            { "type": "evidence", "id": "evidence" },
-            { "type": "checks", "id": "d", "title": "À faire", "items": [
-              { "id": "file", "label": "Le fichier est enregistré dans `exercises/01-lab-docker-github/evidence/`" },
-              { "id": "anon", "label": "J'ai relu : aucun nom réel, aucune IP publique" }
-            ] },
-            { "type": "checkpoint", "id": "cpD", "title": "Checkpoint D", "question": "Tout seul, un 4625 est-il déjà une attaque ? Pourquoi ?",
-              "hints": ["Combien de fois t'es-tu trompé de mot de passe ce mois-ci ?", "Quelles informations autour de l'événement te feraient changer d'avis ?"],
-              "expected": "**Non.** Un échec de mot de passe arrive tous les jours. Ce qui compte, c'est le **contexte** : le volume, la source, et un succès juste après." },
-            { "type": "details", "title": "Bonus non noté : rejouer l'événement dans wazuh-logtest", "blocks": [
-              { "type": "p", "text": "`evidence/sample_4625_wazuh.json` est le même événement au format que Wazuh produit pour Windows. Logtest veut **une seule ligne**. La procédure complète est dans `docker/README.md` (elle a été testée avec l'option A)." },
-              { "type": "code", "label": "Préparer la ligne, depuis la racine du dépôt", "code": "jq -c 'del(._comment)' exercises/01-lab-docker-github/evidence/sample_4625_wazuh.json" },
-              { "type": "code", "label": "Lancer logtest, depuis le dossier du compose", "code": "docker compose exec wazuh.manager /var/ossec/bin/wazuh-logtest" },
-              { "type": "field", "id": "logtest", "label": "Décodeur et règle observés", "help": "Décris ce que tu as vu, même si ça ne marche pas.", "rows": 3, "optional": true }
-            ] }
+            {
+              "type": "p",
+              "text": "Un événement **4625** est un échec d'ouverture de session Windows. Pars du modèle ci-dessous et modifie l'IP, le compte et l'heure, ou colle ton propre export anonymisé."
+            },
+            {
+              "type": "callout",
+              "tone": "info",
+              "title": "Mini-défi",
+              "text": "Le modèle `sample_4625.json` est horodaté en heure de bureau (`10:42:07`). Change l'heure pour un créneau « bizarre » (par exemple `03:14`) : ce réflexe te servira en mission 3."
+            },
+            {
+              "type": "evidence",
+              "id": "evidence"
+            },
+            {
+              "type": "checks",
+              "id": "d",
+              "title": "À faire",
+              "items": [
+                {
+                  "id": "file",
+                  "label": "Le fichier est enregistré dans `exercises/01-lab-docker-github/evidence/`"
+                },
+                {
+                  "id": "anon",
+                  "label": "J'ai relu : aucun nom réel, aucune IP publique"
+                }
+              ]
+            },
+            {
+              "type": "checkpoint",
+              "id": "cpD",
+              "title": "Checkpoint D",
+              "question": "Tout seul, un 4625 est-il déjà une attaque ? Pourquoi ?",
+              "hints": [
+                "Combien de fois t'es-tu trompé de mot de passe ce mois-ci ?",
+                "Quelles informations autour de l'événement te feraient changer d'avis ?"
+              ],
+              "expected": "**Non.** Un échec de mot de passe arrive tous les jours. Ce qui compte, c'est le **contexte** : le volume, la source, et un succès juste après."
+            },
+            {
+              "type": "details",
+              "title": "Bonus non noté : rejouer l'événement dans wazuh-logtest",
+              "blocks": [
+                {
+                  "type": "p",
+                  "text": "`evidence/sample_4625_wazuh.json` est le même événement au format Wazuh (`win.system`, `win.eventdata`). Logtest exige **une seule ligne** sans `_comment`."
+                },
+                {
+                  "type": "code",
+                  "label": "1. Préparer la ligne (depuis la racine du dépôt)",
+                  "code": "jq -c 'del(._comment)' exercises/01-lab-docker-github/evidence/sample_4625_wazuh.json"
+                },
+                {
+                  "type": "code",
+                  "label": "2. Lancer logtest (depuis le dossier du compose)",
+                  "code": "docker compose exec wazuh.manager /var/ossec/bin/wazuh-logtest"
+                },
+                {
+                  "type": "callout",
+                  "tone": "info",
+                  "title": "Résultat attendu (avant puis après le décodeur de test)",
+                  "text": "Premier essai (normal) : décodeur `json`, règle **1002** niveau 2. Après ajout du décodeur de test ci-dessous : décodeur `windows_eventchannel`, règle **60122** niveau 5."
+                },
+                {
+                  "type": "code",
+                  "label": "3. Décodeur de test idempotent (lab uniquement)",
+                  "code": "docker compose exec wazuh.manager bash -c 'grep -q windows_eventchannel /var/ossec/etc/decoders/local_decoder.xml || cat >> /var/ossec/etc/decoders/local_decoder.xml <<EOF\n<decoder name=\"windows_eventchannel\">\n  <parent>json</parent>\n  <use_own_name>true</use_own_name>\n  <type>ossec</type>\n  <prematch>\"providerName\"</prematch>\n  <plugin_decoder>JSON_Decoder</plugin_decoder>\n</decoder>\nEOF'"
+                },
+                {
+                  "type": "field",
+                  "id": "logtest",
+                  "label": "Décodeur et règle observés",
+                  "help": "Note le décodeur et le numéro de règle observés (1002 puis 60122 si tu as ajouté le décodeur de test).",
+                  "rows": 3,
+                  "optional": true
+                }
+              ]
+            }
           ]
         },
         {
@@ -117,15 +339,60 @@
           "title": "Étape E : rédiger ta PR",
           "minutes": "15 min",
           "blocks": [
-            { "type": "field", "id": "worked", "label": "Ce qui a marché, ce qui a bloqué", "help": "10 lignes maximum. Un blocage bien décrit vaut mieux qu'un « tout est OK ».", "rows": 7, "min": 30, "maxLines": 10 },
-            { "type": "field", "id": "proof", "label": "Lien ou chemin de ta preuve", "help": "Capture, sortie curl ou fichier dans le dépôt.", "input": "text", "min": 3 },
-            { "type": "field", "id": "reviewer", "label": "Relu par (prénom)", "help": "Demandé par le template de PR. Tu peux le remplir plus tard.", "input": "text", "optional": true },
-            { "type": "field", "id": "mentor", "label": "Ce que le mentor doit regarder", "help": "Le point pédagogique ou technique, pas toute la forme.", "rows": 2, "optional": true },
-            { "type": "checks", "id": "e", "title": "Avant d'ouvrir la PR", "items": [
-              { "id": "env", "label": "Aucun fichier `.env` ni mot de passe dans le commit" },
-              { "id": "template", "label": "Le template de PR est rempli" }
-            ] },
-            { "type": "export", "id": "export", "filename": "pr-mission-1.md", "title": "Description de PR" }
+            {
+              "type": "field",
+              "id": "worked",
+              "label": "Ce qui a marché, ce qui a bloqué",
+              "help": "10 lignes maximum. Un blocage bien décrit vaut mieux qu'un « tout est OK ».",
+              "rows": 7,
+              "min": 30,
+              "maxLines": 10
+            },
+            {
+              "type": "field",
+              "id": "proof",
+              "label": "Lien ou chemin de ta preuve",
+              "help": "Capture, sortie curl ou fichier dans le dépôt.",
+              "input": "text",
+              "min": 3
+            },
+            {
+              "type": "field",
+              "id": "reviewer",
+              "label": "Relu par (prénom)",
+              "help": "Demandé par le template de PR. Tu peux le remplir plus tard.",
+              "input": "text",
+              "optional": true
+            },
+            {
+              "type": "field",
+              "id": "mentor",
+              "label": "Ce que le mentor doit regarder",
+              "help": "Le point pédagogique ou technique, pas toute la forme.",
+              "rows": 2,
+              "optional": true
+            },
+            {
+              "type": "checks",
+              "id": "e",
+              "title": "Avant d'ouvrir la PR",
+              "items": [
+                {
+                  "id": "env",
+                  "label": "Aucun fichier `.env` ni mot de passe dans le commit"
+                },
+                {
+                  "id": "template",
+                  "label": "Le template de PR est rempli"
+                }
+              ]
+            },
+            {
+              "type": "export",
+              "id": "export",
+              "filename": "pr-mission-1.md",
+              "title": "Description de PR"
+            }
           ]
         }
       ]
@@ -136,11 +403,28 @@
       "title": "Écrire une détection",
       "short": "Règle Sigma",
       "duration": "60 à 90 min",
-      "videos": ["V7", "V8", "V9"],
+      "videos": [
+        "V7",
+        "V8",
+        "V9"
+      ],
       "branch": "ex2-rule",
-      "goal": "Formuler une hypothèse, la traduire en règle Sigma, documenter les faux positifs et proposer un test rejouable.",
+      "goal": "Formuler une hypothèse mappée ATT&CK, améliorer rules/win_bruteforce_4625.yml, valider avec sigma check et sigma convert (OpenSearch), et écrire un plan de test positif + négatif.",
       "outcome": "J'ai une hypothèse testable, mappée ATT&CK, une règle versionnée, des FP documentés, et un plan pour la valider en lab.",
-      "scoring": [["Hypothèse + ATT&CK", "3"], ["Qualité de la règle et du diff", "4"], ["FP + test plan + checkpoints", "3"]],
+      "scoring": [
+        [
+          "Hypothèse + ATT&CK",
+          "3"
+        ],
+        [
+          "Qualité de la règle et du diff",
+          "4"
+        ],
+        [
+          "FP + test plan + checkpoints",
+          "3"
+        ]
+      ],
       "steps": [
         {
           "id": "atelier",
@@ -148,20 +432,54 @@
           "title": "Atelier : lire la règle avant d'y toucher",
           "minutes": "5 min",
           "blocks": [
-            { "type": "p", "text": "Le fichier contient deux règles : une règle de base sur l'événement 4625, et une règle de **corrélation** qui compte les échecs. Lis-les sans rien modifier." },
-            { "type": "rule" },
-            { "type": "checkpoint", "id": "q1", "title": "Question 1", "question": "En une phrase : que cherche cette règle ?",
-              "hints": ["Regarde le bloc `correlation` : que compte-t-elle, regroupé par quoi, et sur combien de temps ?"],
-              "expected": "Au moins **10 échecs** de logon (4625) depuis la **même adresse IP** en **5 minutes** : un candidat brute force ou password spray." },
-            { "type": "checkpoint", "id": "q2", "title": "Question 2", "question": "Quelle technique ATT&CK te vient ?",
-              "hints": ["Un champ de la règle fait le lien avec ATT&CK. Lequel ?"],
-              "expected": "**T1110** (Brute Force), dans la tactic Credential Access. C'est ce que portent les `tags` de la règle." },
-            { "type": "checkpoint", "id": "q3", "title": "Question 3", "question": "Cite **un** faux positif possible.",
-              "hints": ["Qui, dans une entreprise normale, peut échouer 10 fois en 5 minutes sans être un attaquant ?"],
-              "expected": "Par exemple : un scanner ou un script d'inventaire mal cadré, un compte de service avec un mauvais mot de passe, ou plusieurs utilisateurs derrière la même IP (NAT)." },
-            { "type": "checkpoint", "id": "q4", "title": "Question 4 : le piège", "question": "La règle compte seulement les échecs (4625). Elle ne regarde pas s'il y a un **succès (4624)** juste après, alors que c'est ce qui rend l'alerte vraiment grave. Comment pourrais-tu l'ajouter, ou comment le traiter au triage ?",
-              "hints": ["Deux chemins existent : dans la règle, ou dans la procédure de l'analyste.", "Une corrélation peut-elle exprimer un ordre entre deux événements ?"],
-              "expected": "La règle est **volontairement incomplète**. Deux réponses valables : une corrélation « échecs puis succès » (`temporal_ordered`), ou un critère de triage explicite : « chercher un 4624 de la même IP »." }
+            {
+              "type": "p",
+              "text": "Le fichier contient deux règles : une règle de base sur l'événement 4625, et une règle de **corrélation** qui compte les échecs. Lis-les sans rien modifier."
+            },
+            {
+              "type": "rule"
+            },
+            {
+              "type": "checkpoint",
+              "id": "q1",
+              "title": "Question 1",
+              "question": "En une phrase : que cherche cette règle ?",
+              "hints": [
+                "Regarde le bloc `correlation` : que compte-t-elle, regroupé par quoi, et sur combien de temps ?"
+              ],
+              "expected": "Au moins **10 échecs** de logon (4625) depuis la **même adresse IP** en **5 minutes** : un candidat brute force ou password spray."
+            },
+            {
+              "type": "checkpoint",
+              "id": "q2",
+              "title": "Question 2",
+              "question": "Quelle technique ATT&CK te vient ?",
+              "hints": [
+                "Un champ de la règle fait le lien avec ATT&CK. Lequel ?"
+              ],
+              "expected": "**T1110** (Brute Force), dans la tactic Credential Access. C'est ce que portent les `tags` de la règle."
+            },
+            {
+              "type": "checkpoint",
+              "id": "q3",
+              "title": "Question 3",
+              "question": "Cite **un** faux positif possible.",
+              "hints": [
+                "Qui, dans une entreprise normale, peut échouer 10 fois en 5 minutes sans être un attaquant ?"
+              ],
+              "expected": "Par exemple : un scanner ou un script d'inventaire mal cadré, un compte de service avec un mauvais mot de passe, ou plusieurs utilisateurs derrière la même IP (NAT)."
+            },
+            {
+              "type": "checkpoint",
+              "id": "q4",
+              "title": "Question 4 : le piège",
+              "question": "La règle compte seulement les échecs (4625). Elle ne regarde pas s'il y a un **succès (4624)** juste après, alors que c'est ce qui rend l'alerte vraiment grave. Comment pourrais-tu l'ajouter, ou comment le traiter au triage ?",
+              "hints": [
+                "Deux chemins existent : dans la règle, ou dans la procédure de l'analyste.",
+                "Une corrélation peut-elle exprimer un ordre entre deux événements ?"
+              ],
+              "expected": "La règle est **volontairement incomplète**. Deux réponses valables : une corrélation « échecs puis succès » (`temporal_ordered`), ou un critère de triage explicite : « chercher un 4624 de la même IP »."
+            }
           ]
         },
         {
@@ -170,17 +488,52 @@
           "title": "Étape A : poser l'hypothèse",
           "minutes": "15 min",
           "blocks": [
-            { "type": "p", "text": "C'est le vrai métier. Complète les quatre lignes du canevas, en 3 phrases au total maximum." },
-            { "type": "callout", "tone": "info", "title": "Exemple de départ, à améliorer", "text": "SI beaucoup d'échecs 4625 puis un succès 4624 depuis la même IP, ALORS brute force ou spray possible…" },
-            { "type": "canvas", "id": "canvas", "fields": [
-              { "id": "si", "key": "SI", "placeholder": "comportement observé dans les logs" },
-              { "id": "alors", "key": "ALORS", "placeholder": "risque ou intention de l'attaquant" },
-              { "id": "parce", "key": "PARCE QUE", "placeholder": "raison" },
-              { "id": "avec", "key": "ON DÉTECTE AVEC", "placeholder": "événements, champs, seuil" }
-            ] },
-            { "type": "checkpoint", "id": "cpA", "title": "Checkpoint A", "question": "Quelle est la différence entre une **hypothèse** et une **règle** ?",
-              "hints": ["Laquelle des deux pourrais-tu expliquer à quelqu'un qui n'a jamais vu de YAML ?"],
-              "expected": "L'hypothèse est une **idée métier testable**. La règle est sa **traduction technique** : logs, logique, seuil." }
+            {
+              "type": "p",
+              "text": "C'est le vrai métier. Complète les quatre lignes du canevas, en 3 phrases au total maximum."
+            },
+            {
+              "type": "callout",
+              "tone": "info",
+              "title": "Exemple de départ, à améliorer",
+              "text": "SI beaucoup d'échecs 4625 puis un succès 4624 depuis la même IP, ALORS brute force ou spray possible…"
+            },
+            {
+              "type": "canvas",
+              "id": "canvas",
+              "fields": [
+                {
+                  "id": "si",
+                  "key": "SI",
+                  "placeholder": "comportement observé dans les logs"
+                },
+                {
+                  "id": "alors",
+                  "key": "ALORS",
+                  "placeholder": "risque ou intention de l'attaquant"
+                },
+                {
+                  "id": "parce",
+                  "key": "PARCE QUE",
+                  "placeholder": "raison"
+                },
+                {
+                  "id": "avec",
+                  "key": "ON DÉTECTE AVEC",
+                  "placeholder": "événements, champs, seuil"
+                }
+              ]
+            },
+            {
+              "type": "checkpoint",
+              "id": "cpA",
+              "title": "Checkpoint A",
+              "question": "Quelle est la différence entre une **hypothèse** et une **règle** ?",
+              "hints": [
+                "Laquelle des deux pourrais-tu expliquer à quelqu'un qui n'a jamais vu de YAML ?"
+              ],
+              "expected": "L'hypothèse est une **idée métier testable**. La règle est sa **traduction technique** : logs, logique, seuil."
+            }
           ]
         },
         {
@@ -189,12 +542,38 @@
           "title": "Étape B : ATT&CK avant le clavier",
           "minutes": "10 min",
           "blocks": [
-            { "type": "p", "text": "Ouvre [attack.mitre.org](https://attack.mitre.org/) ou ta fiche de poly, puis relie ton hypothèse à une tactic (le pourquoi) et à une technique (le comment)." },
-            { "type": "field", "id": "tactic", "label": "Tactic : le pourquoi", "help": "L'objectif de l'attaquant à cette étape, avec son nom anglais ATT&CK.", "input": "text", "min": 4 },
-            { "type": "field", "id": "technique", "label": "Technique : le comment", "help": "Numéro au format `T1234` ou `T1234.001`, puis son nom si tu veux.", "input": "text", "min": 5, "pattern": "^T\\d{4}(\\.\\d{3})?\\b", "patternHelp": "Commence par un numéro comme T1234 ou T1234.001." },
-            { "type": "checkpoint", "id": "cpB", "title": "Checkpoint B", "question": "Pourquoi mappe-t-on ATT&CK **avant** de toucher au YAML ?",
-              "hints": ["Que risque-t-on d'écrire si on ne sait pas encore ce qu'on veut couvrir ?"],
-              "expected": "Pour savoir **quoi couvrir**, et éviter d'écrire du bruit sans intention claire." }
+            {
+              "type": "p",
+              "text": "Ouvre [attack.mitre.org](https://attack.mitre.org/) ou ta fiche de poly, puis relie ton hypothèse à une tactic (le pourquoi) et à une technique (le comment)."
+            },
+            {
+              "type": "field",
+              "id": "tactic",
+              "label": "Tactic : le pourquoi",
+              "help": "L'objectif de l'attaquant à cette étape, avec son nom anglais ATT&CK.",
+              "input": "text",
+              "min": 4
+            },
+            {
+              "type": "field",
+              "id": "technique",
+              "label": "Technique : le comment",
+              "help": "Numéro au format `T1234` ou `T1234.001`, puis son nom si tu veux.",
+              "input": "text",
+              "min": 5,
+              "pattern": "^T\\d{4}(\\.\\d{3})?\\b",
+              "patternHelp": "Commence par un numéro comme T1234 ou T1234.001."
+            },
+            {
+              "type": "checkpoint",
+              "id": "cpB",
+              "title": "Checkpoint B",
+              "question": "Pourquoi mappe-t-on ATT&CK **avant** de toucher au YAML ?",
+              "hints": [
+                "Que risque-t-on d'écrire si on ne sait pas encore ce qu'on veut couvrir ?"
+              ],
+              "expected": "Pour savoir **quoi couvrir**, et éviter d'écrire du bruit sans intention claire."
+            }
           ]
         },
         {
@@ -203,22 +582,95 @@
           "title": "Étape C : améliorer la règle",
           "minutes": "25 min",
           "blocks": [
-            { "type": "choice", "id": "option", "label": "Choisis une amélioration", "options": [
-              { "value": "1", "label": "Filtrer LogonType", "hint": "Par exemple le bruit du type 5 (services). Demande-toi ce que tu cesses de voir." },
-              { "value": "2", "label": "Ajuster le seuil ou la fenêtre de temps", "hint": "À **justifier** par une baseline. Pas de seuil absurde, comme `> 0` sur 24 h." },
-              { "value": "3", "label": "Allowlist d'IP de jump host", "hint": "Précise et documentée : quelle IP, qui en est responsable, jusqu'à quand." },
-              { "value": "4", "label": "Nouvelle variante rules/fyc-*.yml", "hint": "Par exemple une corrélation `temporal_ordered`. Elle passe `sigma check` mais ne se convertit pas vers OpenSearch : signale-le dans la PR." }
-            ] },
-            { "type": "field", "id": "change", "label": "Ce que tu changes, et pourquoi", "rows": 4, "min": 30 },
-            { "type": "field", "id": "diff", "label": "Ton diff ou ton YAML", "help": "Travaille dans ton éditeur, puis colle le résultat de `git diff rules/` ou ta nouvelle règle.", "rows": 12, "min": 30, "mono": true },
-            { "type": "fplist", "id": "fps", "min": 2, "label": "Faux positifs documentés", "help": "Au moins 2. Ils vont dans le champ `falsepositives` de ta règle." },
-            { "type": "code", "label": "Installer sigma-cli (une seule fois)", "code": "python3 -m venv .venv && source .venv/bin/activate\npip install sigma-cli pysigma-backend-opensearch" },
-            { "type": "code", "label": "Valider les règles", "code": "sigma check rules/*.yml" },
-            { "type": "sigma", "id": "sigma", "label": "Colle la sortie de sigma check", "help": "Attendu : `Found 0 errors` et `No validation issues found`." },
-            { "type": "field", "id": "noise", "label": "Mini-jeu : 30 secondes pour convaincre", "help": "En 2 phrases : pourquoi ton changement **réduit le bruit** sans créer un angle mort ?", "rows": 3, "min": 30 },
-            { "type": "checkpoint", "id": "cpC", "title": "Checkpoint C", "question": "« Mute la règle » ou « tuner la règle » : quelle différence pour le SOC ?",
-              "hints": ["Dans quel cas saurais-tu encore qu'une vraie attaque a eu lieu ?"],
-              "expected": "Mute : on **cache** le problème. Tuner : on **mesure**, on ajuste, on documente, et on garde la couverture." }
+            {
+              "type": "choice",
+              "id": "option",
+              "label": "Choisis une amélioration",
+              "options": [
+                {
+                  "value": "1",
+                  "label": "Filtrer LogonType",
+                  "hint": "Par exemple le bruit du type 5 (services). Demande-toi ce que tu cesses de voir."
+                },
+                {
+                  "value": "2",
+                  "label": "Ajuster le seuil ou la fenêtre de temps",
+                  "hint": "À **justifier** par une baseline. Pas de seuil absurde, comme `> 0` sur 24 h."
+                },
+                {
+                  "value": "3",
+                  "label": "Allowlist d'IP de jump host",
+                  "hint": "Précise et documentée : quelle IP, qui en est responsable, jusqu'à quand."
+                },
+                {
+                  "value": "4",
+                  "label": "Nouvelle variante rules/fyc-*.yml",
+                  "hint": "Par exemple une corrélation `temporal_ordered`. Elle passe `sigma check` mais ne se convertit pas vers OpenSearch : signale-le dans la PR."
+                }
+              ]
+            },
+            {
+              "type": "field",
+              "id": "change",
+              "label": "Ce que tu changes, et pourquoi",
+              "rows": 4,
+              "min": 30
+            },
+            {
+              "type": "field",
+              "id": "diff",
+              "label": "Ton diff ou ton YAML",
+              "help": "Travaille dans ton éditeur, puis colle le résultat de `git diff rules/` ou ta nouvelle règle.",
+              "rows": 12,
+              "min": 30,
+              "mono": true
+            },
+            {
+              "type": "fplist",
+              "id": "fps",
+              "min": 2,
+              "label": "Faux positifs documentés",
+              "help": "Au moins 2. Ils vont dans le champ `falsepositives` de ta règle."
+            },
+            {
+              "type": "code",
+              "label": "Installer sigma-cli (une seule fois)",
+              "code": "python3 -m venv .venv && source .venv/bin/activate\npip install sigma-cli pysigma-backend-opensearch"
+            },
+            {
+              "type": "code",
+              "label": "Valider les règles",
+              "code": "sigma check rules/*.yml"
+            },
+            {
+              "type": "sigma",
+              "id": "sigma",
+              "label": "Colle la sortie de sigma check",
+              "help": "Attendu : `Found 0 errors` et `No validation issues found`."
+            },
+            {
+              "type": "code",
+              "label": "Convertir vers OpenSearch (Wazuh)",
+              "code": "sigma convert -t opensearch_lucene -p rules/pipelines/wazuh-windows.yml -s rules/win_bruteforce_4625.yml"
+            },
+            {
+              "type": "field",
+              "id": "noise",
+              "label": "Mini-jeu : 30 secondes pour convaincre",
+              "help": "En 2 phrases : pourquoi ton changement **réduit le bruit** sans créer un angle mort ?",
+              "rows": 3,
+              "min": 30
+            },
+            {
+              "type": "checkpoint",
+              "id": "cpC",
+              "title": "Checkpoint C",
+              "question": "« Mute la règle » ou « tuner la règle » : quelle différence pour le SOC ?",
+              "hints": [
+                "Dans quel cas saurais-tu encore qu'une vraie attaque a eu lieu ?"
+              ],
+              "expected": "Mute : on **cache** le problème. Tuner : on **mesure**, on ajuste, on documente, et on garde la couverture."
+            }
           ]
         },
         {
@@ -227,15 +679,59 @@
           "title": "Étape D : écrire le test plan",
           "minutes": "15 min",
           "blocks": [
-            { "type": "p", "text": "Écris un test **rejouable** par quelqu'un d'autre, même si tu ne peux pas tout automatiser ce soir. Toujours dans ton lab, jamais sur un système qui n'est pas le tien." },
-            { "type": "field", "id": "t1", "label": "1. Préparer", "help": "Machine, compte de test, audit activé, règle chargée.", "rows": 2, "min": 8 },
-            { "type": "field", "id": "t2", "label": "2. Rejouer", "help": "Combien de 4625, quoi d'autre, depuis quelle IpAddress ?", "rows": 2, "min": 8 },
-            { "type": "field", "id": "t3", "label": "3. Attendu", "help": "Alerte OUI ou NON. Exemple : 15 × 4625 + 1 × 4624 de la même IP en 5 minutes donne OUI.", "rows": 2, "min": 8 },
-            { "type": "field", "id": "t4", "label": "4. Contrôle négatif", "help": "Exemple : un seul 4625 ne donne pas d'alerte. Adapte-le à ton changement.", "rows": 2, "min": 8 },
-            { "type": "field", "id": "t5", "label": "5. Si ça échoue, on regarde…", "rows": 2, "min": 8 },
-            { "type": "checkpoint", "id": "cpD", "title": "Checkpoint D", "question": "À quoi sert le **contrôle négatif** ?",
-              "hints": ["Une règle qui sonne à chaque événement réussirait-elle ton test positif ?"],
-              "expected": "À vérifier que la règle **ne sonne pas** sur le trafic normal ou sur le cas minimal." }
+            {
+              "type": "p",
+              "text": "Écris un test **rejouable** par quelqu'un d'autre, même si tu ne peux pas tout automatiser ce soir. Toujours dans ton lab, jamais sur un système qui n'est pas le tien."
+            },
+            {
+              "type": "field",
+              "id": "t1",
+              "label": "1. Préparer",
+              "help": "Machine, compte de test, audit activé, règle chargée.",
+              "rows": 2,
+              "min": 8
+            },
+            {
+              "type": "field",
+              "id": "t2",
+              "label": "2. Rejouer",
+              "help": "Combien de 4625, quoi d'autre, depuis quelle IpAddress ?",
+              "rows": 2,
+              "min": 8
+            },
+            {
+              "type": "field",
+              "id": "t3",
+              "label": "3. Attendu",
+              "help": "Alerte OUI ou NON. Exemple : 15 × 4625 + 1 × 4624 de la même IP en 5 minutes donne OUI.",
+              "rows": 2,
+              "min": 8
+            },
+            {
+              "type": "field",
+              "id": "t4",
+              "label": "4. Contrôle négatif",
+              "help": "Exemple : un seul 4625 ne donne pas d'alerte. Adapte-le à ton changement.",
+              "rows": 2,
+              "min": 8
+            },
+            {
+              "type": "field",
+              "id": "t5",
+              "label": "5. Si ça échoue, on regarde…",
+              "rows": 2,
+              "min": 8
+            },
+            {
+              "type": "checkpoint",
+              "id": "cpD",
+              "title": "Checkpoint D",
+              "question": "À quoi sert le **contrôle négatif** ?",
+              "hints": [
+                "Une règle qui sonne à chaque événement réussirait-elle ton test positif ?"
+              ],
+              "expected": "À vérifier que la règle **ne sonne pas** sur le trafic normal ou sur le cas minimal."
+            }
           ]
         },
         {
@@ -244,17 +740,58 @@
           "title": "Étape E : rédiger ta PR",
           "minutes": "10 min",
           "blocks": [
-            { "type": "prenom" },
-            { "type": "code", "label": "Branche de travail", "code": "git checkout -b {{prenom}}/ex2-rule" },
-            { "type": "field", "id": "reviewer", "label": "Relu par (prénom)", "help": "Demandé par le template de PR. Tu peux le remplir plus tard.", "input": "text", "optional": true },
-            { "type": "field", "id": "mentor", "label": "Ce que le mentor doit regarder", "rows": 2, "optional": true },
-            { "type": "checks", "id": "e", "title": "Relecture : les motifs de refus les plus courants", "items": [
-              { "id": "uuid", "label": "Chaque `id` est un UUID, et les tags utilisent des tirets (`attack.credential-access`)" },
-              { "id": "timespan", "label": "Une corrélation utilise `timespan`, pas `timeframe`" },
-              { "id": "desc", "label": "La `description` dit exactement ce que fait la `condition`" },
-              { "id": "own", "label": "Si je me suis inspiré d'une règle publique, je le dis et je justifie mes choix" }
-            ] },
-            { "type": "export", "id": "export", "filename": "pr-mission-2.md", "title": "Description de PR" }
+            {
+              "type": "prenom"
+            },
+            {
+              "type": "code",
+              "label": "Branche de travail",
+              "code": "git checkout -b {{prenom}}/ex2-rule"
+            },
+            {
+              "type": "field",
+              "id": "reviewer",
+              "label": "Relu par (prénom)",
+              "help": "Demandé par le template de PR. Tu peux le remplir plus tard.",
+              "input": "text",
+              "optional": true
+            },
+            {
+              "type": "field",
+              "id": "mentor",
+              "label": "Ce que le mentor doit regarder",
+              "rows": 2,
+              "optional": true
+            },
+            {
+              "type": "checks",
+              "id": "e",
+              "title": "Relecture : les motifs de refus les plus courants",
+              "items": [
+                {
+                  "id": "uuid",
+                  "label": "Chaque `id` est un UUID, et les tags utilisent des tirets (`attack.credential-access`)"
+                },
+                {
+                  "id": "timespan",
+                  "label": "Une corrélation utilise `timespan`, pas `timeframe`"
+                },
+                {
+                  "id": "desc",
+                  "label": "La `description` dit exactement ce que fait la `condition`"
+                },
+                {
+                  "id": "own",
+                  "label": "Si je me suis inspiré d'une règle publique, je le dis et je justifie mes choix"
+                }
+              ]
+            },
+            {
+              "type": "export",
+              "id": "export",
+              "filename": "pr-mission-2.md",
+              "title": "Description de PR"
+            }
           ]
         }
       ]
@@ -265,11 +802,27 @@
       "title": "Tu es Tier 1 pendant 45 minutes",
       "short": "Triage",
       "duration": "45 à 60 min",
-      "videos": ["V1", "V13"],
+      "videos": [
+        "V1",
+        "V13"
+      ],
       "branch": "ex3-triage",
-      "goal": "Décider vite, avec justification : des faits, du contexte, une hypothèse, puis une décision.",
+      "goal": "Trier 3 alertes SIEM en 45 minutes comme un Tier 1 (FYC Corp), justifier NOTHING / CONSULT / ESCALATE avec faits, contexte et ATT&CK, puis livrer triage.md.",
       "outcome": "En Tier 1 j'ai décidé avec des faits, du contexte et ATT&CK, pas au feeling, et je sais quand automatiser ou escalader.",
-      "scoring": [["Décisions cohérentes", "4"], ["Justifications + fiches", "4"], ["ATT&CK + débrief", "2"]],
+      "scoring": [
+        [
+          "Décisions cohérentes",
+          "4"
+        ],
+        [
+          "Justifications + fiches",
+          "4"
+        ],
+        [
+          "ATT&CK + débrief",
+          "2"
+        ]
+      ],
       "steps": [
         {
           "id": "rules",
@@ -277,26 +830,70 @@
           "title": "Règles du jeu",
           "minutes": "3 min",
           "blocks": [
-            { "type": "list", "ordered": true, "items": [
-              "Tu lis **une alerte à la fois**. La suivante s'ouvre quand ta fiche est validée.",
-              "Pour chaque alerte, tu remplis une fiche complète.",
-              "Une fiche validée ne se modifie plus, comme un ticket transmis. Les notes du mentor arrivent à la fin.",
-              "L'important est le **raisonnement**, pas le mot magique."
-            ] },
-            { "type": "table", "head": ["Décision", "Quand l'utiliser"], "rows": [
-              ["`NOTHING`", "Le bruit est expliqué, et tu écris pourquoi."],
-              ["`CONSULT`", "Tu as un doute : tu demandes un avis ou une information."],
-              ["`ESCALATE`", "Le signal est fort : tu remontes tout de suite."]
-            ] },
-            { "type": "details", "title": "Voir la forme attendue sur une autre alerte", "blocks": [
-              { "type": "p", "text": "Trois échecs de connexion sur un poste. Ne copie pas la décision : le cas est différent des tiens." },
-              { "type": "sample", "text": "Faits : 3×4625 pour jdupont depuis WS-014 (10.0.2.14), sur 2 minutes, à 09:12 ; aucun 4624 ensuite\nContexte : compte humain, poste habituel de l'utilisateur, début de journée, baseline : 1 à 2 échecs par semaine\nHypothèse attaquant : faible, volume très bas, source interne habituelle\nATT&CK : aucune technique claire à ce stade (T1110 seulement si le volume monte)\nDécision : NOTHING\nPourquoi : 3 échecs isolés, source habituelle, aucun succès suspect ensuite ; typique d'une faute de frappe ou d'un mot de passe changé\nCe que tu ferais juste après : noter l'alerte comme faux positif, vérifier dans 24 h si la source revient avec un volume plus élevé" }
-            ] },
-            { "type": "prenom" },
-            { "type": "code", "label": "Branche de travail", "code": "git checkout -b {{prenom}}/ex3-triage" },
-            { "type": "checks", "id": "rules", "title": "Avant de commencer", "items": [
-              { "id": "ready", "label": "J'ai compris les règles et je n'ai pas le corrigé sous les yeux" }
-            ] }
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                "Tu lis **une alerte à la fois**. La suivante s'ouvre quand ta fiche est validée.",
+                "Pour chaque alerte, tu remplis une fiche complète.",
+                "Une fiche validée ne se modifie plus, comme un ticket transmis. Les notes du mentor arrivent à la fin.",
+                "L'important est le **raisonnement**, pas le mot magique."
+              ]
+            },
+            {
+              "type": "table",
+              "head": [
+                "Décision",
+                "Quand l'utiliser"
+              ],
+              "rows": [
+                [
+                  "`NOTHING`",
+                  "Clôturer (bruit attendu ou faux positif expliqué par des faits)."
+                ],
+                [
+                  "`CONSULT`",
+                  "Surveiller / enrichir (doute vérifiable en < 15 min : runbook, IT, IP)."
+                ],
+                [
+                  "`ESCALATE`",
+                  "Escalader en Tier 2 (signal fort, compte sensible, hors allowlist)."
+                ]
+              ]
+            },
+            {
+              "type": "details",
+              "title": "Voir la forme attendue sur une autre alerte",
+              "blocks": [
+                {
+                  "type": "p",
+                  "text": "Trois échecs de connexion sur un poste. Ne copie pas la décision : le cas est différent des tiens."
+                },
+                {
+                  "type": "sample",
+                  "text": "Faits : 3×4625 pour jdupont depuis WS-014 (10.0.2.14), sur 2 minutes, à 09:12 ; aucun 4624 ensuite\nContexte : compte humain, poste habituel de l'utilisateur, début de journée, baseline : 1 à 2 échecs par semaine\nHypothèse attaquant : faible, volume très bas, source interne habituelle\nATT&CK : aucune technique claire à ce stade (T1110 seulement si le volume monte)\nDécision : NOTHING\nPourquoi : 3 échecs isolés, source habituelle, aucun succès suspect ensuite ; typique d'une faute de frappe ou d'un mot de passe changé\nCe que tu ferais juste après : noter l'alerte comme faux positif, vérifier dans 24 h si la source revient avec un volume plus élevé"
+                }
+              ]
+            },
+            {
+              "type": "prenom"
+            },
+            {
+              "type": "code",
+              "label": "Branche de travail",
+              "code": "git checkout -b {{prenom}}/ex3-triage"
+            },
+            {
+              "type": "checks",
+              "id": "rules",
+              "title": "Avant de commencer",
+              "items": [
+                {
+                  "id": "ready",
+                  "label": "J'ai compris les règles et je n'ai pas le corrigé sous les yeux"
+                }
+              ]
+            }
           ]
         },
         {
@@ -305,15 +902,44 @@
           "title": "Alerte 1 : rafale 4625 puis 4624",
           "minutes": "12 min",
           "blocks": [
-            { "type": "fiche", "id": "f1", "facts": [
-              ["Événements", "40× **4625**, puis 1× **4624**"],
-              ["Source", "`10.0.0.10`, jump host **connu**"],
-              ["Compte", "`svc_backup` (service)"],
-              ["Heure", "**03:00**, astreinte **documentée** dans le runbook"]
-            ], "hints": ["Le compte est-il humain ou machine ?", "La source est-elle dans l'allowlist ?", "L'heure est-elle expliquée par un process métier ?"] },
-            { "type": "checkpoint", "after": "f1", "id": "cp1", "title": "Checkpoint 1", "question": "Dans quel cas passerais-tu de NOTHING à CONSULT ici ?",
-              "hints": ["Quel fait du contexte, s'il était faux, ferait tomber ton explication ?"],
-              "expected": "Si l'astreinte est absente du runbook, si le volume sort de la baseline, ou si le jump host n'est pas vraiment dans l'allowlist." }
+            {
+              "type": "fiche",
+              "id": "f1",
+              "facts": [
+                [
+                  "Événements",
+                  "40× **4625**, puis 1× **4624**"
+                ],
+                [
+                  "Source",
+                  "`10.0.0.10`, jump host **connu**"
+                ],
+                [
+                  "Compte",
+                  "`svc_backup` (service)"
+                ],
+                [
+                  "Heure",
+                  "**03:00**, astreinte **documentée** dans le runbook"
+                ]
+              ],
+              "hints": [
+                "Le compte est-il humain ou machine ?",
+                "La source est-elle dans l'allowlist ?",
+                "L'heure est-elle expliquée par un process métier ?"
+              ]
+            },
+            {
+              "type": "checkpoint",
+              "after": "f1",
+              "id": "cp1",
+              "title": "Checkpoint 1",
+              "question": "Dans quel cas passerais-tu de NOTHING à CONSULT ici ?",
+              "hints": [
+                "Quel fait du contexte, s'il était faux, ferait tomber ton explication ?"
+              ],
+              "expected": "Si l'astreinte est absente du runbook, si le volume sort de la baseline, ou si le jump host n'est pas vraiment dans l'allowlist."
+            }
           ]
         },
         {
@@ -321,18 +947,51 @@
           "short": "Alerte 2",
           "title": "Alerte 2 : accès LSASS",
           "minutes": "12 min",
-          "requires": ["f1"],
+          "requires": [
+            "f1"
+          ],
           "blocks": [
-            { "type": "fiche", "id": "f2", "facts": [
-              ["Événement", "Sysmon EventID **10** (ProcessAccess)"],
-              ["Cible", "`lsass.exe`"],
-              ["Source", "`powershell.exe`"],
-              ["Session", "**Utilisateur standard**, pas admin IT"],
-              ["Allowlist", "**Hors** allowlist EDR et maintenance"]
-            ], "hints": ["LSASS + PowerShell lancé par un utilisateur : signal faible ou fort ?", "Que cherche souvent un attaquant en touchant LSASS ?"] },
-            { "type": "checkpoint", "after": "f2", "id": "cp2", "title": "Checkpoint 2", "question": "Cite une technique ATT&CK probable (numéro ou nom).",
-              "hints": ["La vidéo V10 traite exactement de ce processus."],
-              "expected": "**T1003** (OS Credential Dumping), sous-technique **T1003.001** (LSASS Memory), tactic Credential Access." }
+            {
+              "type": "fiche",
+              "id": "f2",
+              "facts": [
+                [
+                  "Événement",
+                  "Sysmon EventID **10** (ProcessAccess)"
+                ],
+                [
+                  "Cible",
+                  "`lsass.exe`"
+                ],
+                [
+                  "Source",
+                  "`powershell.exe`"
+                ],
+                [
+                  "Session",
+                  "**Utilisateur standard**, pas admin IT"
+                ],
+                [
+                  "Allowlist",
+                  "**Hors** allowlist EDR et maintenance"
+                ]
+              ],
+              "hints": [
+                "LSASS + PowerShell lancé par un utilisateur : signal faible ou fort ?",
+                "Que cherche souvent un attaquant en touchant LSASS ?"
+              ]
+            },
+            {
+              "type": "checkpoint",
+              "after": "f2",
+              "id": "cp2",
+              "title": "Checkpoint 2",
+              "question": "Cite une technique ATT&CK probable (numéro ou nom).",
+              "hints": [
+                "La vidéo V10 traite exactement de ce processus."
+              ],
+              "expected": "**T1003** (OS Credential Dumping), sous-technique **T1003.001** (LSASS Memory), tactic Credential Access."
+            }
           ]
         },
         {
@@ -340,17 +999,49 @@
           "short": "Alerte 3",
           "title": "Alerte 3 : RDP sur un compte sensible",
           "minutes": "12 min",
-          "requires": ["f1", "f2"],
+          "requires": [
+            "f1",
+            "f2"
+          ],
           "blocks": [
-            { "type": "fiche", "id": "f3", "facts": [
-              ["Événement", "**4624**, LogonType **10** (RDP)"],
-              ["Compte", "`finance-adm`"],
-              ["Source", "IP **inconnue**, absente des jump hosts"],
-              ["Heure", "Heures ouvrées"]
-            ], "hints": ["Le compte est-il sensible ? Pourquoi ?", "Une IP inconnue en heures ouvrées, est-ce forcément une attaque ?", "Que demandes-tu comme enrichissement en 15 minutes si tu hésites ?"] },
-            { "type": "checkpoint", "after": "f3", "id": "cp3", "title": "Checkpoint 3", "question": "CONSULT ou ESCALATE : quel critère simple utilises-tu ?",
-              "hints": ["Pense au temps qu'il te faut pour lever le doute."],
-              "expected": "Signal fort, compte sensible et pas d'explication rapide : **ESCALATE**. Doute que l'on peut enrichir vite : **CONSULT**." }
+            {
+              "type": "fiche",
+              "id": "f3",
+              "facts": [
+                [
+                  "Événement",
+                  "**4624**, LogonType **10** (RDP)"
+                ],
+                [
+                  "Compte",
+                  "`finance-adm`"
+                ],
+                [
+                  "Source",
+                  "IP **inconnue**, absente des jump hosts"
+                ],
+                [
+                  "Heure",
+                  "Heures ouvrées"
+                ]
+              ],
+              "hints": [
+                "Le compte est-il sensible ? Pourquoi ?",
+                "Une IP inconnue en heures ouvrées, est-ce forcément une attaque ?",
+                "Que demandes-tu comme enrichissement en 15 minutes si tu hésites ?"
+              ]
+            },
+            {
+              "type": "checkpoint",
+              "after": "f3",
+              "id": "cp3",
+              "title": "Checkpoint 3",
+              "question": "CONSULT ou ESCALATE : quel critère simple utilises-tu ?",
+              "hints": [
+                "Pense au temps qu'il te faut pour lever le doute."
+              ],
+              "expected": "Signal fort, compte sensible et pas d'explication rapide : **ESCALATE**. Doute que l'on peut enrichir vite : **CONSULT**."
+            }
           ]
         },
         {
@@ -358,15 +1049,38 @@
           "short": "Débrief",
           "title": "Débrief",
           "minutes": "10 min",
-          "requires": ["f1", "f2", "f3"],
+          "requires": [
+            "f1",
+            "f2",
+            "f3"
+          ],
           "blocks": [
-            { "type": "p", "text": "Prends du recul sur tes trois décisions, en 8 à 10 lignes au total. Ce débrief est obligatoire dans la PR." },
-            { "type": "checkpoint", "id": "d1", "title": "Ambiguïté", "question": "Quelle alerte était la plus ambiguë ? Pourquoi ?", "rows": 4,
-              "hints": ["Sur quelle fiche as-tu hésité entre deux décisions ?"],
-              "expected": "L'ambiguïté est souvent sur l'**alerte 1**. Une autre réponse est valable si tu expliques quelle information te manquait." },
-            { "type": "checkpoint", "id": "d2", "title": "Automatisation", "question": "Qu'est-ce que tu automatiserais dans un SOC mature pour t'aider sur ces 3 cas ?", "rows": 4,
-              "hints": ["Quelles vérifications as-tu répétées d'une fiche à l'autre ?"],
-              "expected": "L'enrichissement jump host et compte de service, un score de faux positif, et la collecte du contexte IP et utilisateur **avant** que l'humain n'ouvre l'alerte." }
+            {
+              "type": "p",
+              "text": "Prends du recul sur tes trois décisions, en 8 à 10 lignes au total. Ce débrief est obligatoire dans la PR."
+            },
+            {
+              "type": "checkpoint",
+              "id": "d1",
+              "title": "Ambiguïté",
+              "question": "Quelle alerte était la plus ambiguë ? Pourquoi ?",
+              "rows": 4,
+              "hints": [
+                "Sur quelle fiche as-tu hésité entre deux décisions ?"
+              ],
+              "expected": "L'ambiguïté est souvent sur l'**alerte 1**. Une autre réponse est valable si tu expliques quelle information te manquait."
+            },
+            {
+              "type": "checkpoint",
+              "id": "d2",
+              "title": "Automatisation",
+              "question": "Qu'est-ce que tu automatiserais dans un SOC mature pour t'aider sur ces 3 cas ?",
+              "rows": 4,
+              "hints": [
+                "Quelles vérifications as-tu répétées d'une fiche à l'autre ?"
+              ],
+              "expected": "L'enrichissement jump host et compte de service, un score de faux positif, et la collecte du contexte IP et utilisateur **avant** que l'humain n'ouvre l'alerte."
+            }
           ]
         },
         {
@@ -374,15 +1088,60 @@
           "short": "Notes du mentor",
           "title": "Notes du mentor, après coup",
           "minutes": "5 min",
-          "requires": ["f1", "f2", "f3"],
+          "requires": [
+            "f1",
+            "f2",
+            "f3"
+          ],
           "blocks": [
-            { "type": "callout", "tone": "info", "title": "Corrigé affiché après tes décisions", "text": "Deux étudiants peuvent diverger sur l'alerte 1 si le raisonnement tient. L'important : **faits + contexte + suite**." },
-            { "type": "mentor", "notes": [
-              { "fiche": "f1", "alert": "Alerte 1", "accepted": ["NOTHING", "CONSULT"], "reference": "NOTHING ou CONSULT", "why": "Jump host + compte de service + astreinte : bruit attendu si la baseline est OK. CONSULT si l'astreinte est introuvable ou si le volume sort de la baseline." },
-              { "fiche": "f2", "alert": "Alerte 2", "accepted": ["ESCALATE"], "reference": "ESCALATE", "why": "LSASS lu par un PowerShell utilisateur, hors allowlist : credential dumping probable (**T1003.001**, LSASS Memory)." },
-              { "fiche": "f3", "alert": "Alerte 3", "accepted": ["ESCALATE", "CONSULT"], "reference": "ESCALATE, ou CONSULT si l'IP est enrichie en moins de 15 minutes", "why": "Compte `-adm` + IP hors jump host : mouvement latéral ou accès admin possible (**T1021.001**)." }
-            ] },
-            { "type": "field", "id": "learned", "label": "Ce que tu changerais dans tes fiches", "help": "Facultatif. Ce texte sera ajouté à la fin de ton export, séparé de tes décisions d'origine.", "rows": 4, "optional": true }
+            {
+              "type": "callout",
+              "tone": "info",
+              "title": "Corrigé affiché après tes décisions",
+              "text": "Deux étudiants peuvent diverger sur l'alerte 1 si le raisonnement tient. L'important : **faits + contexte + suite**."
+            },
+            {
+              "type": "mentor",
+              "notes": [
+                {
+                  "fiche": "f1",
+                  "alert": "Alerte 1",
+                  "accepted": [
+                    "NOTHING",
+                    "CONSULT"
+                  ],
+                  "reference": "NOTHING ou CONSULT",
+                  "why": "Jump host + compte de service + astreinte : bruit attendu si la baseline est OK. CONSULT si l'astreinte est introuvable ou si le volume sort de la baseline."
+                },
+                {
+                  "fiche": "f2",
+                  "alert": "Alerte 2",
+                  "accepted": [
+                    "ESCALATE"
+                  ],
+                  "reference": "ESCALATE",
+                  "why": "LSASS lu par un PowerShell utilisateur, hors allowlist : credential dumping probable (**T1003.001**, LSASS Memory)."
+                },
+                {
+                  "fiche": "f3",
+                  "alert": "Alerte 3",
+                  "accepted": [
+                    "ESCALATE",
+                    "CONSULT"
+                  ],
+                  "reference": "ESCALATE, ou CONSULT si l'IP est enrichie en moins de 15 minutes",
+                  "why": "Compte `-adm` + IP hors jump host : mouvement latéral ou accès admin possible (**T1021.001**)."
+                }
+              ]
+            },
+            {
+              "type": "field",
+              "id": "learned",
+              "label": "Ce que tu changerais dans tes fiches",
+              "help": "Facultatif. Ce texte sera ajouté à la fin de ton export, séparé de tes décisions d'origine.",
+              "rows": 4,
+              "optional": true
+            }
           ]
         },
         {
@@ -390,14 +1149,37 @@
           "short": "Livrable",
           "title": "Livrable : triage.md",
           "minutes": "5 min",
-          "requires": ["f1", "f2", "f3"],
+          "requires": [
+            "f1",
+            "f2",
+            "f3"
+          ],
           "blocks": [
-            { "type": "p", "text": "Dépose `triage.md` à la racine de ta branche, puis ouvre ta PR." },
-            { "type": "checks", "id": "export", "title": "Avant d'ouvrir la PR", "items": [
-              { "id": "reread", "label": "J'ai relu mes 3 fiches et mon débrief" },
-              { "id": "placed", "label": "`triage.md` est à la racine de ma branche" }
-            ] },
-            { "type": "export", "id": "export", "filename": "triage.md", "title": "Fichier triage.md" }
+            {
+              "type": "p",
+              "text": "Dépose `triage.md` à la racine de ta branche, puis ouvre ta PR."
+            },
+            {
+              "type": "checks",
+              "id": "export",
+              "title": "Avant d'ouvrir la PR",
+              "items": [
+                {
+                  "id": "reread",
+                  "label": "J'ai relu mes 3 fiches et mon débrief"
+                },
+                {
+                  "id": "placed",
+                  "label": "`triage.md` est à la racine de ma branche"
+                }
+              ]
+            },
+            {
+              "type": "export",
+              "id": "export",
+              "filename": "triage.md",
+              "title": "Fichier triage.md"
+            }
           ]
         }
       ]
